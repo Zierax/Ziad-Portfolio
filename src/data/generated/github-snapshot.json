@@ -1,5 +1,5 @@
 {
-  "refreshedAt": "2026-11-23T17:47:28.553Z",
+  "refreshedAt": "2026-11-30T18:50:06.384Z",
   "source": "github-api",
   "schemaVersion": 2,
   "method": {
@@ -18,7 +18,7 @@
       "login": "Zierax",
       "htmlUrl": "https://github.com/Zierax",
       "publicRepos": 131,
-      "followers": 106,
+      "followers": 110,
       "following": 69,
       "location": "Egypt",
       "company": "@Division-36",
@@ -37,13 +37,13 @@
   },
   "totals": {
     "zieraxOwnedRepoStars": 543,
-    "zieraxOwnedRepoForks": 103,
+    "zieraxOwnedRepoForks": 104,
     "zieraxOwnedRepoCount": 94,
     "division36OwnedRepoStars": 95,
     "division36OwnedRepoForks": 16,
     "division36OwnedRepoCount": 9,
     "combinedOwnedRepoStars": 638,
-    "combinedOwnedRepoForks": 119
+    "combinedOwnedRepoForks": 120
   },
   "tiers": {
     "flagship": [
@@ -85,19 +85,19 @@
       "Zierax/Reconizer"
     ],
     "recent": [
+      "Zierax/fl-studio-mcp",
       "Zierax/Basic-ML-prompt-injections",
       "Zierax/GoogleDorker",
-      "Zierax/fl-studio-mcp",
       "Zierax/CIOSA",
       "Zierax/Grafana-Final-Scanner",
       "Zierax/My-Recon-Methology"
     ],
     "archive": [
       "Zierax/iamziad",
-      "Zierax/LLM-Arabic-Tax-fert-EXP",
       "Zierax/usenix26_artifact",
       "Zierax/CVE-2018-13379",
-      "Zierax/CVE-2023-50094_POC"
+      "Zierax/CVE-2023-50094_POC",
+      "Zierax/LLM-Arabic-Tax-fert-EXP"
     ]
   },
   "ranked": [
@@ -901,15 +901,15 @@
         "creation",
         "creation-kit"
       ],
-      "stars": 10,
+      "stars": 9,
       "forks": 1,
-      "updatedAt": "2026-11-14T22:55:23Z",
+      "updatedAt": "2026-11-23T18:11:33Z",
       "pushedAt": "2026-11-17T22:02:03Z",
       "createdAt": "2026-08-15T21:04:36Z",
       "archived": false,
-      "score": 60,
+      "score": 58,
       "scoreReasons": [
-        "stars×2=20",
+        "stars×2=18",
         "forks×3=3",
         "recency+15",
         "domain+8",
@@ -1060,15 +1060,15 @@
       "language": "Python",
       "topics": [],
       "stars": 242,
-      "forks": 45,
+      "forks": 46,
       "updatedAt": "2026-11-10T20:49:36Z",
       "pushedAt": "2026-09-11T15:27:16Z",
       "createdAt": "2026-02-15T01:13:08Z",
       "archived": false,
-      "score": 710,
+      "score": 713,
       "scoreReasons": [
         "stars×2=484",
-        "forks×3=135",
+        "forks×3=138",
         "recency+15",
         "domain+30",
         "readme+6",
@@ -1324,9 +1324,9 @@
       "pushedAt": "2026-10-26T00:34:02Z",
       "createdAt": "2026-10-25T16:51:32Z",
       "archived": false,
-      "score": 15,
+      "score": 8,
       "scoreReasons": [
-        "recency+15"
+        "recency+8"
       ],
       "summary": "Public repository — see README on GitHub.",
       "highlights": "0 stars / 0 forks",
