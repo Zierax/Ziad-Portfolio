@@ -20,7 +20,7 @@ interface RouteMeta {
 const DEFAULT_META: RouteMeta = {
   title: "Ziad Salah (Zierax) — Mission-Critical Systems Engineer",
   description:
-    "Mission-Critical Systems engineer (MCS-SSS) and Division-36 founder: safety, security and sustainability systems, vulnerability research, public benchmarks.",
+    "Ziad Salah (Zierax): mission-critical systems engineer, Division-36 founder, CanSecWest 2026 AI in Defense speaker. Verified research, public benchmarks and peer-reviewed work.",
 };
 
 const ROUTE_META: Record<string, RouteMeta> = {
@@ -28,7 +28,7 @@ const ROUTE_META: Record<string, RouteMeta> = {
   "/portfolio": {
     title: "Public Research Dossier — Ziad Salah (Zierax)",
     description:
-      "Flagship mission-critical systems, ranked GitHub evidence, research spotlight, and independent coverage — Grafana-Final-Scanner, Z-Jail, Planck-99, Axiom-Zspace.",
+      "Verified public research dossier: the CanSecWest 2026 AI in Defense talk, accepted papers, hosted acceptance proofs, independent coverage, ranked systems work including Z-Jail, Planck-99 and Grafana-Final-Scanner.",
   },
   "/academic": {
     title: "Academic Research — Ziad Salah (Zierax)",
@@ -42,7 +42,7 @@ const ROUTE_META: Record<string, RouteMeta> = {
   "/privacy": {
     title: "Privacy Policy — Ziad Salah (Zierax)",
     description:
-      "This portfolio collects no visitor telemetry: no fingerprinting, no WebRTC probing, no stealth logging.",
+      "How this portfolio handles data: one session record per visit in a private repository, no cookies, no analytics and no browser fingerprinting.",
   },
   "/boot": {
     title: "Ziad Salah (Zierax) — Security Researcher",

@@ -45,6 +45,8 @@ import {
 
 type ViewMode = "dossier" | "terminal" | "document";
 
+import { ExternalLink, Award, Mic, ShieldCheck } from "lucide-react";
+import { acceptances, coverage, disclosureNote, featuredTalk, identityLinks, selfMeasuredWork } from "@/data/siteExtras";
 const proofMetrics = [
   { label: "Public repos", value: `${githubSignal.publicRepos}`, note: "GitHub profile" },
   { label: "Repo stars", value: `${githubSignal.combinedOwnedRepoStars}`, note: "owned public repos" },
@@ -282,6 +284,63 @@ const Portfolio = () => {
                     </div>
                   </div>
                 </aside>
+              </div>
+            </section>
+
+            {/* CANSECWEST — the headline item. It is the first thing after the
+                hero because it is the strongest verifiable public proof. */}
+            <section className="relative overflow-hidden border-b border-terminal-amber/25 bg-terminal-amber/[0.035]">
+              <div className="dossier-grid absolute inset-0 opacity-30" aria-hidden />
+              <div className="relative mx-auto max-w-[1500px] px-4 py-14 md:px-8 md:py-20">
+                <div className="grid gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16">
+                  <div>
+                    <div className="mb-6 inline-flex items-center gap-2 border border-terminal-amber/40 bg-terminal-amber/10 px-3 py-2 font-mono text-[11px] tracking-[0.2em] text-terminal-amber">
+                      <Mic size={14} />
+                      <span>{featuredTalk.eyebrow}</span>
+                    </div>
+
+                    <h2 className="max-w-4xl font-cyber text-[clamp(2.2rem,5vw,4.4rem)] font-black uppercase leading-[0.95] text-foreground">
+                      {featuredTalk.title}
+                    </h2>
+                    <p className="mt-2 max-w-3xl font-cyber text-lg text-terminal-amber md:text-xl">
+                      {featuredTalk.subtitle}
+                    </p>
+                    <p className="mt-6 max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">
+                      {featuredTalk.body}
+                    </p>
+
+                    <div className="mt-8 flex flex-wrap gap-3">
+                      {featuredTalk.links.map((link) => (
+                        <a
+                          key={link.url}
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 border border-border bg-card/70 px-4 py-2.5 font-mono text-xs tracking-wide text-foreground transition-colors hover:border-terminal-amber hover:text-terminal-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-amber"
+                        >
+                          {link.label}
+                          <ArrowUpRight size={13} />
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="border border-terminal-amber/25 bg-background/60 p-6">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-terminal-amber">
+                      Talk parameters
+                    </p>
+                    <dl className="mt-5 space-y-4">
+                      {featuredTalk.facts.map((fact) => (
+                        <div key={fact.label} className="border-b border-border pb-3 last:border-0 last:pb-0">
+                          <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                            {fact.label}
+                          </dt>
+                          <dd className="mt-1 text-sm leading-snug text-foreground">{fact.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </div>
               </div>
             </section>
 
@@ -894,6 +953,145 @@ const Portfolio = () => {
                     <p className="mt-2 font-semibold text-foreground">{"name" in item ? item.name : item.title}</p>
                   </div>
                 ))}
+              </div>
+            </section>
+
+            {/* Recognition — only verified acceptances, hosted proof images,
+                independent pages and public profiles. The press outreach list
+                is deliberately absent: it is a cold-email target list, not
+                coverage, and none of its drafts were ever sent. */}
+            <section className="border-t border-border bg-terminal-amber/[0.025]">
+              <div className="mx-auto max-w-[1500px] px-4 py-14 md:px-8 md:py-20">
+                <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+                  <div>
+                    <div className="mb-4 inline-flex items-center gap-2 border border-terminal-amber/35 bg-terminal-amber/5 px-3 py-2 font-mono text-[11px] tracking-[0.2em] text-terminal-amber">
+                      <Award size={14} />
+                      <span>ACCEPTED · NOT PUBLISHED</span>
+                    </div>
+                    <h2 className="font-cyber text-3xl font-black uppercase leading-tight text-foreground md:text-5xl">
+                      Peer review
+                    </h2>
+                    <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
+                      Accepted work only, with the status phrased exactly as the
+                      venues report it. CSCW is a workshop track, not the main
+                      proceedings. Proof images are hosted locally so they do
+                      not depend on a third party staying online.
+                    </p>
+
+                    <div className="mt-8 border-t border-border pt-6">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-terminal-amber">
+                        Public identifiers
+                      </p>
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {identityLinks.map((link) => (
+                          <a
+                            key={link.url}
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="border border-border px-3 py-1.5 font-mono text-[11px] text-foreground transition-colors hover:border-terminal-amber hover:text-terminal-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-amber"
+                          >
+                            {link.label}
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    {acceptances.map((item) => (
+                      <article key={item.work} className="border border-border bg-background/70 p-5">
+                        <div className="flex flex-wrap items-start justify-between gap-3">
+                          <div>
+                            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-terminal-amber">
+                              {item.venue}
+                            </p>
+                            <h3 className="mt-2 text-lg font-semibold text-foreground">{item.work}</h3>
+                          </div>
+                          <span className="border border-terminal-green/40 px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-terminal-green">
+                            {item.status}
+                          </span>
+                        </div>
+                        {item.detail && (
+                          <p className="mt-3 text-sm text-muted-foreground">{item.detail}</p>
+                        )}
+                        {item.proof && (
+                          <a
+                            href={item.proof.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-4 inline-flex items-center gap-2 font-mono text-xs text-terminal-amber hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-amber"
+                          >
+                            {item.proof.label}
+                            <ExternalLink size={12} />
+                          </a>
+                        )}
+                      </article>
+                    ))}
+
+                    <div className="border border-border bg-card/40 p-5">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-terminal-amber">
+                        Independent pages
+                      </p>
+                      <ul className="mt-4 space-y-3">
+                        {coverage.map((item) => (
+                          <li key={item.url} className="border-b border-border pb-3 last:border-0 last:pb-0">
+                            <a
+                              href={item.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-terminal-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-amber"
+                            >
+                              {item.title}
+                              <ExternalLink size={12} />
+                            </a>
+                            <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                              {item.outlet}
+                            </p>
+                            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{item.note}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-14 border-t border-border pt-10">
+                  <div className="flex items-center gap-2">
+                    <ShieldCheck size={16} className="text-terminal-amber" />
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-terminal-amber">
+                      {selfMeasuredWork.disclaimer}
+                    </p>
+                  </div>
+                  <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                    {selfMeasuredWork.systems.map((system) => (
+                      <a
+                        key={system.name}
+                        href={system.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="border border-border bg-background/60 p-4 transition-colors hover:border-terminal-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-amber"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <h3 className="font-cyber text-lg text-foreground">{system.name}</h3>
+                          <ArrowUpRight size={13} className="text-terminal-amber" />
+                        </div>
+                        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{system.summary}</p>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-10 border border-terminal-red/30 bg-terminal-red/[0.04] p-5">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-terminal-red">
+                    {disclosureNote.title}
+                  </p>
+                  <ul className="mt-3 list-disc space-y-1 pl-5 text-xs leading-relaxed text-muted-foreground">
+                    {disclosureNote.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </section>
           </div>

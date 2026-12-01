@@ -213,11 +213,11 @@ export const getTerminalOutput = (cmd: string): string[] => {
         "  GET  /api/github-meta    snapshot metadata: refreshedAt, totals,",
         "                           lane counts, flagship list, exclusion counts.",
         "                           Edge-cached 1h. No state, no telemetry.",
-        "  POST /api/log-session    RETIRED (410 Gone). Passive visitor",
-        "                           telemetry was removed as an OPSEC defect.",
-        "                           Nothing is stored, logged, or echoed —",
-        "                           server logs carry method/path/status only,",
-        "                           every response carries x-request-id.",
+        "  POST /api/log-session    session record -> private ZiadTraffic repo.",
+        "                           One POST per visit: time-on-page, referrer,",
+        "                           landing path, IP from the proxy header.",
+        "                           Stored in summary.md + logs/<date>/<id>.json.",
+        "                           See /privacy for the full disclosure.",
         "",
       ];
     case "zyo":

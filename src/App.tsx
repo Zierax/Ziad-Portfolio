@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Suspense, lazy } from "react";
 import { RouteMeta } from "./seo/useRouteMeta";
 import ZyoAssistant from "./components/ZyoAssistant";
+import { useSessionLogger } from "./hooks/useSessionLogger";
 
 // Route-level splitting: each page loads on demand instead of bloating the
 // initial bundle (was a single 521 KB chunk). Shell stays eager.
@@ -21,6 +22,8 @@ import NotFound from "./pages/NotFound";
 const queryClient = new QueryClient();
 
 const App = () => {
+  useSessionLogger();
+
   return (
     <QueryClientProvider client={queryClient}>
       <ZyoAssistant />
