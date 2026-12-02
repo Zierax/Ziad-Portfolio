@@ -88,9 +88,9 @@ export const academicResearches: AcademicResearch[] = [
     title: "PTRR Framework: A Metacognitive Framework for Measuring and Mitigating Automation Bias in AI-Assisted Vulnerability Research",
     date: "2026",
     description: "Defines three indices — Automation Bias Index (ABI), Cognitive Struggle Index (CSI), Tool Integration Intensity Score (TIIS). A 60-hour naturalistic case study documents a shift from a low-to-medium finding profile to a critical-dominant one, with 7 critical findings independently validated by programme triage.",
-    journalOrConference: "IEEE AIITA 2026 (Accepted, Chongqing)",
+    journalOrConference: "IEEE AIITA 2026 — accepted, author-withdrawn before proceedings",
     doiLink: "https://doi.org/10.5281/zenodo.18873774",
-    status: "Accepted / Redirected",
+    status: "Accepted, author-withdrawn",
     impact: "Low to Critical-Dominant finding profiles; Nature Scientific Reports path ended at editor out-of-scope after passing a 4-round review"
   },
   {
@@ -106,9 +106,9 @@ export const academicResearches: AcademicResearch[] = [
     title: "Transparent by Design, Vulnerable by Disclosure",
     date: "2026",
     description: "CPS-regulatory paper tied to the Planck-99 public benchmarks: regional transforms after compliance directions.",
-    journalOrConference: "EU CRA / Planck-99 / IEEE CNS CPSSec (Accepted)",
+    journalOrConference: "NordSec 2026 — editorial decision; draft, venue TBA",
     link: "https://github.com/Division-36/Planck-99_PublicBenchmarks",
-    status: "Accepted",
+    status: "Draft — venue TBA",
     impact: "Compliance-directed regional transforms"
   },
   {
@@ -189,7 +189,7 @@ export const profileData = {
   email: "zs.01117875692@gmail.com",
   phone: "+201117875692",
   location: "Cairo Core (Egypt)",
-  bio: "Mission-critical systems engineer working where safety, security, and sustainability overlap. Founder of Division-36, an independent lab that ships public evidence: a Linux sandbox cited by Risky Business, a 200-plus-star Grafana scanner, embedded-malware benchmarks, and eleven research records stretching from exoplanet pipelines to hallucination suppression — most with versioned Zenodo DOIs. Independent XAI researcher — every claim links to a repo, a benchmark, or a DOI.",
+  bio: "Mission-critical systems engineer working where safety, security, and sustainability overlap. Founder of Division-36, an independent lab that ships public evidence: a Linux sandbox cited by Risky Business, a Grafana scanner with 242 stars, embedded-malware benchmarks, and eleven research records stretching from exoplanet pipelines to hallucination suppression — most with versioned Zenodo DOIs. Independent XAI researcher — every claim links to a repo, a benchmark, or a DOI.",
   avatar: "https://github.com/Zierax.png",
   socials: [
     { platform: "GitHub", url: "https://github.com/Zierax", username: "Zierax" },

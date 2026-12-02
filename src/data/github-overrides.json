@@ -97,7 +97,7 @@
   ],
   "COPY": {
     "Zierax/Grafana-Final-Scanner": {
-      "summary": "One script that fingerprints your Grafana, checks every public CVE that matters against it, keeps results in a local database, and serves them on a small dashboard. 244 stars because it does the boring work end to end.",
+      "summary": "One script that fingerprints your Grafana, checks every public CVE that matters against it, keeps results in a local database, and serves them on a small dashboard. 242 stars because it does the boring work end to end.",
       "highlights": "External coverage: Hackers-Arise walkthrough, Vulners/KitPloit tool feed, CVEFeed exploit intelligence",
       "tags": [
         "Python",

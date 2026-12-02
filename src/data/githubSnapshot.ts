@@ -290,7 +290,9 @@ export function toPortfolioProject(repo: RankedRepo): PortfolioProject {
   const hasSignal = repo.stars > 0 || repo.forks > 0;
   return {
     title: displayName(repo),
-    date: updatedLabel(repo.updatedAt),
+    // Repo creation is the provenance that matters for "when did this start".
+    // updatedAt is still carried separately for the activity feed.
+    date: `Created ${updatedLabel(repo.createdAt)}`,
     description: repo.summary,
     tags: repo.tags,
     highlights: repo.highlights,

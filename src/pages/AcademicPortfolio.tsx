@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { GraduationCap, Github, Linkedin, Mail, ExternalLink, FileText, Trophy, MapPin, Award, Fingerprint } from "lucide-react";
-import { profileData, skills, experience, projects, education, academicResearches, certifications, awards, githubSignal } from "@/data/profile";
+import { profileData, experience, projects, education, academicResearches, certifications, awards, githubSignal } from "@/data/profile";
 
 const AcademicPortfolio = () => {
     const [activeTab, setActiveTab] = useState<"about" | "research" | "projects" | "achievements">("about");
@@ -131,18 +131,6 @@ const AcademicPortfolio = () => {
                                     <p className="text-slate-700 leading-relaxed mb-6 font-medium">{profileData.bio}</p>
                                     <div className="p-4 bg-blue-50 rounded-2xl border-l-4 border-blue-500 italic text-slate-600 text-sm">
                                         Mission-Critical Systems Safety, Security and Sustainability Engineer (MCS-SSS) and Founder of Division-36. Independent XAI researcher working on deterministic logic and the Truthimatics framework.
-                                    </div>
-                                </section>
-
-                                <section className="bg-white p-8 md:p-10 rounded-3xl shadow-sm border border-slate-200/60">
-                                    <h2 className="text-2xl font-serif font-bold text-slate-900 mb-6">Skill Matrix</h2>
-                                    <div className="grid sm:grid-cols-2 gap-5">
-                                        {Object.entries(skills).map(([category, items]) => (
-                                            <div key={category}>
-                                                <p className="text-[11px] font-bold uppercase tracking-widest text-blue-600">{category}</p>
-                                                <p className="mt-2 text-sm leading-6 text-slate-600">{items.join(" · ")}</p>
-                                            </div>
-                                        ))}
                                     </div>
                                 </section>
 

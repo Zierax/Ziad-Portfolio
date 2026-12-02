@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { getTerminalOutput } from "./TerminalCommands";
-import { Search, ShieldCheck, Sparkles, TerminalSquare } from "lucide-react";
+import { Search, ShieldCheck, Sparkles, TerminalSquare, ArrowUpRight } from "lucide-react";
 
 const TerminalView = () => {
   const [input, setInput] = useState("");
@@ -18,7 +18,7 @@ const TerminalView = () => {
   const [historyIndex, setHistoryIndex] = useState(-1);
   const terminalEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const quickCommands = ["github", "division36", "projects", "research", "mentions", "opsec"];
+  const quickCommands = ["github", "division36", "projects", "research", "mentions", "retirement", "opsec"];
 
   useEffect(() => {
     terminalEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -111,6 +111,42 @@ const TerminalView = () => {
               {command}
             </button>
           ))}
+        </div>
+      </div>
+
+      {/* The Retirement — a deliberate, visible feature of the hacker side.
+          This is the origin story, not an academic credential, so it lives
+          only in this terminal view and never on /academic. */}
+      <div className="relative z-10 border-b border-terminal-amber/25 bg-terminal-amber/[0.04] px-4 py-3 md:px-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-terminal-amber">
+              The Retirement · Feb 2026
+            </p>
+            <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
+              I started at seven for fun. I left, came back, then chose the things
+              nobody protects: infrastructure, mission-critical systems, and human
+              cognition. Still available for advice and mentorship.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={(event) => { event.stopPropagation(); executeCommand("retirement"); }}
+              className="inline-flex items-center gap-2 border border-terminal-amber/60 px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-terminal-amber transition-colors hover:bg-terminal-amber hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-amber"
+            >
+              Read it <ArrowUpRight size={12} />
+            </button>
+            <a
+              href="https://personal.iamziad.isroot.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(event) => event.stopPropagation()}
+              className="inline-flex items-center gap-2 border border-terminal-green/40 px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-terminal-green transition-colors hover:bg-terminal-green hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-green"
+            >
+              Personal site <ArrowUpRight size={12} />
+            </a>
+          </div>
         </div>
       </div>
 

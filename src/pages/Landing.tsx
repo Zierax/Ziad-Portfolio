@@ -40,9 +40,19 @@ const Landing = () => {
                         {profileData.name.toUpperCase()} <span className="text-muted-foreground">— MCS-SSS ENGINEER · DIVISION-36 FOUNDER</span>
                     </p>
                 </div>
-                <p className="hidden md:block font-mono text-[11px] tracking-widest text-muted-foreground shrink-0">
-                    TWO DOORS · ONE OPERATOR
-                </p>
+                <div className="flex shrink-0 items-center gap-3">
+                    <a
+                        href="https://personal.iamziad.isroot.in"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 border border-terminal-green/40 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-terminal-green transition-colors hover:bg-terminal-green hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-green"
+                    >
+                        Personal <ChevronRight size={12} />
+                    </a>
+                    <p className="hidden md:block font-mono text-[11px] tracking-widest text-muted-foreground">
+                        TWO DOORS · ONE OPERATOR
+                    </p>
+                </div>
             </header>
 
             <div className="flex flex-col md:flex-row flex-1 w-full overflow-hidden">

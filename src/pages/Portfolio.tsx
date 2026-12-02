@@ -5,7 +5,6 @@ import {
   BookOpen,
   Briefcase,
   Calendar,
-  Cpu,
   FileText,
   Github,
   Grid3x3,
@@ -34,7 +33,6 @@ import {
   projects,
   recentRepos,
   signalRepos,
-  skills,
   snapshotExcluded,
   snapshotMethod,
   spotlightRepos,
@@ -927,20 +925,6 @@ const Portfolio = () => {
                   </div>
                 </div>
 
-                <div className="border border-border bg-card p-5">
-                  <div className="flex items-center gap-3">
-                    <Cpu size={20} className="text-terminal-amber" />
-                    <h2 className="font-cyber text-2xl text-foreground">Skill matrix</h2>
-                  </div>
-                  <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                    {Object.entries(skills).map(([category, items]) => (
-                      <div key={category}>
-                        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-terminal-amber">{category}</p>
-                        <p className="mt-2 text-sm leading-6 text-muted-foreground">{items.join(" / ")}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
               </div>
             </section>
 
