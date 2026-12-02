@@ -13,7 +13,7 @@
   ],
   "SPOTLIGHT": [
     "Division-36/AxiomWAF-Brain_PublicBenchmarks",
-    "Division-36/Syrth_PublicBenchmark",
+    "Division-36/Syrth",
     "Division-36/mcOS",
     "Zierax/Taskware-manager",
     "Zierax/fl-studio-mcp",
@@ -31,7 +31,6 @@
     "Division-36/.github",
     "Division-36/Axiom-Hacker",
     "Division-36/AxiomWAF_PublicBenckmark",
-    "Division-36/Syrth",
     "Zierax/30K-nuclei-templates",
     "Zierax/AD-Tools-Resources",
     "Zierax/Acqui-Finder",
@@ -213,14 +212,14 @@
         "Benchmarks"
       ]
     },
-    "Division-36/Syrth_PublicBenchmark": {
-      "label": "SYRTH",
-      "summary": "AST-derived Python vulnerability classifier with explainable traces, eight CWE categories, and a C-engine benchmark path.",
+    "Division-36/Syrth": {
+      "label": "Syrth",
+      "summary": "Static analysis for Python that reports the nearest vulnerability class with evidence and a likelihood. A risk-surface mapper, not a verdict machine — no accuracy score is published.",
       "tags": [
         "SAST",
         "CWE",
-        "AST",
-        "C Engine"
+        "Python",
+        "Risk surface"
       ]
     },
     "Zierax/TinyML-Malware-Detector_-Planck-99-": {
@@ -240,7 +239,7 @@
     "Division-36/Z-Privesc": 24,
     "Zierax/My-Recon-Methology": 20,
     "Division-36/AxiomWAF-Brain_PublicBenchmarks": 20,
-    "Division-36/Syrth_PublicBenchmark": 20,
+    "Division-36/Syrth": 20,
     "Zierax/Axiom-Zspace": 18,
     "Zierax/Axiom-Astrophysics": 18,
     "Zierax/Axiom-Vesuvius": 18,

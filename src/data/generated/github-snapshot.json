@@ -1,5 +1,5 @@
 {
-  "refreshedAt": "2026-09-28T13:26:51.971Z",
+  "refreshedAt": "2026-12-02T06:03:11.878Z",
   "source": "github-api",
   "schemaVersion": 2,
   "method": {
@@ -17,9 +17,9 @@
     "zierax": {
       "login": "Zierax",
       "htmlUrl": "https://github.com/Zierax",
-      "publicRepos": 130,
-      "followers": 104,
-      "following": 70,
+      "publicRepos": 131,
+      "followers": 109,
+      "following": 69,
       "location": "Egypt",
       "company": "@Division-36",
       "blog": "https://cal.com/zierax",
@@ -28,22 +28,22 @@
     "division36": {
       "login": "Division-36",
       "htmlUrl": "https://github.com/Division-36",
-      "publicRepos": 10,
+      "publicRepos": 9,
       "followers": 5,
       "description": "On-device malware detection for embedded Linux. 37KB · 34ns · 96.28% accuracy · No cloud · No GPU · Built for the EU CRA 2027 compliance window.",
       "founded": "2026-03-23T17:09:15Z"
     },
-    "starredTabCount": 142
+    "starredTabCount": 151
   },
   "totals": {
-    "zieraxOwnedRepoStars": 534,
-    "zieraxOwnedRepoForks": 102,
-    "zieraxOwnedRepoCount": 93,
+    "zieraxOwnedRepoStars": 544,
+    "zieraxOwnedRepoForks": 105,
+    "zieraxOwnedRepoCount": 94,
     "division36OwnedRepoStars": 95,
-    "division36OwnedRepoForks": 15,
-    "division36OwnedRepoCount": 10,
-    "combinedOwnedRepoStars": 629,
-    "combinedOwnedRepoForks": 117
+    "division36OwnedRepoForks": 16,
+    "division36OwnedRepoCount": 9,
+    "combinedOwnedRepoStars": 639,
+    "combinedOwnedRepoForks": 121
   },
   "tiers": {
     "flagship": [
@@ -59,19 +59,19 @@
       "Zierax/Axiom-02"
     ],
     "spotlight": [
-      "Division-36/AxiomWAF-Brain_PublicBenchmarks",
-      "Division-36/Syrth_PublicBenchmark",
-      "Zierax/Taskware-manager",
-      "Zierax/Axiom-Vesuvius",
-      "Division-36/mcOS",
-      "Zierax/Truthimatics_Public",
-      "Zierax/Purce",
-      "Zierax/Axiom-Recruit",
       "Zierax/fl-studio-mcp",
+      "Division-36/AxiomWAF-Brain_PublicBenchmarks",
+      "Division-36/mcOS",
+      "Zierax/Axiom-Vesuvius",
+      "Zierax/Taskware-manager",
+      "Zierax/Truthimatics_Public",
+      "Zierax/Axiom-Recruit",
       "Zierax/Axiom-Bio",
+      "Zierax/Purce",
       "Zierax/Axiom-LRM",
       "Zierax/Axiom-Qsecurity",
-      "Zierax/Riptar"
+      "Zierax/Riptar",
+      "Division-36/Syrth"
     ],
     "signal": [
       "Zierax/GoogleDorker",
@@ -81,23 +81,24 @@
       "Zierax/HXCC-scanner",
       "Zierax/AI-prompts-for-hunting",
       "Zierax/HackerHelper",
-      "Zierax/Reconizer",
+      "Zierax/CIOSA",
       "Zierax/crtsh",
-      "Zierax/CIOSA"
+      "Zierax/Reconizer"
     ],
     "recent": [
-      "Zierax/G-dorks",
+      "Zierax/fl-studio-mcp",
+      "Zierax/Basic-ML-prompt-injections",
+      "Zierax/GoogleDorker",
+      "Division-36/Syrth",
       "Zierax/CIOSA",
-      "Zierax/Axiom-Astrophysics",
-      "Zierax/My-Recon-Methology",
-      "Zierax/Axiom-Zspace",
-      "Zierax/fl-studio-mcp"
+      "Zierax/Grafana-Final-Scanner"
     ],
     "archive": [
+      "Zierax/iamziad",
       "Zierax/usenix26_artifact",
       "Zierax/CVE-2018-13379",
       "Zierax/CVE-2023-50094_POC",
-      "Zierax/TinyML-Malware-Detector_-Planck-99-"
+      "Zierax/LLM-Arabic-Tax-fert-EXP"
     ]
   },
   "ranked": [
@@ -128,11 +129,11 @@
       "pushedAt": "2026-09-14T21:25:15Z",
       "createdAt": "2026-03-31T02:36:56Z",
       "archived": false,
-      "score": 39,
+      "score": 32,
       "scoreReasons": [
         "stars×2=6",
         "forks×3=3",
-        "recency+15",
+        "recency+8",
         "domain+12",
         "readme+3"
       ],
@@ -178,10 +179,10 @@
       "pushedAt": "2024-04-15T08:25:41Z",
       "createdAt": "2024-04-15T08:14:48Z",
       "archived": false,
-      "score": 26,
+      "score": 22,
       "scoreReasons": [
         "stars×2=8",
-        "recency+8",
+        "recency+4",
         "domain+10"
       ],
       "summary": "swiss army prompts for every bug hunter",
@@ -225,16 +226,16 @@
         "benchmarks",
         "cognitive-ai"
       ],
-      "stars": 4,
+      "stars": 5,
       "forks": 0,
-      "updatedAt": "2026-09-07T16:27:09Z",
+      "updatedAt": "2026-10-21T07:56:05Z",
       "pushedAt": "2026-08-09T22:32:41Z",
       "createdAt": "2026-04-22T05:25:35Z",
       "archived": false,
-      "score": 53,
+      "score": 48,
       "scoreReasons": [
-        "stars×2=8",
-        "recency+15",
+        "stars×2=10",
+        "recency+8",
         "domain+16",
         "readme+10",
         "benchmark-table+4"
@@ -286,10 +287,10 @@
       "pushedAt": "2026-09-25T17:59:18Z",
       "createdAt": "2026-04-09T14:44:17Z",
       "archived": false,
-      "score": 49,
+      "score": 42,
       "scoreReasons": [
         "stars×2=2",
-        "recency+15",
+        "recency+8",
         "domain+18",
         "readme+10",
         "benchmark-table+4"
@@ -340,9 +341,9 @@
       "pushedAt": "2026-05-09T18:08:39Z",
       "createdAt": "2026-05-07T04:35:21Z",
       "archived": false,
-      "score": 32,
+      "score": 30,
       "scoreReasons": [
-        "recency+4",
+        "recency+2",
         "domain+14",
         "readme+10",
         "benchmark-table+4"
@@ -395,11 +396,11 @@
       "pushedAt": "2026-05-27T21:43:10Z",
       "createdAt": "2026-04-16T19:29:22Z",
       "archived": false,
-      "score": 30,
+      "score": 26,
       "scoreReasons": [
         "stars×2=2",
         "forks×3=3",
-        "recency+8",
+        "recency+4",
         "domain+14",
         "readme+3"
       ],
@@ -444,9 +445,9 @@
       "pushedAt": "2026-05-16T02:26:29Z",
       "createdAt": "2026-05-16T02:11:32Z",
       "archived": false,
-      "score": 28,
+      "score": 26,
       "scoreReasons": [
-        "recency+4",
+        "recency+2",
         "domain+14",
         "readme+6",
         "benchmark-table+4"
@@ -504,11 +505,11 @@
       "pushedAt": "2026-05-01T14:09:02Z",
       "createdAt": "2026-04-24T22:03:33Z",
       "archived": false,
-      "score": 35,
+      "score": 31,
       "scoreReasons": [
         "stars×2=4",
         "forks×3=3",
-        "recency+8",
+        "recency+4",
         "domain+14",
         "readme+6"
       ],
@@ -561,10 +562,10 @@
       "pushedAt": "2026-04-27T02:18:33Z",
       "createdAt": "2026-04-12T20:07:00Z",
       "archived": false,
-      "score": 44,
+      "score": 40,
       "scoreReasons": [
         "stars×2=4",
-        "recency+8",
+        "recency+4",
         "domain+18",
         "readme+10",
         "benchmark-table+4"
@@ -627,11 +628,11 @@
       "pushedAt": "2026-09-24T19:06:00Z",
       "createdAt": "2026-04-14T21:57:16Z",
       "archived": false,
-      "score": 58,
+      "score": 51,
       "scoreReasons": [
         "stars×2=8",
         "forks×3=3",
-        "recency+15",
+        "recency+8",
         "domain+18",
         "readme+10",
         "benchmark-table+4"
@@ -679,22 +680,22 @@
         "paylods",
         "sql"
       ],
-      "stars": 11,
+      "stars": 12,
       "forks": 2,
-      "updatedAt": "2026-07-04T06:02:16Z",
+      "updatedAt": "2026-11-23T06:30:04Z",
       "pushedAt": "2024-04-15T09:01:57Z",
       "createdAt": "2024-04-15T08:32:53Z",
       "archived": false,
-      "score": 43,
+      "score": 52,
       "scoreReasons": [
-        "stars×2=22",
+        "stars×2=24",
         "forks×3=6",
-        "recency+8",
+        "recency+15",
         "domain+4",
         "readme+3"
       ],
       "summary": "Disclaimer: This guide is intended for educational purposes only. Prompt injection can be a serious security vulnerability, and exploiting it for malicious purposes is unethical and illegal.",
-      "highlights": "11 stars / 2 forks",
+      "highlights": "12 stars / 2 forks",
       "story": null,
       "tags": [
         "attack",
@@ -726,8 +727,8 @@
       "topics": [],
       "stars": 0,
       "forks": 0,
-      "updatedAt": "2026-09-25T18:03:00Z",
-      "pushedAt": "2026-09-25T18:02:56Z",
+      "updatedAt": "2026-11-10T21:23:17Z",
+      "pushedAt": "2026-11-10T17:52:53Z",
       "createdAt": "2026-08-07T19:34:24Z",
       "archived": false,
       "score": 21,
@@ -770,11 +771,11 @@
       "pushedAt": "2024-12-04T17:29:44Z",
       "createdAt": "2024-06-13T18:22:51Z",
       "archived": false,
-      "score": 23,
+      "score": 19,
       "scoreReasons": [
         "stars×2=8",
         "forks×3=3",
-        "recency+8",
+        "recency+4",
         "domain+4"
       ],
       "summary": "Get subdomains from crt.sh",
@@ -812,11 +813,11 @@
       "pushedAt": "2026-02-15T04:42:14Z",
       "createdAt": "2026-02-05T19:12:17Z",
       "archived": false,
-      "score": 15,
+      "score": 11,
       "scoreReasons": [
         "stars×2=4",
         "forks×3=3",
-        "recency+8"
+        "recency+4"
       ],
       "summary": "CVE-2018-13379 fortiOS vulnerability POC",
       "highlights": "2 stars / 1 forks",
@@ -853,11 +854,11 @@
       "pushedAt": "2024-11-23T20:11:01Z",
       "createdAt": "2024-11-23T20:00:29Z",
       "archived": false,
-      "score": 13,
+      "score": 9,
       "scoreReasons": [
         "stars×2=2",
         "forks×3=3",
-        "recency+8"
+        "recency+4"
       ],
       "summary": "poc for CVE-2023-50094 (rengine command injection)",
       "highlights": "1 stars / 1 forks",
@@ -901,18 +902,19 @@
         "creation",
         "creation-kit"
       ],
-      "stars": 1,
-      "forks": 0,
-      "updatedAt": "2026-09-24T16:12:37Z",
-      "pushedAt": "2026-08-17T09:48:01Z",
+      "stars": 10,
+      "forks": 2,
+      "updatedAt": "2026-12-02T01:20:58Z",
+      "pushedAt": "2026-11-17T22:02:03Z",
       "createdAt": "2026-08-15T21:04:36Z",
       "archived": false,
-      "score": 35,
+      "score": 63,
       "scoreReasons": [
-        "stars×2=2",
+        "stars×2=20",
+        "forks×3=6",
         "recency+15",
         "domain+8",
-        "readme+6",
+        "readme+10",
         "benchmark-table+4"
       ],
       "summary": "An MCP server that lets AI assistants control FL Studio fully — transport, mixer, channel rack, plugins, patterns, step sequencer, piano roll, and the entire FL scripting API — over a virtual MIDI trigger + JSON command channel.",
@@ -930,7 +932,7 @@
         "url": "https://github.com/Zierax/fl-studio-mcp#readme",
         "summary": "An MCP server that lets AI assistants control FL Studio fully — transport, mixer, channel rack, plugins, patterns, step sequencer, piano roll, and the entire FL scripting API — over a virtual MIDI trigger + JSON command channel.",
         "highlights": [
-          "- FL Studio 20.7+ on Windows or macOS (tested on FL Studio 2025 / Windows)"
+          "- FL Studio 20.7+ on Windows or macOS (tested on FL Studio 2025 / Windows"
         ]
       },
       "tier": "spotlight"
@@ -962,11 +964,11 @@
       "pushedAt": "2024-11-25T20:53:39Z",
       "createdAt": "2024-04-15T05:55:00Z",
       "archived": false,
-      "score": 89,
+      "score": 82,
       "scoreReasons": [
         "stars×2=52",
         "forks×3=12",
-        "recency+15",
+        "recency+8",
         "domain+10"
       ],
       "summary": "Just \"Harmless\" Google dorks for bug hunters",
@@ -1008,17 +1010,17 @@
         "googledork",
         "googledorks"
       ],
-      "stars": 34,
+      "stars": 35,
       "forks": 5,
-      "updatedAt": "2026-08-25T13:22:04Z",
+      "updatedAt": "2026-11-17T18:53:22Z",
       "pushedAt": "2024-11-27T10:48:25Z",
       "createdAt": "2024-06-21T21:02:28Z",
       "archived": false,
-      "score": 111,
+      "score": 120,
       "scoreReasons": [
-        "stars×2=68",
+        "stars×2=70",
         "forks×3=15",
-        "recency+8",
+        "recency+15",
         "domain+10",
         "readme+6",
         "benchmark-table+4"
@@ -1058,16 +1060,16 @@
       "apiDescription": "Grafana scanner with all public CVEs that I collected in one script to make grafana testing easier",
       "language": "Python",
       "topics": [],
-      "stars": 244,
-      "forks": 45,
-      "updatedAt": "2026-09-18T13:48:59Z",
+      "stars": 242,
+      "forks": 46,
+      "updatedAt": "2026-11-10T20:49:36Z",
       "pushedAt": "2026-09-11T15:27:16Z",
       "createdAt": "2026-02-15T01:13:08Z",
       "archived": false,
-      "score": 714,
+      "score": 713,
       "scoreReasons": [
-        "stars×2=488",
-        "forks×3=135",
+        "stars×2=484",
+        "forks×3=138",
         "recency+15",
         "domain+30",
         "readme+6",
@@ -1147,11 +1149,11 @@
       "pushedAt": "2025-01-26T12:25:37Z",
       "createdAt": "2024-12-23T19:33:40Z",
       "archived": false,
-      "score": 26,
+      "score": 22,
       "scoreReasons": [
         "stars×2=8",
         "forks×3=6",
-        "recency+8",
+        "recency+4",
         "domain+4"
       ],
       "summary": "HackerHelper is a powerful tool designed for security specialists and penetration testers. It streamlines the hacking process with an intuitive, user-friendly interface, featuring advanced scanning and efficient logging options. HackerHelper combines functionality and ease of use, making it an essential resource for cybersecurity professionals.",
@@ -1196,11 +1198,11 @@
       "pushedAt": "2026-02-17T23:21:01Z",
       "createdAt": "2024-06-18T11:53:25Z",
       "archived": false,
-      "score": 43,
+      "score": 39,
       "scoreReasons": [
         "stars×2=16",
         "forks×3=3",
-        "recency+8",
+        "recency+4",
         "domain+10",
         "readme+6"
       ],
@@ -1242,15 +1244,14 @@
       "pushedAt": "2024-11-12T18:04:48Z",
       "createdAt": "2024-11-12T16:32:43Z",
       "archived": false,
-      "score": 34,
+      "score": 27,
       "scoreReasons": [
         "stars×2=10",
         "forks×3=3",
-        "recency+8",
-        "domain+10",
-        "readme+3"
+        "recency+4",
+        "domain+10"
       ],
-      "summary": "HXCC is a simple yet powerful tool designed to scan web applications for common HTTP vulnerabilities. It's written in Python and utilizes the requests and socket libraries for network communication.",
+      "summary": "HXCC is a vulnerability scanner for Cross-Site tracing, Clickjacking, Cors, Host-Header injection",
       "highlights": "5 stars / 1 forks",
       "story": null,
       "tags": [
@@ -1258,12 +1259,90 @@
       ],
       "mentions": [],
       "readme": {
-        "present": true,
+        "present": false,
         "url": "https://github.com/Zierax/HXCC-scanner#readme",
-        "summary": "HXCC is a simple yet powerful tool designed to scan web applications for common HTTP vulnerabilities. It's written in Python and utilizes the requests and socket libraries for network communication.",
+        "summary": "",
         "highlights": []
       },
       "tier": "signal"
+    },
+    {
+      "key": "Zierax/iamziad",
+      "owner": "Zierax",
+      "name": "iamziad",
+      "label": null,
+      "license": null,
+      "url": "https://github.com/Zierax/iamziad",
+      "homepage": null,
+      "links": {},
+      "headSha": null,
+      "headUrl": null,
+      "apiDescription": "personal site",
+      "language": "JavaScript",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-11-05T22:33:13Z",
+      "pushedAt": "2026-11-05T22:33:08Z",
+      "createdAt": "2026-10-09T13:00:01Z",
+      "archived": false,
+      "score": 15,
+      "scoreReasons": [
+        "recency+15"
+      ],
+      "summary": "personal site",
+      "highlights": "0 stars / 0 forks",
+      "story": null,
+      "tags": [
+        "JavaScript"
+      ],
+      "mentions": [],
+      "readme": {
+        "present": false,
+        "url": "https://github.com/Zierax/iamziad#readme",
+        "summary": "",
+        "highlights": []
+      },
+      "tier": "archive"
+    },
+    {
+      "key": "Zierax/LLM-Arabic-Tax-fert-EXP",
+      "owner": "Zierax",
+      "name": "LLM-Arabic-Tax-fert-EXP",
+      "label": null,
+      "license": null,
+      "url": "https://github.com/Zierax/LLM-Arabic-Tax-fert-EXP",
+      "homepage": null,
+      "links": {},
+      "headSha": null,
+      "headUrl": null,
+      "apiDescription": "",
+      "language": "Python",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-10-26T00:34:06Z",
+      "pushedAt": "2026-10-26T00:34:02Z",
+      "createdAt": "2026-10-25T16:51:32Z",
+      "archived": false,
+      "score": 8,
+      "scoreReasons": [
+        "recency+8"
+      ],
+      "summary": "Public repository — see README on GitHub.",
+      "highlights": "0 stars / 0 forks",
+      "story": null,
+      "tags": [
+        "Python"
+      ],
+      "mentions": [],
+      "readme": {
+        "present": false,
+        "url": "https://github.com/Zierax/LLM-Arabic-Tax-fert-EXP#readme",
+        "summary": "",
+        "highlights": []
+      },
+      "tier": "archive"
     },
     {
       "key": "Zierax/My-Recon-Methology",
@@ -1281,15 +1360,15 @@
       "apiDescription": "",
       "language": null,
       "topics": [],
-      "stars": 79,
+      "stars": 78,
       "forks": 22,
-      "updatedAt": "2026-09-25T11:50:29Z",
+      "updatedAt": "2026-11-10T15:08:28Z",
       "pushedAt": "2025-05-05T06:38:14Z",
       "createdAt": "2025-04-09T10:36:04Z",
       "archived": false,
-      "score": 273,
+      "score": 271,
       "scoreReasons": [
-        "stars×2=158",
+        "stars×2=156",
         "forks×3=66",
         "recency+15",
         "domain+20",
@@ -1328,22 +1407,23 @@
         ],
         "benchmark": "https://github.com/Zierax/NHE-Architecture/blob/NHE-Architecture/NHE-Edge/results/NUMBERS.md"
       },
-      "headSha": "2d36361",
-      "headUrl": "https://github.com/Zierax/NHE-Architecture/commit/2d363615bc608f82663720aa82f71c1d27df6ed6",
+      "headSha": "467ea69",
+      "headUrl": "https://github.com/Zierax/NHE-Architecture/commit/467ea6994a09f792242e00fa9f7529b42d1447a6",
       "apiDescription": "you LLM will not hallucinate again",
       "language": "Python",
       "topics": [],
       "stars": 0,
       "forks": 0,
-      "updatedAt": "2026-09-23T21:19:42Z",
-      "pushedAt": "2026-09-23T21:19:37Z",
+      "updatedAt": "2026-10-04T03:23:22Z",
+      "pushedAt": "2026-10-04T03:23:18Z",
       "createdAt": "2026-08-18T07:39:51Z",
       "archived": false,
-      "score": 35,
+      "score": 32,
       "scoreReasons": [
-        "recency+15",
+        "recency+8",
         "domain+14",
-        "readme+6"
+        "readme+6",
+        "benchmark-table+4"
       ],
       "summary": "A guardrail for small models in places where a hallucination hurts: sub-second suppression on sub-1B edge LLMs, running on-device with no retraining and no GPU farm.",
       "highlights": "Gemma 3 1B · p<0.001 hard bench · zero control breaks · research-phase",
@@ -1355,9 +1435,11 @@
       "readme": {
         "present": true,
         "url": "https://github.com/Zierax/NHE-Architecture#readme",
-        "summary": "No-Hallucinations-Ever — fixing hallucinations on small models without retraining.",
+        "summary": "No-Hallucinations-Ever — suppressing hallucinations in sub-1B models at runtime, without retraining, on CPU, inside a 24-hour field window.",
         "highlights": [
-          "- NHE-Edge/ — working. Gemma 3 1B, jitter detector + soft scaling (0.3) in the"
+          "Runs on-device, sub-1B, CPU Gemma 3 1B, fp16, no CUDA results/latency.json",
+          "No retraining weights on disk unchanged; 32 neurons scaled at inference core/runtimerollback.py",
+          "Latency acceptable in the field +20.5% per token, 160 ms once per firing results/latency.json"
         ]
       },
       "tier": "flagship"
@@ -1384,9 +1466,9 @@
       "pushedAt": "2026-09-03T23:25:19Z",
       "createdAt": "2026-07-27T09:36:22Z",
       "archived": false,
-      "score": 37,
+      "score": 30,
       "scoreReasons": [
-        "recency+15",
+        "recency+8",
         "domain+8",
         "readme+10",
         "benchmark-table+4"
@@ -1430,14 +1512,13 @@
       "pushedAt": "2024-05-27T04:12:15Z",
       "createdAt": "2024-05-23T13:58:41Z",
       "archived": false,
-      "score": 25,
+      "score": 18,
       "scoreReasons": [
         "stars×2=10",
-        "recency+8",
-        "domain+4",
-        "readme+3"
+        "recency+4",
+        "domain+4"
       ],
-      "summary": "Reconizer is a powerful and comprehensive reconnaissance tool designed to automate the process of gathering information about a target domain. It integrates various tools to perform subdomain enumeration, DNS reconnaissance, CORS scanning, IP resolution, port scanning, visual rec",
+      "summary": "Public repository — see README on GitHub.",
       "highlights": "5 stars / 0 forks",
       "story": null,
       "tags": [
@@ -1445,9 +1526,9 @@
       ],
       "mentions": [],
       "readme": {
-        "present": true,
+        "present": false,
         "url": "https://github.com/Zierax/Reconizer#readme",
-        "summary": "Reconizer is a powerful and comprehensive reconnaissance tool designed to automate the process of gathering information about a target domain. It integrates various tools to perform subdomain enumeration, DNS reconnaissance, CORS scanning, IP resolution, port scanning, visual rec",
+        "summary": "",
         "highlights": []
       },
       "tier": "signal"
@@ -1477,9 +1558,9 @@
       "pushedAt": "2026-05-13T17:45:38Z",
       "createdAt": "2026-05-13T10:43:26Z",
       "archived": false,
-      "score": 26,
+      "score": 24,
       "scoreReasons": [
-        "recency+4",
+        "recency+2",
         "domain+8",
         "readme+10",
         "benchmark-table+4"
@@ -1529,11 +1610,11 @@
       "pushedAt": "2026-03-10T04:20:55Z",
       "createdAt": "2026-03-10T03:41:26Z",
       "archived": false,
-      "score": 44,
+      "score": 37,
       "scoreReasons": [
         "stars×2=8",
         "forks×3=3",
-        "recency+15",
+        "recency+8",
         "domain+12",
         "readme+6"
       ],
@@ -1553,50 +1634,6 @@
         ]
       },
       "tier": "spotlight"
-    },
-    {
-      "key": "Zierax/TinyML-Malware-Detector_-Planck-99-",
-      "owner": "Zierax",
-      "name": "TinyML-Malware-Detector_-Planck-99-",
-      "label": "TinyML Malware Detector",
-      "license": null,
-      "url": "https://github.com/Zierax/TinyML-Malware-Detector_-Planck-99-",
-      "homepage": "https://github.com/Division-36/Planck-99_PublicBenchmarks",
-      "links": {
-        "site": "https://github.com/Division-36/Planck-99_PublicBenchmarks"
-      },
-      "headSha": null,
-      "headUrl": null,
-      "apiDescription": "Benchmark",
-      "language": null,
-      "topics": [],
-      "stars": 1,
-      "forks": 0,
-      "updatedAt": "2026-07-04T06:02:25Z",
-      "pushedAt": "2026-04-01T22:54:24Z",
-      "createdAt": "2026-03-20T15:02:06Z",
-      "archived": false,
-      "score": 10,
-      "scoreReasons": [
-        "stars×2=2",
-        "recency+8"
-      ],
-      "summary": "Early public benchmark lineage for Planck-99, per its own README. Marked under development upstream.",
-      "highlights": "1 stars / 0 forks",
-      "story": null,
-      "tags": [
-        "TinyML",
-        "Malware Detection",
-        "Benchmarks"
-      ],
-      "mentions": [],
-      "readme": {
-        "present": false,
-        "url": "https://github.com/Zierax/TinyML-Malware-Detector_-Planck-99-#readme",
-        "summary": "",
-        "highlights": []
-      },
-      "tier": "archive"
     },
     {
       "key": "Zierax/Truthimatics_Public",
@@ -1620,11 +1657,11 @@
       "pushedAt": "2026-06-05T02:14:07Z",
       "createdAt": "2026-05-03T04:42:51Z",
       "archived": false,
-      "score": 39,
+      "score": 35,
       "scoreReasons": [
         "stars×2=2",
         "forks×3=3",
-        "recency+8",
+        "recency+4",
         "domain+16",
         "readme+6",
         "benchmark-table+4"
@@ -1662,9 +1699,9 @@
       "pushedAt": "2026-09-10T16:49:19Z",
       "createdAt": "2026-09-10T16:46:11Z",
       "archived": false,
-      "score": 21,
+      "score": 14,
       "scoreReasons": [
-        "recency+15",
+        "recency+8",
         "domain+6"
       ],
       "summary": "Non-idempotency fault detector for Linux isolation tools.",
@@ -1702,10 +1739,10 @@
       "pushedAt": "2026-05-13T09:08:07Z",
       "createdAt": "2026-04-07T17:18:26Z",
       "archived": false,
-      "score": 52,
+      "score": 48,
       "scoreReasons": [
         "stars×2=2",
-        "recency+8",
+        "recency+4",
         "org+12",
         "domain+20",
         "readme+6",
@@ -1760,14 +1797,15 @@
         "embedded-systems-real-time"
       ],
       "stars": 0,
-      "forks": 0,
+      "forks": 1,
       "updatedAt": "2026-08-23T05:00:17Z",
       "pushedAt": "2026-08-23T04:36:48Z",
       "createdAt": "2026-08-20T05:47:02Z",
       "archived": false,
-      "score": 44,
+      "score": 43,
       "scoreReasons": [
-        "recency+8",
+        "forks×3=3",
+        "recency+4",
         "org+12",
         "domain+14",
         "readme+6",
@@ -1824,17 +1862,17 @@
         "malware-detection",
         "tinyml"
       ],
-      "stars": 9,
+      "stars": 10,
       "forks": 1,
-      "updatedAt": "2026-08-13T21:19:33Z",
+      "updatedAt": "2026-11-05T19:31:50Z",
       "pushedAt": "2026-08-13T21:19:30Z",
       "createdAt": "2026-03-23T18:55:37Z",
       "archived": false,
-      "score": 77,
+      "score": 86,
       "scoreReasons": [
-        "stars×2=18",
+        "stars×2=20",
         "forks×3=3",
-        "recency+8",
+        "recency+15",
         "org+12",
         "domain+26",
         "readme+6",
@@ -1863,56 +1901,6 @@
       "tier": "flagship"
     },
     {
-      "key": "Division-36/Syrth_PublicBenchmark",
-      "owner": "Division-36",
-      "name": "Syrth_PublicBenchmark",
-      "label": "SYRTH",
-      "license": null,
-      "url": "https://github.com/Division-36/Syrth_PublicBenchmark",
-      "homepage": null,
-      "links": {},
-      "headSha": null,
-      "headUrl": null,
-      "apiDescription": "Scan Your Risk Trace History",
-      "language": null,
-      "topics": [],
-      "stars": 0,
-      "forks": 0,
-      "updatedAt": "2026-04-05T13:32:44Z",
-      "pushedAt": "2026-04-05T13:32:39Z",
-      "createdAt": "2026-04-04T23:38:57Z",
-      "archived": false,
-      "score": 50,
-      "scoreReasons": [
-        "recency+4",
-        "org+12",
-        "domain+20",
-        "readme+10",
-        "benchmark-table+4"
-      ],
-      "summary": "AST-derived Python vulnerability classifier with explainable traces, eight CWE categories, and a C-engine benchmark path.",
-      "highlights": "0 CWE-89 SQLi arg:userinput → sink:execute · 1 CWE-79 XSS arg:userinput → sink:rendertostring · 2 CWE-284 IDOR arg:docid → sink:db.find (no auth decorator)",
-      "story": null,
-      "tags": [
-        "SAST",
-        "CWE",
-        "AST",
-        "C Engine"
-      ],
-      "mentions": [],
-      "readme": {
-        "present": true,
-        "url": "https://github.com/Division-36/Syrth_PublicBenchmark#readme",
-        "summary": "SYRTH is an AST-based vulnerability detection system for Python source code. It parses code into security-relevant function traces, encodes them into token sequences, and classifies them into 8 common CWE vulnerability categories using a trained neural network.",
-        "highlights": [
-          "0 CWE-89 SQLi arg:userinput → sink:execute",
-          "1 CWE-79 XSS arg:userinput → sink:rendertostring",
-          "2 CWE-284 IDOR arg:docid → sink:db.find (no auth decorator)"
-        ]
-      },
-      "tier": "spotlight"
-    },
-    {
       "key": "Division-36/Z-Jail",
       "owner": "Division-36",
       "name": "Z-Jail",
@@ -1928,8 +1916,8 @@
         ],
         "benchmark": "https://github.com/Division-36/Z-Jail/blob/main/docs/BENCHMARKS.md"
       },
-      "headSha": "d43d388",
-      "headUrl": "https://github.com/Division-36/Z-Jail/commit/d43d38825f6dec9d1c7bc20ec9bd9551b529f641",
+      "headSha": "bccc4ba",
+      "headUrl": "https://github.com/Division-36/Z-Jail/commit/bccc4baec122950640eca4d619197007de5eba41",
       "apiDescription": "A lightweight, multi-layer Linux sandbox combining namespaces, pivot_root, seccomp-bpf, capability dropping, and an evidence-based verdict engine (Truthimatics Public Version) for secure, auditable code execution.",
       "language": "C",
       "topics": [
@@ -1940,15 +1928,15 @@
         "capabilities",
         "container"
       ],
-      "stars": 74,
+      "stars": 73,
       "forks": 12,
-      "updatedAt": "2026-08-26T20:06:27Z",
-      "pushedAt": "2026-08-26T19:33:11Z",
+      "updatedAt": "2026-10-16T20:27:04Z",
+      "pushedAt": "2026-10-16T11:46:20Z",
       "createdAt": "2026-06-02T21:38:08Z",
       "archived": false,
-      "score": 320,
+      "score": 318,
       "scoreReasons": [
-        "stars×2=148",
+        "stars×2=146",
         "forks×3=36",
         "recency+8",
         "org+12",
@@ -2031,7 +2019,7 @@
       "readme": {
         "present": true,
         "url": "https://github.com/Division-36/Z-Jail#readme",
-        "summary": "text ┌──────────────────────────────────────────────────────┐ │ Z-Jail │ ├──────────────────────────────────────────────────────┤ │ rlimits (CPU, AS, NOFILE, NPROC caps) │ │ Namespaces (mount, pid, net, ipc, uts) │ │ pivotroot (chroot on steroids) │ │ Capabilities (drop all, lock",
+        "summary": "text ┌──────────────────────────────────────────────────────┐ │ Z-Jail │ ├──────────────────────────────────────────────────────┤ │ rlimits (CPU, AS, NOFILE, NPROC caps) │ │ Namespaces (mount, pid, net, ipc, uts) │ │ pivotroot (chroot on steroids) │ │ NONEWPRIVS (no privilege esc",
         "highlights": [
           "Binary size 81 KiB 20+ MiB 40+ MiB 70 KiB 1 MiB",
           "write 1 stdout/stderr + report pipe",
@@ -2074,11 +2062,11 @@
       "pushedAt": "2026-08-13T04:08:34Z",
       "createdAt": "2026-06-07T02:35:40Z",
       "archived": false,
-      "score": 82,
+      "score": 78,
       "scoreReasons": [
         "stars×2=18",
         "forks×3=6",
-        "recency+8",
+        "recency+4",
         "org+12",
         "domain+24",
         "readme+10",
@@ -2105,6 +2093,61 @@
         ]
       },
       "tier": "flagship"
+    },
+    {
+      "key": "Division-36/Syrth",
+      "owner": "Division-36",
+      "name": "Syrth",
+      "label": "Syrth",
+      "license": "MIT",
+      "url": "https://github.com/Division-36/Syrth",
+      "homepage": null,
+      "links": {},
+      "headSha": null,
+      "headUrl": null,
+      "apiDescription": "Reports the nearest vulnerability class to Python code, with evidence and a likelihood. A risk-surface mapper, not a verdict machine.",
+      "language": "Python",
+      "topics": [
+        "ast",
+        "code-security",
+        "python",
+        "sast",
+        "security",
+        "static-analysis",
+        "taint-analysis",
+        "vulnerability-detection"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-11-11T00:51:16Z",
+      "pushedAt": "2026-11-24T06:37:08Z",
+      "createdAt": "2026-07-08T18:09:32Z",
+      "archived": false,
+      "score": 20,
+      "scoreReasons": [
+        "org+12",
+        "domain+20 (curated)",
+        "curated spotlight"
+      ],
+      "summary": "Static analysis for Python that reports the nearest vulnerability class with evidence and a likelihood. A risk-surface mapper, not a verdict machine — no accuracy score is published.",
+      "highlights": "risk surface mapper, not a verdict machine · produces no accuracy score",
+      "story": null,
+      "tags": [
+        "SAST",
+        "CWE",
+        "Python",
+        "Risk surface"
+      ],
+      "readme": {
+        "present": true,
+        "summary": "Static analysis for Python that reports the nearest vulnerability class to your code, with the evidence and a likelihood.",
+        "highlights": [
+          "risk surface mapper, not a verdict machine",
+          "produces no accuracy score"
+        ]
+      },
+      "mentions": [],
+      "tier": "spotlight"
     }
   ],
   "excluded": {
@@ -2113,7 +2156,6 @@
       "Division-36/.github",
       "Division-36/Axiom-Hacker",
       "Division-36/AxiomWAF_PublicBenckmark",
-      "Division-36/Syrth",
       "Zierax/30K-nuclei-templates",
       "Zierax/AD-Tools-Resources",
       "Zierax/Acqui-Finder",
@@ -2302,11 +2344,12 @@
     ]
   },
   "readmeFetch": {
-    "requested": 29,
-    "fetched": 28,
+    "requested": 26,
+    "fetched": 25,
     "failed": [
       "Zierax/G-dorks"
     ],
     "failures": []
-  }
+  },
+  "retieredAt": "2026-12-02T06:15:08.703Z"
 }
