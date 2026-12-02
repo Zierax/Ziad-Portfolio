@@ -45,8 +45,8 @@ import {
 
 type ViewMode = "dossier" | "terminal" | "document";
 
-import { ExternalLink, Award, Mic, ShieldCheck } from "lucide-react";
-import { acceptances, coverage, disclosureNote, featuredTalk, identityLinks, selfMeasuredWork } from "@/data/siteExtras";
+import { ExternalLink, Award, Mic } from "lucide-react";
+import { acceptances, coverage, disclosureNote, featuredTalk, identityLinks } from "@/data/siteExtras";
 const proofMetrics = [
   { label: "Public repos", value: `${githubSignal.publicRepos}`, note: "GitHub profile" },
   { label: "Repo stars", value: `${githubSignal.combinedOwnedRepoStars}`, note: "owned public repos" },
@@ -68,7 +68,8 @@ const labRepoKey: Record<string, string> = {
   "Z-Jail": "Division-36/Z-Jail",
   "Z-Privesc": "Division-36/Z-Privesc",
   "Axiom-WAF": "Division-36/AxiomWAF-Brain_PublicBenchmarks",
-  SYRTH: "Division-36/Syrth_PublicBenchmark",
+  "AxiomWAF-Brain": "Division-36/AxiomWAF-Brain_PublicBenchmarks",
+  Syrth: "Division-36/Syrth",
   mcOS: "Division-36/mcOS",
 };
 
@@ -464,7 +465,7 @@ const Portfolio = () => {
                     </h2>
                   </div>
                   <p className="text-sm leading-7 text-muted-foreground">
-                    Division-36 is presented as a lab identity without exposing private material. The visible portfolio points to public benchmarks and repositories: Planck-99, Z-Jail, Z-Privesc, Axiom-WAF, SYRTH, and mcOS.
+                    Division-36 is presented as a lab identity without exposing private material. The visible portfolio points to public benchmarks and repositories: Planck-99, Z-Jail, Z-Privesc, AxiomWAF-Brain, Syrth and mcOS.
                   </p>
                 </div>
 
@@ -1053,32 +1054,6 @@ const Portfolio = () => {
                         ))}
                       </ul>
                     </div>
-                  </div>
-                </div>
-
-                <div className="mt-14 border-t border-border pt-10">
-                  <div className="flex items-center gap-2">
-                    <ShieldCheck size={16} className="text-terminal-amber" />
-                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-terminal-amber">
-                      {selfMeasuredWork.disclaimer}
-                    </p>
-                  </div>
-                  <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-                    {selfMeasuredWork.systems.map((system) => (
-                      <a
-                        key={system.name}
-                        href={system.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="border border-border bg-background/60 p-4 transition-colors hover:border-terminal-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-amber"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <h3 className="font-cyber text-lg text-foreground">{system.name}</h3>
-                          <ArrowUpRight size={13} className="text-terminal-amber" />
-                        </div>
-                        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{system.summary}</p>
-                      </a>
-                    ))}
                   </div>
                 </div>
 

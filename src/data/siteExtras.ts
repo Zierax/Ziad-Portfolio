@@ -153,36 +153,6 @@ export const identityLinks: EvidenceLink[] = [
   { label: "TryHackMe", url: "https://tryhackme.com/p/Zierax" },
 ];
 
-/**
- * Self-measured, methodology public, not third-party certified.
- * That exact qualification is the one the claims guardrails require.
- */
-export const selfMeasuredWork = {
-  disclaimer: "Self-measured, methodology public, not third-party certified.",
-  systems: [
-    {
-      name: "Planck-99",
-      summary: "Two-tier disclosure model for auditable edge detection; 96.28% on an unseen IoT corpus with a declared 12.18% false-positive rate. No cloud, GPU or FPU.",
-      url: "https://planck-99.pages.dev",
-    },
-    {
-      name: "Z-Jail",
-      summary: "~81 KiB sandbox, seven ordered isolation layers, a 24-syscall seccomp-BPF allowlist and BLAKE2b audit fingerprints. MIT.",
-      url: "https://github.com/Division-36/Z-Jail",
-    },
-    {
-      name: "Z-Privesc",
-      summary: "17 checks, 37/37 recall on planted targets, 2.65 s full scan, 0 false positives, 0.86 GTFOBins coverage. MIT.",
-      url: "https://github.com/Division-36/Z-Privesc",
-    },
-    {
-      name: "Syrth",
-      summary: "95.7% class coverage, 100% determinism and rename invariance, 89% patch kill, 624 tests. MIT.",
-      url: "https://github.com/Division-36/Syrth",
-    },
-  ],
-};
-
 export const disclosureNote = {
   title: "What is deliberately not here",
   items: [
