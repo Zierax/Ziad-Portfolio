@@ -143,6 +143,66 @@ const QUOTES: readonly ZyoLine[] = [
   },
 ];
 
+/**
+ * Operating notes, chosen by trigger rather than shuffled. A line that is
+ * clever on the first click becomes "a sound the site makes" by the tenth,
+ * so these stay plain, short and factual. The joke lives in one line in five,
+ * never in the common path. All text here is original to this site.
+ */
+const OPERATING_NOTES: Record<string, readonly string[]> = {
+  click: [
+    "input received.",
+    "noted.",
+    "wake state confirmed.",
+    "attention acknowledged.",
+    "pointer event logged. nothing inferred.",
+    "you have my attention. use it sparingly.",
+    "idle is a valid state.",
+  ],
+  drag: [
+    "position is a suggestion.",
+    "moving under manual control.",
+    "origin recorded, then released.",
+    "carried. trajectory is yours.",
+  ],
+  sleep: [
+    "idle is a valid state.",
+    "no input. standing by.",
+    "quiet mode. nothing collected.",
+  ],
+  wake: [
+    "signal restored.",
+    "back in the loop.",
+    "input detected. resuming.",
+  ],
+  miss: [
+    "path resolved to empty set.",
+    "unmapped address. no record follows.",
+    "coordinate not in dossier.",
+  ],
+  play: [
+    "audio streamed from source. no tracking.",
+    "playback active.",
+    "sound on. logs unchanged.",
+  ],
+  maxims: [
+    "a clean log is not evidence of a quiet system.",
+    "the safest data is the data you never collected.",
+    "demo is a claim. logs are an argument.",
+    "proof scales. confidence does not.",
+    "measure first. name it after.",
+  ],
+};
+
+/** Pick without repeating any of the last few lines from the same pool. */
+function pickLine(pool: string, memory: Record<string, number>): string {
+  const lines = OPERATING_NOTES[pool] ?? OPERATING_NOTES.click;
+  const previous = memory[pool] ?? -1;
+  const next = (previous + 1 + Math.floor(Math.random() * (lines.length - 1))) % lines.length;
+  memory[pool] = next;
+  return lines[next];
+}
+
 /** Real dossier facts only — built from the generated snapshot, never hardcoded. */
 function buildFacts(profile: ProfileModule | null): ZyoLine[] {
   const facts: ZyoLine[] = [
@@ -300,6 +360,7 @@ function PlayerPanel(props: PlayerPanelProps) {
 const ZyoAssistant: React.FC = () => {
   const [mood, setMood] = useState<Mood>('idle');
   const [isBlinking, setIsBlinking] = useState(false);
+  const [fidget, setFidget] = useState(0);
   const [statusText, setStatusText] = useState(LOGS[0]);
 
   const [isDragging, setIsDragging] = useState(false);
@@ -328,8 +389,10 @@ const ZyoAssistant: React.FC = () => {
   const blockedUntilRef = useRef(0);
 
   const [speech, setSpeech] = useState<ZyoLine | null>(null);
+  const speechRef = useRef<ZyoLine | null>(null);
   const speechTimer = useRef<number | null>(null);
   const factIdx = useRef(0);
+  const lineMemory = useRef<Record<string, number>>({});
   const profileRef = useRef<ProfileModule | null>(null);
 
   // Refs mutated by the rAF loop — never state.
@@ -451,6 +514,19 @@ const ZyoAssistant: React.FC = () => {
     };
   }, []);
 
+  // Rare idle fidget on its own clock, separate from breath and blink. A
+  // limbless character has no hands to fidget with, so the antenna moves:
+  // a small tilt that resolves itself on the next tick. Excluded under
+  // reduced motion and suppressed while the pointer is active.
+  useEffect(() => {
+    if (reducedMotion.current) return;
+    const id = window.setInterval(() => {
+      if (draggingRef.current || Date.now() - lastMoveRef.current < 20000) return;
+      setFidget((n) => (n + 1) % 3);
+    }, 20000);
+    return () => window.clearInterval(id);
+  }, []);
+
   // ----------------------------------------
   // 🧠 MOOD ENGINE (discrete, 4s cadence)
   // ----------------------------------------
@@ -470,20 +546,17 @@ const ZyoAssistant: React.FC = () => {
         setStatusText("DREAM_MODE");
         return;
       }
-      const rand = Math.random();
-      if (rand < 0.3) {
-        setMood('coding');
-        setStatusText("INDEXING_DOSSIER");
-      } else if (rand < 0.6) {
-        // Close cursor? Stare back, don't look away.
-        const dx = mouseRef.current.x - (posRef.current.x + 55);
-        const dy = mouseRef.current.y - (posRef.current.y + 34);
-        const near = Math.hypot(dx, dy) < CURIOUS_RADIUS_PX;
+      // Event-driven, not a roulette. Watching means the cursor is close;
+      // idle is the resting state and needs no animation to justify itself.
+      if (speechRef.current !== null) return;
+      const dx = mouseRef.current.x - (posRef.current.x + 55);
+      const dy = mouseRef.current.y - (posRef.current.y + 34);
+      if (Math.hypot(dx, dy) < CURIOUS_RADIUS_PX) {
         setMood('watching');
-        setStatusText(near ? "CURIOUS" : "ON_WATCH");
+        setStatusText("CURIOUS");
       } else {
         setMood('idle');
-        setStatusText(LOGS[Math.floor(Math.random() * LOGS.length)]);
+        setStatusText(LOGS[factIdx.current % LOGS.length]);
       }
     };
     const timer = setInterval(loop, 4000);
@@ -524,27 +597,35 @@ const ZyoAssistant: React.FC = () => {
   // 🖱️ DRAG (clamped) + CLICK-TO-SPEAK + DISMISS
   // ----------------------------------------
 
-  const speak = useCallback(() => {
-    let lines: ZyoLine[];
+  const speak = useCallback((trigger: string | React.SyntheticEvent = "click") => {
+    const key = typeof trigger === "string" ? trigger : "click";
+    let line: ZyoLine;
     try {
-      // Deterministic interleave: one quote per three facts, walked by a single
-      // incrementing index, so the sequence is reproducible and no line can
-      // be starved by another.
       const facts = buildFacts(profileRef.current);
-      lines = facts.flatMap((fact, i) => (i % 3 === 2 ? [fact, QUOTES[((i / 3) | 0) % QUOTES.length]] : [fact]));
-      if (lines.length === 0) {
-        lines = [{ text: "TIP — type 'help' in the terminal to start exploring" }];
+      const roll = Math.random();
+      if (roll < 0.16 && QUOTES.length > 0) {
+        // Sourced lines stay rare and always carry attribution. A quote
+        // dispenser is not a character.
+        line = QUOTES[factIdx.current % QUOTES.length];
+      } else if (roll < 0.34 && facts.length > 0) {
+        line = facts[factIdx.current % facts.length];
+        setMood('coding');
+        setStatusText("INDEXING_DOSSIER");
+      } else {
+        line = { text: pickLine(key, lineMemory.current) };
+        if (key === "drag") setStatusText("MANUAL_CONTROL");
       }
     } catch {
-      lines = [{ text: "TIP — type 'help' in the terminal to start exploring" }];
+      line = { text: "TIP — type 'help' in the terminal to start exploring" };
     }
-    setSpeech(lines[factIdx.current % lines.length]);
     factIdx.current += 1;
-    lastMoveRef.current = Date.now(); // attention wakes the pet
+    speechRef.current = line;
+    setSpeech(line);
+    lastMoveRef.current = Date.now();
     if (!reducedMotion.current) setBounceKey((b) => b + 1);
     if (speechTimer.current !== null) window.clearTimeout(speechTimer.current);
     speechTimer.current = window.setTimeout(() => {
-      if (mountedRef.current) setSpeech(null);
+      if (mountedRef.current) { speechRef.current = null; setSpeech(null); }
     }, SPEECH_HIDE_MS);
   }, []);
 
@@ -591,7 +672,8 @@ const ZyoAssistant: React.FC = () => {
     setIsDragging(false);
     setMood('idle');
     const moved = Math.hypot(e.clientX - downPos.current.x, e.clientY - downPos.current.y);
-    if (moved < CLICK_DRAG_THRESHOLD_PX) speak();
+    if (moved < CLICK_DRAG_THRESHOLD_PX) speak("click");
+    else speak("drag");
   }, [speak]);
 
   // Touch: single-finger drag mirrors the mouse path.
@@ -622,7 +704,8 @@ const ZyoAssistant: React.FC = () => {
     setMood('idle');
     const t = e.changedTouches[0];
     const moved = Math.hypot(t.clientX - downPos.current.x, t.clientY - downPos.current.y);
-    if (moved < CLICK_DRAG_THRESHOLD_PX) speak();
+    if (moved < CLICK_DRAG_THRESHOLD_PX) speak("click");
+    else speak("drag");
   };
 
   useEffect(() => {
@@ -1079,9 +1162,9 @@ const ZyoAssistant: React.FC = () => {
                   change is engine-dependent, so the style is what actually
                   guarantees the settle. */}
               <g
-                transform={`rotate(${ANTENNA_TILT[mood]} 55 16)`}
+                transform={`rotate(${ANTENNA_TILT[mood] + (fidget === 1 ? 7 : fidget === 2 ? -5 : 0)} 55 16)`}
                 style={{
-                  transform: `rotate(${ANTENNA_TILT[mood]}deg)`,
+                  transform: `rotate(${ANTENNA_TILT[mood] + (fidget === 1 ? 7 : fidget === 2 ? -5 : 0)}deg)`,
                   transformOrigin: "55px 16px",
                   transformBox: "view-box",
                   transition: reducedMotion.current ? undefined : "transform 600ms cubic-bezier(0.34, 1.3, 0.64, 1)",
@@ -1109,6 +1192,8 @@ const ZyoAssistant: React.FC = () => {
                   reads as two discs, which is a known generated-image tell.
                   Group transform is written per-frame by the rAF loop, which
                   composes the gaze counter-lean with the per-mood squash. */}
+              <ellipse cx="55" cy="108" rx="20" ry="4" fill="hsl(var(--zyo-deep))" opacity="0.22" aria-hidden="true" />
+
               <g ref={leanRef} aria-hidden="true">
                 <path d="M 55 14 C 72 14 88 32 89 60 C 90 84 76 104 55 104 C 34 104 20 84 21 60 C 22 32 38 14 55 14 Z" fill="url(#zyo-cream-grad)" stroke="hsl(var(--zyo-line))" strokeWidth="1.5" />
 
@@ -1146,12 +1231,25 @@ const ZyoAssistant: React.FC = () => {
                   </g>
                 )}
 
+                {/* Lids — a state swap, never per-frame motion. Half-lid means
+                    watching or reporting; a lower lid means being handled.
+                    The pupil still travels underneath, so the gaze remains
+                    legible without redrawing the face on every frame. */}
+                {!isBlinking && mood !== 'sleeping' && (mood === 'watching' || mood === 'dragged' || speech !== null) && (
+                  <g fill="hsl(var(--zyo-body))" aria-hidden="true">
+                    <path d={`M 37 33 Q 44 ${mood === 'dragged' ? 43 : 39} 51 33 Z`} />
+                    <path d={`M 59 33 Q 66 ${mood === 'dragged' ? 43 : 39} 73 33 Z`} />
+                  </g>
+                )}
+
                 {/* Mouth — deeper than the previous 2.5px arc, which rendered as
                     a single solid pixel row at true size and read as a seam.
                     Sleep uses a shorter, lower, flatter line so that sleeping is
                     no longer the happiest-looking state. */}
                 {isBlinking || mood === 'sleeping' ? (
                   <path d="M 52 55 L 58 55" fill="none" stroke="hsl(var(--zyo-eye))" strokeWidth="1.9" strokeLinecap="round" />
+                ) : speech !== null ? (
+                  <ellipse cx="55" cy="54" rx="2.6" ry="2" fill="hsl(var(--zyo-eye))" />
                 ) : (
                   <path d="M 49 51 Q 55 58 61 51" fill="none" stroke="hsl(var(--zyo-eye))" strokeWidth="1.9" strokeLinecap="round" />
                 )}
