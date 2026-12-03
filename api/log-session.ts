@@ -49,6 +49,24 @@ const MAX_FIELD = 200;
 const MAX_SUMMARY_RETRIES = 3;
 const API = "https://api.github.com";
 
+/**
+ * Three names appear in this repo's history. The first working version used
+ * GITHUB_TOKEN; commit e8578b0 ("Fix environment variable name") changed it to
+ * the malformed ITHUB_TOKEN, which is what the last working deployment used;
+ * GH_TOKEN was also used elsewhere. Accept all three so whichever name is
+ * actually provisioned in Vercel keeps working. Values are never logged or
+ * echoed — only the fact that one was found.
+ */
+const TOKEN_NAMES = ["GITHUB_TOKEN", "ITHUB_TOKEN", "GH_TOKEN"] as const;
+
+function resolveToken(): string | undefined {
+  for (const name of TOKEN_NAMES) {
+    const value = process.env[name];
+    if (typeof value === "string" && value.trim().length > 0) return value;
+  }
+  return undefined;
+}
+
 /** Correlation id only. Never derived from visitor data. */
 const rid = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
@@ -205,13 +223,14 @@ async function route(req: Req, res: Res) {
     });
   }
 
-  const token = process.env.GITHUB_TOKEN;
+  const token = resolveToken();
   if (!token) {
     return send(req, res, 500, {
       code: "configuration_error",
-      title: "GITHUB_TOKEN is not configured.",
+      title: "No GitHub token is configured.",
       status: 500,
-      detail: "Set the GITHUB_TOKEN environment variable in Vercel. Nothing was stored.",
+      detail: `Set one of ${TOKEN_NAMES.join(", ")} in Vercel. Nothing was stored.`,
+      acceptedNames: [...TOKEN_NAMES],
     });
   }
 
