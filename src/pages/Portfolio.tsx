@@ -1126,8 +1126,13 @@ const Portfolio = () => {
           </div>
         </div>
         <div className="border-t border-border/60">
-          <p className="mx-auto max-w-[1500px] px-4 py-3 text-center font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground/70 md:px-8">
-            No cookies · No tracking · Provider host logs only · <Link to="/privacy" className="underline hover:text-terminal-green">Privacy & disclaimers</Link>
+          <p className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-3 text-center font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground/70 md:px-8">
+            <span className="text-terminal-amber/70" aria-hidden>◈</span>
+            <span>Snapshot {githubSignal.refreshed} · {githubSignal.publicRepos} public repos · {division36Systems.length} lab systems</span>
+            <span aria-hidden>·</span>
+            <span>1 session record per visit, disclosed in <Link to="/privacy" className="underline hover:text-terminal-green">Privacy</Link></span>
+            <span aria-hidden>·</span>
+            <span><Link to="/privacy" className="underline hover:text-terminal-green">Claims & disclaimers</Link></span>
           </p>
         </div>
       </footer>

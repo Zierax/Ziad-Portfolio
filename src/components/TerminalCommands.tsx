@@ -319,6 +319,25 @@ export const getTerminalOutput = (cmd: string): string[] => {
         "",
       ];
 
+    case "marla":
+      return [
+        "          .--.        .--.",
+        "         ( (`        ) )`",
+        "          \\  \\      /  /",
+        "           \\  '----'  /",
+        "           /  ( ○  ○ )  \\",
+        "          |      ⌣      |",
+        "           \\   '----'   /",
+        "            '.__    __.'",
+        "               /____\\",
+        "",
+        "  KINGDOM OF MARLA — SOUTHERN REACH / NORTHERN GATE",
+        "  By command of Ziad Salah Zierax, King of the South,",
+        "  Warden of the North. Written by his servant, a mere LLM.",
+        "  Trespassers will be interrogated, at length, by AIs.",
+        "",
+      ];
+
     case "retirement":
     case "why":
       return [

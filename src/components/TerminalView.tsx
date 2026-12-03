@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { getTerminalOutput } from "./TerminalCommands";
-import { Search, ShieldCheck, Sparkles, TerminalSquare, ArrowUpRight } from "lucide-react";
+import { Search, ShieldCheck, Sparkles, TerminalSquare, ArrowUpRight, Copy, Check } from "lucide-react";
 
 const TerminalView = () => {
   const [input, setInput] = useState("");
@@ -15,6 +15,7 @@ const TerminalView = () => {
     },
   ]);
   const [commandHistory, setCommandHistory] = useState<string[]>([]);
+  const [copied, setCopied] = useState(false);
   const [historyIndex, setHistoryIndex] = useState(-1);
   const terminalEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -23,6 +24,27 @@ const TerminalView = () => {
   useEffect(() => {
     terminalEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [history]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const typing = target?.tagName === "INPUT" || target?.tagName === "TEXTAREA";
+      if (e.key === "Escape") {
+        inputRef.current?.blur();
+        return;
+      }
+      if (!typing && e.key === "/") {
+        e.preventDefault();
+        inputRef.current?.focus();
+      } else if (!typing && e.key === "?") {
+        e.preventDefault();
+        inputRef.current?.focus();
+        void executeCommand("help");
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const executeCommand = (cmd: string) => {
     const output = getTerminalOutput(cmd);
@@ -38,6 +60,24 @@ const TerminalView = () => {
     setHistoryIndex(-1);
     setInput("");
   };
+
+  const copyCitation = useCallback(async () => {
+    const text = [
+      "Ziad Salah (Zierax, 0xzyo)",
+      "Mission-Critical Systems Safety, Security and Sustainability Engineer (MCS-SSS)",
+      "Founder @ Division-36 · Independent XAI Researcher",
+      "https://github.com/Zierax",
+      "ORCID: https://orcid.org/0009-0002-6813-2416",
+      "Evidence dossier: https://ziad-portfolio-six.vercel.app/portfolio",
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -195,15 +235,26 @@ const TerminalView = () => {
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           className="flex-1 bg-transparent border-none outline-none text-foreground font-mono text-sm placeholder:text-muted-foreground/60"
-          placeholder="Type help, then drill into github, division36, mentions, opsec..."
+          placeholder="Type help to begin · / focus · ? help · Esc blur"
           autoFocus
           spellCheck={false}
           autoComplete="off"
           aria-label="Terminal command input"
         />
-        <div className="hidden items-center gap-1 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground sm:flex">
-          <Sparkles size={12} className="text-terminal-amber" />
-          proof
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={(event) => { event.stopPropagation(); void copyCitation(); }}
+            className="inline-flex items-center gap-1.5 border border-terminal-green/30 px-2 py-1 text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:border-terminal-green hover:text-terminal-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-green"
+            aria-label="Copy citation block"
+          >
+            {copied ? <Check size={12} /> : <Copy size={12} />}
+            {copied ? "Copied" : "Cite"}
+          </button>
+          <div className="hidden items-center gap-1 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground sm:flex">
+            <Sparkles size={12} className="text-terminal-amber" />
+            proof
+          </div>
         </div>
       </form>
     </div>
