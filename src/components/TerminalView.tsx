@@ -114,6 +114,24 @@ const TerminalView = () => {
       className="crt-contained relative overflow-hidden rounded-md border border-terminal-green/30 bg-[#020403] font-mono shadow-[0_26px_80px_rgba(0,0,0,0.45)]"
       onClick={() => inputRef.current?.focus()}
     >
+      <style>{`
+        @keyframes zyo-marla-reveal {
+          from { clip-path: inset(0 100% 0 0); opacity: 0; }
+          to   { clip-path: inset(0 0 0 0); opacity: 1; }
+        }
+        @keyframes zyo-marla-glow {
+          0%, 100% { text-shadow: none; }
+          50% { text-shadow: 0 0 10px rgba(57,255,107,0.45); }
+        }
+        .marla-line {
+          display: block;
+          animation: zyo-marla-reveal 240ms steps(16, end) both;
+        }
+        .marla-crown { animation: zyo-marla-glow 1.8s ease-in-out 1.4s 2; }
+        @media (prefers-reduced-motion: reduce) {
+          .marla-line, .marla-crown { animation: none; }
+        }
+      `}</style>
       <div className="relative z-10 border-b border-terminal-green/20 bg-[#07100b]">
         <div className="flex items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-3">
@@ -205,6 +223,8 @@ const TerminalView = () => {
                 const isHeader = line.includes("═══") || line.includes("───") || line.includes("╔");
                 const isWarn = line.includes("[!]") || line.includes("[*]");
                 const isOk = line.includes("[✓]") || line.includes("[OK]");
+                const isMarla = entry.command.trim().toLowerCase() === "marla";
+                const isCrown = isMarla && lineIdx < 14;
 
                 return (
                   <div
@@ -213,7 +233,10 @@ const TerminalView = () => {
                       ${isHeader ? "text-terminal-green" : ""}
                       ${isWarn ? "text-terminal-amber" : ""}
                       ${isOk ? "text-terminal-green" : "text-foreground/80"}
+                      ${isMarla ? "marla-line" : ""}
+                      ${isCrown ? "marla-crown" : ""}
                     `}
+                    style={isMarla ? { animationDelay: `${lineIdx * 95}ms` } : undefined}
                   >
                     {line || " "}
                   </div>

@@ -141,7 +141,7 @@ const Landing = () => {
             {/* Proof footer — static, verifiable, no marquee */}
             <footer className="z-30 shrink-0 border-t border-terminal-green/15 bg-black/90 px-5 md:px-8 py-3 flex flex-col sm:flex-row items-center justify-center gap-x-8 gap-y-1 font-mono text-[11px] tracking-widest text-muted-foreground text-center">
                 <span><span className="text-terminal-green">#9 EGYPT</span> · TOP 90 WORLDWIDE — HACKERONE VDP</span>
-                <span><span className="text-terminal-amber">IEEE AIITA ’26</span> — PTRR ACCEPTED</span>
+                <span><span className="text-terminal-amber">CanSecWest ’26</span> — AI IN DEFENSE SPEAKER</span>
                 <span className="hidden lg:inline">12+ VULNS / 48H · 7 CRITICAL</span>
             </footer>
         </div>

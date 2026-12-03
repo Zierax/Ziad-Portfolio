@@ -15,6 +15,7 @@ const SITE = "https://ziad-portfolio-six.vercel.app";
 interface RouteMeta {
   title: string;
   description: string;
+  image?: string;
 }
 
 const DEFAULT_META: RouteMeta = {
@@ -60,6 +61,14 @@ function setMeta(attr: "name" | "property", key: string, content: string) {
   el.setAttribute("content", content);
 }
 
+function setTwitterCard(meta: RouteMeta) {
+  setMeta("name", "twitter:card", "summary_large_image");
+  setMeta("name", "twitter:title", meta.title);
+  setMeta("name", "twitter:description", meta.description);
+  setMeta("name", "twitter:image", meta.image ?? "https://github.com/Zierax.png");
+  setMeta("name", "twitter:site", "@Zierax_x");
+}
+
 function setCanonical(href: string) {
   let el = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   if (!el) {
@@ -81,6 +90,11 @@ export function RouteMeta() {
     setMeta("property", "og:title", meta.title);
     setMeta("property", "og:description", meta.description);
     setMeta("property", "og:url", url);
+    setMeta("property", "og:type", "website");
+    setMeta("property", "og:site_name", "Ziad Salah — Public Research Dossier");
+    setMeta("property", "og:image", meta.image ?? "https://github.com/Zierax.png");
+    setMeta("property", "og:image:alt", `${meta.title} — Ziad Salah (Zierax)`);
+    setTwitterCard(meta);
     setCanonical(url);
   }, [pathname]);
 

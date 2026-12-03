@@ -1,4 +1,27 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+
+# This site publishes llms.txt and welcomes AI search crawlers.
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
 
 Sitemap: https://ziad-portfolio-six.vercel.app/sitemap.xml

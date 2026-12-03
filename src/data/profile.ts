@@ -288,45 +288,48 @@ export const externalMentions: EnrichedMention[] = MENTIONS.map((m) => ({
 }));
 
 export const skills = {
-  logic: [
-    "Truthimatics",
-    "Deterministic Reasoning",
-    "Formal Logic Invariants",
-    "Quantum-Kernel Features",
-    "Signal Deconvolution",
+  "Offensive security": [
+    "Recon methodology (published raw in My-Recon-Methology)",
+    "Vulnerability research & coordinated disclosure",
+    "Web/API and Active Directory assessment",
+    "Bug bounty triage (12 findings, 7 critical in 48h)",
+    "CTF competition (EYCC 1st place)",
   ],
-  cybersecurity: [
-    "Kernel-Level Auditing",
-    "Quantum Security Logic",
-    "SAST/DAST Engineering",
-    "Vulnerability Research",
-    "WAF Architecture",
-    "Web/API Pentesting",
-    "Active Directory Pentesting",
-    "Bug Bounty Hunting CTF",
+  "Systems & kernels": [
+    "Linux namespaces / pivot_root / capability dropping / NO_NEW_PRIVS",
+    "seccomp-BPF 24-syscall allowlists (Z-Jail)",
+    "eBPF syscall capture for behaviour-only detection (Planck-99)",
+    "Zero-heap static allocation, WCET and Fault Containment Regions (mcOS)",
+    "Zephyr HAL on Cortex-M0/M3/M33/M4",
+    "Static C99 binaries with zero runtime dependencies",
   ],
-  engineering: [
-    "Sub-Microsecond Latency Optimization",
-    "C-Header Pipeline Integration",
-    "Low-Latency C/C++",
-    "Python/Rust Interop",
-    "TinyML Deployment",
-    "JavaScript/TypeScript React",
+  "Detection engineering": [
+    "On-device behavioural malware classification (37 KB / 34 ns)",
+    "Fixed-point INT8/INT16 inference without GPU, cloud or FPU",
+    "Deterministic WAF hypotheses (MCC 0.9712 at 200 samples)",
+    "Python taint tracing with tree-sitter (Syrth)",
+    "BLAKE2b-256 audit fingerprints and JSON verdict trails",
   ],
-  research: [
-    "Metacognitive AI Audit",
-    "Neural Music Perception",
-    "Structural Activation Potential",
-    "Dual Process Theory",
-    "Cognitive Load Theory",
-    "HLM/LME Modeling",
+  "Formal methods & reasoning": [
+    "Truthimatics — evidence-driven determinism framework",
+    "Metacognitive automation-bias auditing (ABI / CSI / TIIS)",
+    "Black-box reasoning engines for phonosemantic structure",
+    "Blind BLS transit search with physics false-positive audits",
+    "Formal logic invariants and impossibility arguments",
   ],
-  business: [
-    "Marketing Manager",
-    "Digital Advertising",
-    "Strategic Communication",
-    "Social Media Management",
-    "Professional Copywriting",
+  "Research practice": [
+    "Reproducible public benchmarks with train/eval separation",
+    "Versioned Zenodo DOIs and preprint pipelines",
+    "Peer review correspondence and revision cycles",
+    "Latency, recall and false-positive measurement",
+    "Evidence-first writing — every claim maps to repo, benchmark or DOI",
+  ],
+  "Engineering": [
+    "C99 and C11 systems code",
+    "Python tooling and data pipelines",
+    "TypeScript / React interfaces and serverless APIs",
+    "GitHub Actions automation and snapshot pipelines",
+    "Software/opsec documentation with threat-model framing",
   ],
 };
 
@@ -442,6 +445,7 @@ export const certifications = [
 ];
 
 export const awards = [
+  { title: "CanSecWest 2026 — AI in Defense Extension speaker", date: "Nov 2026", issuer: "CanSecWest", description: "Invited to give the opening remarks and introduce Track C at the first AI in Defense Extension. Talk: 'Open the Box, Not the Weights', a two-tier disclosure model demonstrated with the 37 KB Planck-99 engine." },
   { title: "HackerOne VDP — #9 Egypt · Top 90 Worldwide", date: "Jan-Mar 2026", issuer: "HackerOne", description: "Ranking scoped to the January-March 2026 VDP leaderboard window, not presented as a permanent current rank — verifiable via the linked HackerOne profile." },
   { title: "1st Place — EYCC CTF", date: "2025", issuer: "HackClub Egypt", description: "Winning first high-school-only CTF in Egypt." },
   { title: "TryHackMe — Top 2% Global", date: "Active", issuer: "TryHackMe" }

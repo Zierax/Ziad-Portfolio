@@ -254,7 +254,7 @@ const AcademicPortfolio = () => {
                         <p className="font-serif font-bold text-slate-900">{profileData.name} | Curriculum Vitae</p>
                         <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-2">{new Date().getFullYear()} — Research Intelligence Portfolio</p>
                         <p className="text-[10px] text-slate-400 mt-3">
-                            No cookies · No tracking · Provider host logs only · <Link to="/privacy" className="underline hover:text-blue-600">Privacy & disclaimers</Link>
+                            One session record per visit · <Link to="/privacy" className="underline hover:text-blue-600">Privacy & disclaimers</Link>
                         </p>
                     </div>
                 </footer>
