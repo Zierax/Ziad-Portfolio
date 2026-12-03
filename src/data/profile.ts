@@ -123,11 +123,11 @@ export const academicResearches: AcademicResearch[] = [
   {
     title: "Axiom-Astrophysics: White-Box Pulsar Signal Integrity Auditor",
     date: "2026",
-    description: "Logic-driven auditing engine for pulsar signal analysis. Version 1.1 validated at 87.5% precision with 0.006% false-positive rate.",
+    description: "White-box auditing engine for astrophysical signals. v2.2 reports population MCC 0.9689, leave-class-out FRB AUROC 0.9997 and a 31-record real-file Voyager audit (p_fused=0.0006), with superseded figures disclosed in the README.",
     journalOrConference: "Independent (SSRN)",
     link: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7235123",
     status: "Independent Research",
-    impact: "87.5% precision · 0.006% FP (v1.1 validated)"
+    impact: "MCC 0.9689 · FRB AUROC 0.9997 · 31-record Voyager audit"
   },
   {
     title: "Constant Discrepancy of Deterministic Fp-Linear Gadgets and the Lifting Barrier for AC0-Frege Lower Bounds",

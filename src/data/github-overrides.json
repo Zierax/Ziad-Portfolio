@@ -148,8 +148,8 @@
     },
     "Zierax/Axiom-Astrophysics": {
       "story": "Pulsar-signal auditing that caught Voyager 1 end-to-end across 69 real telescope signals.",
-      "highlights": "87.5% precision · 0.006% FP · v1.1 validated",
-      "summary": "White-box audits of pulsar signals, built so every verdict shows its work. Caught Voyager 1 end-to-end; version 1.1 holds 87.5% precision at 0.006% false positives."
+      "highlights": "MCC 0.9689 · FRB AUROC 0.9997 · 31-record Voyager audit",
+      "summary": "White-box audits of astrophysical signals, built so every verdict shows its work. v2.2: population MCC 0.9689, leave-class-out FRB AUROC 0.9997, and a 31-record real-file Voyager audit (p_fused=0.0006) with false-positive caveats disclosed."
     },
     "Zierax/Axiom-Qsecurity": {
       "summary": "Benchmark-report-only repo for a quantum-kernel syscall classifier, published with enforced train/eval separation. Research-phase figures, not production evidence.",

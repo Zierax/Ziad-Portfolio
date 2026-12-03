@@ -11,7 +11,11 @@
     "refresh:github": "node scripts/refresh-github-data.mjs",
     "retier:github": "node scripts/refresh-github-data.mjs --retier-only",
     "test:github": "node scripts/refresh-github-data.mjs --self-test",
-    "check:zyo": "node scripts/check-zyo-tokens.mjs"
+    "check:zyo": "node scripts/check-zyo-tokens.mjs",
+    "check:lines": "node scripts/check-line-endings.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "check:claims": "node scripts/check-claims.mjs",
+    "check:all": "npm run check:zyo && npm run check:lines && npm run check:claims && npx tsc --noEmit -p tsconfig.app.json"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

@@ -18,7 +18,7 @@ const CURIOUS_RADIUS_PX = 130;
 
 const PLAYLIST = [
   { id: 1, name: "God Alert", artist: "Creator", file: "https://github.com/Zierax/Ziad-Portfolio/raw/refs/heads/main/src/music/God%20Alert.mp3" },
-  { id: 2, name: "Creator's Move", artist: "Ziad", file: "https://github.com/Zierax/Ziad-Portfolio/raw/refs/heads/main/src/music/The Creator´s%20move.mp3" },
+  { id: 2, name: "Creator's Move", artist: "Ziad", file: "https://github.com/Zierax/Ziad-Portfolio/raw/refs/heads/main/src/music/The%20Creator%C2%B4s%20move.mp3" },
   { id: 3, name: "Fallen Cathedral", artist: "System", file: "https://github.com/Zierax/Ziad-Portfolio/raw/refs/heads/main/src/music/The%20Fallen%20Cathedral.mp3" },
   { id: 4, name: "The Holy Theft", artist: "Rogue", file: "https://github.com/Zierax/Ziad-Portfolio/raw/refs/heads/main/src/music/The%20Holy%20Theft.mp3" },
   { id: 5, name: "Whiplash", artist: "Vibes", file: "https://github.com/Zierax/Ziad-Portfolio/raw/refs/heads/main/src/music/Whiplash.mp3" },
@@ -299,17 +299,17 @@ function PlayerPanel(props: PlayerPanelProps) {
           <p className="text-xs font-bold text-foreground truncate" aria-live="polite">{track.name}</p>
           <p className="text-[11px] text-muted-foreground font-mono">{track.artist} · OPT-IN AUDIO</p>
         </div>
-        <button onClick={props.onClose} aria-label="Close music player" className="p-1.5 rounded-full text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-green">
+        <button onClick={props.onClose} aria-label="Close music player" className="p-2.5 min-h-[36px] min-w-[36px] rounded-full text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-green">
           <X size={14} />
         </button>
       </div>
 
       <div className="flex items-center gap-3">
-        <button onClick={props.onPrev} aria-label="Previous track" className="p-1.5 rounded-full text-muted-foreground hover:text-terminal-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-green"><SkipBack size={16} /></button>
+        <button onClick={props.onPrev} aria-label="Previous track" className="p-2.5 min-h-[36px] min-w-[36px] rounded-full text-muted-foreground hover:text-terminal-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-green"><SkipBack size={16} /></button>
         <button onClick={props.onToggle} aria-label={props.isPlaying ? "Pause" : "Play"} className="p-2 bg-terminal-green rounded-full text-black hover:bg-terminal-green/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-green">
           {props.isPlaying ? <Pause size={16} fill="black" /> : <Play size={16} fill="black" />}
         </button>
-        <button onClick={props.onNext} aria-label="Next track" className="p-1.5 rounded-full text-muted-foreground hover:text-terminal-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-green"><SkipForward size={16} /></button>
+        <button onClick={props.onNext} aria-label="Next track" className="p-2.5 min-h-[36px] min-w-[36px] rounded-full text-muted-foreground hover:text-terminal-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-green"><SkipForward size={16} /></button>
         <div
           className="flex-1 rounded-full cursor-pointer py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-green"
           onClick={props.onSeek}
@@ -330,7 +330,7 @@ function PlayerPanel(props: PlayerPanelProps) {
       <p className="mt-1 text-right font-mono text-[10px] text-muted-foreground">{props.positionText}</p>
 
       <div className="mt-2 flex items-center gap-2">
-        <button onClick={props.onMute} aria-label={props.isMuted ? "Unmute" : "Mute"} className="p-1.5 rounded-full text-muted-foreground hover:text-terminal-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-green">
+        <button onClick={props.onMute} aria-label={props.isMuted ? "Unmute" : "Mute"} className="p-2.5 min-h-[36px] min-w-[36px] rounded-full text-muted-foreground hover:text-terminal-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-green">
           {props.isMuted || props.volume === 0
             ? <VolumeX size={14} />
             : <Volume2 size={14} />}
@@ -463,6 +463,7 @@ const ZyoAssistant: React.FC = () => {
     window.addEventListener('mousemove', handleMouse, { passive: true });
 
     let frame: number;
+    let lastWritten = { x: NaN, y: NaN, gx: NaN, gy: NaN, sy: NaN };
     const update = () => {
       const ease = reducedMotion.current ? 1 : 0.08;
       if (!draggingRef.current) {
@@ -471,9 +472,11 @@ const ZyoAssistant: React.FC = () => {
           y: posRef.current.y + (targetRef.current.y - posRef.current.y) * ease,
         };
       }
-      if (botRef.current) {
-        botRef.current.style.transform =
-          `translate3d(${posRef.current.x}px, ${posRef.current.y}px, 0)`;
+      const px = Math.round(posRef.current.x * 100) / 100;
+      const py = Math.round(posRef.current.y * 100) / 100;
+      if (botRef.current && (px !== lastWritten.x || py !== lastWritten.y)) {
+        botRef.current.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+        lastWritten.x = px; lastWritten.y = py;
       }
       // Gaze follows the cursor, but deliberately not 1:1 and never centred.
       // Three reasons, each measured or documented rather than taste:
@@ -493,16 +496,18 @@ const ZyoAssistant: React.FC = () => {
         const dist = Math.min(GAZE_MAX_PX, Math.sqrt(dx * dx + dy * dy) / 110);
         const gx = Math.cos(angle) * dist + GAZE_BIAS_X;
         const gy = Math.sin(angle) * dist + GAZE_BIAS_Y;
-        pupilGroupRef.current.setAttribute(
-          "transform",
-          `translate(${gx.toFixed(2)},${gy.toFixed(2)})`
-        );
-        const lean = Math.max(-LEAN_MAX_DEG, Math.min(LEAN_MAX_DEG, -gx * 0.55));
+        const rgx = Math.round(gx * 100) / 100;
+        const rgy = Math.round(gy * 100) / 100;
         const sy = MOOD_SQUASH[moodRef.current];
-        leanRef.current.setAttribute(
-          "transform",
-          `rotate(${lean.toFixed(2)} 55 58) translate(55 104) scale(1 ${sy}) translate(-55 -104)`
-        );
+        if (rgx !== lastWritten.gx || rgy !== lastWritten.gy || sy !== lastWritten.sy) {
+          pupilGroupRef.current.setAttribute("transform", `translate(${rgx},${rgy})`);
+          const lean = Math.max(-LEAN_MAX_DEG, Math.min(LEAN_MAX_DEG, -rgx * 0.55));
+          leanRef.current.setAttribute(
+            "transform",
+            `rotate(${lean.toFixed(2)} 55 58) translate(55 104) scale(1 ${sy}) translate(-55 -104)`
+          );
+          lastWritten.gx = rgx; lastWritten.gy = rgy; lastWritten.sy = sy;
+        }
       }
       frame = requestAnimationFrame(update);
     };
@@ -1053,6 +1058,8 @@ const ZyoAssistant: React.FC = () => {
               rather than addresses. Announced politely when a line lands. */}
           <div
             role="status"
+            aria-live="polite"
+            aria-atomic="true"
             onMouseEnter={holdSpeech}
             onMouseLeave={releaseSpeech}
             className={`
@@ -1192,7 +1199,7 @@ const ZyoAssistant: React.FC = () => {
                   reads as two discs, which is a known generated-image tell.
                   Group transform is written per-frame by the rAF loop, which
                   composes the gaze counter-lean with the per-mood squash. */}
-              <ellipse cx="55" cy="108" rx="20" ry="4" fill="hsl(var(--zyo-deep))" opacity="0.22" aria-hidden="true" />
+              <ellipse cx="55" cy="105" rx="18" ry="3" fill="hsl(var(--zyo-deep))" opacity="0.22" aria-hidden="true" />
 
               <g ref={leanRef} aria-hidden="true">
                 <path d="M 55 14 C 72 14 88 32 89 60 C 90 84 76 104 55 104 C 34 104 20 84 21 60 C 22 32 38 14 55 14 Z" fill="url(#zyo-cream-grad)" stroke="hsl(var(--zyo-line))" strokeWidth="1.5" />
