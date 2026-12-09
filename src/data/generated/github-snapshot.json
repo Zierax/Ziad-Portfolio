@@ -1,5 +1,5 @@
 {
-  "refreshedAt": "2026-12-07T18:53:51.134Z",
+  "refreshedAt": "2026-12-02T06:03:11.878Z",
   "source": "github-api",
   "schemaVersion": 2,
   "method": {
@@ -17,7 +17,7 @@
     "zierax": {
       "login": "Zierax",
       "htmlUrl": "https://github.com/Zierax",
-      "publicRepos": 132,
+      "publicRepos": 131,
       "followers": 109,
       "following": 69,
       "location": "Egypt",
@@ -37,13 +37,13 @@
   },
   "totals": {
     "zieraxOwnedRepoStars": 544,
-    "zieraxOwnedRepoForks": 104,
-    "zieraxOwnedRepoCount": 95,
+    "zieraxOwnedRepoForks": 105,
+    "zieraxOwnedRepoCount": 94,
     "division36OwnedRepoStars": 95,
     "division36OwnedRepoForks": 16,
     "division36OwnedRepoCount": 9,
     "combinedOwnedRepoStars": 639,
-    "combinedOwnedRepoForks": 120
+    "combinedOwnedRepoForks": 121
   },
   "tiers": {
     "flagship": [
@@ -60,7 +60,6 @@
     ],
     "spotlight": [
       "Zierax/fl-studio-mcp",
-      "Division-36/Syrth",
       "Division-36/AxiomWAF-Brain_PublicBenchmarks",
       "Division-36/mcOS",
       "Zierax/Axiom-Vesuvius",
@@ -68,10 +67,11 @@
       "Zierax/Truthimatics_Public",
       "Zierax/Axiom-Recruit",
       "Zierax/Axiom-Bio",
+      "Zierax/Purce",
       "Zierax/Axiom-LRM",
       "Zierax/Axiom-Qsecurity",
-      "Zierax/Purce",
-      "Zierax/Riptar"
+      "Zierax/Riptar",
+      "Division-36/Syrth"
     ],
     "signal": [
       "Zierax/GoogleDorker",
@@ -95,7 +95,6 @@
     ],
     "archive": [
       "Zierax/iamziad",
-      "Zierax/NP-vs-coNP",
       "Zierax/usenix26_artifact",
       "Zierax/CVE-2018-13379",
       "Zierax/CVE-2023-50094_POC",
@@ -297,7 +296,7 @@
         "benchmark-table+4"
       ],
       "summary": "White-box audits of astrophysical signals, built so every verdict shows its work. v2.2: population MCC 0.9689, leave-class-out FRB AUROC 0.9997, and a 31-record real-file Voyager audit (p_fused=0.0006) with false-positive caveats disclosed.",
-      "highlights": "MCC 0.9689 · FRB AUROC 0.9997 · 31-record Voyager audit",
+      "highlights": "MCC 0.9689 · FRB AUROC 0.9997 · 31-record Voyager audit · falsifiable caveats",
       "story": "Pulsar-signal auditing that caught Voyager 1 end-to-end across 69 real telescope signals.",
       "tags": [
         "Python"
@@ -1240,19 +1239,20 @@
       "language": "Python",
       "topics": [],
       "stars": 5,
-      "forks": 0,
+      "forks": 1,
       "updatedAt": "2026-07-04T06:02:19Z",
       "pushedAt": "2024-11-12T18:04:48Z",
       "createdAt": "2024-11-12T16:32:43Z",
       "archived": false,
-      "score": 24,
+      "score": 27,
       "scoreReasons": [
         "stars×2=10",
+        "forks×3=3",
         "recency+4",
         "domain+10"
       ],
       "summary": "HXCC is a vulnerability scanner for Cross-Site tracing, Clickjacking, Cors, Host-Header injection",
-      "highlights": "5 stars / 0 forks",
+      "highlights": "5 stars / 1 forks",
       "story": null,
       "tags": [
         "Python"
@@ -1278,12 +1278,12 @@
       "headSha": null,
       "headUrl": null,
       "apiDescription": "personal site",
-      "language": "CSS",
+      "language": "JavaScript",
       "topics": [],
       "stars": 0,
       "forks": 0,
-      "updatedAt": "2026-12-03T20:13:28Z",
-      "pushedAt": "2026-12-03T19:13:24Z",
+      "updatedAt": "2026-11-05T22:33:13Z",
+      "pushedAt": "2026-11-05T22:33:08Z",
       "createdAt": "2026-10-09T13:00:01Z",
       "archived": false,
       "score": 15,
@@ -1294,7 +1294,7 @@
       "highlights": "0 stars / 0 forks",
       "story": null,
       "tags": [
-        "CSS"
+        "JavaScript"
       ],
       "mentions": [],
       "readme": {
@@ -1445,45 +1445,6 @@
       "tier": "flagship"
     },
     {
-      "key": "Zierax/NP-vs-coNP",
-      "owner": "Zierax",
-      "name": "NP-vs-coNP",
-      "label": null,
-      "license": "NOASSERTION",
-      "url": "https://github.com/Zierax/NP-vs-coNP",
-      "homepage": null,
-      "links": {},
-      "headSha": null,
-      "headUrl": null,
-      "apiDescription": "",
-      "language": "Python",
-      "topics": [],
-      "stars": 0,
-      "forks": 0,
-      "updatedAt": "2026-12-06T09:58:52Z",
-      "pushedAt": "2026-12-06T10:09:57Z",
-      "createdAt": "2026-12-06T08:35:56Z",
-      "archived": false,
-      "score": 15,
-      "scoreReasons": [
-        "recency+15"
-      ],
-      "summary": "Public repository — see README on GitHub.",
-      "highlights": "0 stars / 0 forks",
-      "story": null,
-      "tags": [
-        "Python"
-      ],
-      "mentions": [],
-      "readme": {
-        "present": false,
-        "url": "https://github.com/Zierax/NP-vs-coNP#readme",
-        "summary": "",
-        "highlights": []
-      },
-      "tier": "archive"
-    },
-    {
       "key": "Zierax/Purce",
       "owner": "Zierax",
       "name": "Purce",
@@ -1505,9 +1466,9 @@
       "pushedAt": "2026-09-03T23:25:19Z",
       "createdAt": "2026-07-27T09:36:22Z",
       "archived": false,
-      "score": 26,
+      "score": 30,
       "scoreReasons": [
-        "recency+4",
+        "recency+8",
         "domain+8",
         "readme+10",
         "benchmark-table+4"
@@ -1907,11 +1868,11 @@
       "pushedAt": "2026-08-13T21:19:30Z",
       "createdAt": "2026-03-23T18:55:37Z",
       "archived": false,
-      "score": 79,
+      "score": 86,
       "scoreReasons": [
         "stars×2=20",
         "forks×3=3",
-        "recency+8",
+        "recency+15",
         "org+12",
         "domain+26",
         "readme+6",
@@ -1938,63 +1899,6 @@
         ]
       },
       "tier": "flagship"
-    },
-    {
-      "key": "Division-36/Syrth",
-      "owner": "Division-36",
-      "name": "Syrth",
-      "label": "Syrth",
-      "license": "MIT",
-      "url": "https://github.com/Division-36/Syrth",
-      "homepage": null,
-      "links": {},
-      "headSha": null,
-      "headUrl": null,
-      "apiDescription": "Reports the nearest vulnerability class to Python code, with evidence and a likelihood. A risk-surface mapper, not a verdict machine.",
-      "language": "Python",
-      "topics": [
-        "ast",
-        "code-security",
-        "python",
-        "sast",
-        "security",
-        "static-analysis"
-      ],
-      "stars": 0,
-      "forks": 0,
-      "updatedAt": "2026-11-11T00:51:16Z",
-      "pushedAt": "2026-11-24T06:37:08Z",
-      "createdAt": "2026-07-08T18:09:32Z",
-      "archived": false,
-      "score": 61,
-      "scoreReasons": [
-        "recency+15",
-        "org+12",
-        "domain+20",
-        "readme+10",
-        "benchmark-table+4"
-      ],
-      "summary": "Static analysis for Python that reports the nearest vulnerability class with evidence and a likelihood. A risk-surface mapper, not a verdict machine — no accuracy score is published.",
-      "highlights": "know what the v1 pipeline got wrong docs/withdrawn-v1.md · category coverage 95.7% (111/116) · rank agreement 100% (22/22)",
-      "story": null,
-      "tags": [
-        "SAST",
-        "CWE",
-        "Python",
-        "Risk surface"
-      ],
-      "mentions": [],
-      "readme": {
-        "present": true,
-        "url": "https://github.com/Division-36/Syrth#readme",
-        "summary": "Static analysis for Python that reports the nearest vulnerability class to your code, with the evidence and a likelihood — and verifies its own patches.",
-        "highlights": [
-          "know what the v1 pipeline got wrong docs/withdrawn-v1.md",
-          "category coverage 95.7% (111/116)",
-          "rank agreement 100% (22/22)"
-        ]
-      },
-      "tier": "spotlight"
     },
     {
       "key": "Division-36/Z-Jail",
@@ -2189,6 +2093,61 @@
         ]
       },
       "tier": "flagship"
+    },
+    {
+      "key": "Division-36/Syrth",
+      "owner": "Division-36",
+      "name": "Syrth",
+      "label": "Syrth",
+      "license": "MIT",
+      "url": "https://github.com/Division-36/Syrth",
+      "homepage": null,
+      "links": {},
+      "headSha": null,
+      "headUrl": null,
+      "apiDescription": "Reports the nearest vulnerability class to Python code, with evidence and a likelihood. A risk-surface mapper, not a verdict machine.",
+      "language": "Python",
+      "topics": [
+        "ast",
+        "code-security",
+        "python",
+        "sast",
+        "security",
+        "static-analysis",
+        "taint-analysis",
+        "vulnerability-detection"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-11-11T00:51:16Z",
+      "pushedAt": "2026-11-24T06:37:08Z",
+      "createdAt": "2026-07-08T18:09:32Z",
+      "archived": false,
+      "score": 20,
+      "scoreReasons": [
+        "org+12",
+        "domain+20 (curated)",
+        "curated spotlight"
+      ],
+      "summary": "Static analysis for Python that reports the nearest vulnerability class with evidence and a likelihood. A risk-surface mapper, not a verdict machine — no accuracy score is published.",
+      "highlights": "risk surface mapper, not a verdict machine · produces no accuracy score",
+      "story": null,
+      "tags": [
+        "SAST",
+        "CWE",
+        "Python",
+        "Risk surface"
+      ],
+      "readme": {
+        "present": true,
+        "summary": "Static analysis for Python that reports the nearest vulnerability class to your code, with the evidence and a likelihood.",
+        "highlights": [
+          "risk surface mapper, not a verdict machine",
+          "produces no accuracy score"
+        ]
+      },
+      "mentions": [],
+      "tier": "spotlight"
     }
   ],
   "excluded": {
@@ -2385,11 +2344,12 @@
     ]
   },
   "readmeFetch": {
-    "requested": 27,
-    "fetched": 26,
+    "requested": 26,
+    "fetched": 25,
     "failed": [
       "Zierax/G-dorks"
     ],
     "failures": []
-  }
+  },
+  "retieredAt": "2026-12-02T10:00:16.711Z"
 }

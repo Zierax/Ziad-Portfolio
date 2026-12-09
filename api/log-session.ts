@@ -118,6 +118,14 @@ function sessionId(): string {
   return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+/** First value of a header, bounded. Never used for identity, only context. */
+function header(req: Req, name: string, max = 200): string | null {
+  const raw = req.headers[name];
+  const first = Array.isArray(raw) ? raw[0] : raw;
+  if (typeof first !== "string" || !first.trim()) return null;
+  return first.replace(/[\r\n\t]+/g, " ").trim().slice(0, max);
+}
+
 function declaredBytes(req: Req): number | null {
   const raw = req.headers["content-length"];
   const first = Array.isArray(raw) ? raw[0] : raw;
@@ -247,7 +255,12 @@ async function route(req: Req, res: Res) {
   const org = isTarget ? field(incoming.org, "Unknown", 60) : null;
   const page = field(incoming.page, "/", 120);
 
+  const ua = header(req, "user-agent", 300);
+  const deviceIn = incoming.device;
+  const device = deviceIn && typeof deviceIn === "object" ? deviceIn as Record<string, unknown> : {};
+
   const record = {
+    // Unchanged contract: anything already reading these keeps working.
     receivedAt: stamp,
     session: id,
     ip,
@@ -256,11 +269,41 @@ async function route(req: Req, res: Res) {
     durationSeconds: duration,
     page,
     target: isTarget ? { detected: true, org } : { detected: false },
+
+    // Additive detail. Everything here is either sent by the request itself
+    // or declared by the browser; nothing is fingerprinted.
+    context: {
+      request: { method, path: (req.url || "/").split("?")[0], requestId: header(req, "x-request-id", 60) },
+      network: {
+        // Vercel sets these at the edge; absent locally, so they stay nullable.
+        country: header(req, "x-vercel-ip-country", 40),
+        region: header(req, "x-vercel-ip-country-region", 40),
+        city: header(req, "x-vercel-ip-city", 60),
+        timezone: header(req, "x-vercel-ip-timezone", 60),
+        forwarded: header(req, "x-forwarded-for", 120),
+      },
+      client: {
+        userAgent: ua,
+        language: header(req, "accept-language", 120),
+        secChUa: header(req, "sec-ch-ua", 200),
+        secChUaPlatform: header(req, "sec-ch-ua-platform", 60),
+        secChUaMobile: header(req, "sec-ch-ua-mobile", 8),
+        referer: header(req, "referer", 300),
+      },
+      visit: {
+        flushReason: field(incoming.flushReason, "unknown", 24),
+        visibility: field(incoming.visibility, "unknown", 16),
+      },
+      device,
+    },
   };
 
   // 1. Append one bounded line to summary.md. Retry on concurrent SHA races.
   const targetTag = isTarget ? `**[TARGET DETECTED - ${org}]** ` : "";
-  const line = `${stamp} | IP: ${ip} | Geo: ${geo} | Ref: ${referrer} | Dur: ${duration}s | Page: ${page} | ${targetTag}Session: ${id}\n`;
+  const uaShort = (ua || "unknown").slice(0, 48);
+  const line =
+    `${stamp} | IP: ${ip} | Geo: ${record.context.network.country ?? geo} | Ref: ${referrer} | ` +
+    `Dur: ${duration}s | Page: ${page} | UA: ${uaShort} | ${targetTag}Session: ${id}\n`;
   let appended = false;
   let lastError = "";
   for (let attempt = 0; attempt < MAX_SUMMARY_RETRIES; attempt++) {

@@ -33,14 +33,19 @@ const Privacy = () => {
               <ul className="list-disc list-inside space-y-2 ml-4">
                 <li>On each page load the site sends <strong>one</strong> POST to{" "}
                   <span className="font-mono text-sm">/api/log-session</span>{" "}
-                  containing an approximate time-on-page, the referrer, the path
-                  you landed on, and a flag that is always false. It is not
+                  when you leave or after eight seconds, containing: the path,
+                  the referrer, real time-on-page, and device context your browser
+                  exposes freely — viewport and screen size, pixel ratio,
+                  languages, timezone, colour scheme, reduced-motion preference,
+                  touch support, CPU/memory class and connection type. It is not
                   retried and not sent again on route changes.</li>
                 <li>No cookies, no analytics, no accounts, no newsletters, no cross-site
                   tracking. No browser fingerprinting, WebRTC probing, audio/canvas
                   IDs, or font enumeration.</li>
-                <li>The server records the IP it receives from Vercel&apos;s trusted forwarding
-                  header, plus those four fields, into a private GitHub repository
+                <li>The server adds what the request itself carries: the IP from Vercel&apos;s
+                  trusted forwarding header, plus coarse location (country, region,
+                  city, timezone), user-agent, and accepted languages. Everything is
+                  written to a private GitHub repository
                   (<span className="font-mono text-sm">Zierax/ZiadTraffic</span>): one
                   line in <span className="font-mono text-sm">summary.md</span> and one
                   JSON file per visit under{" "}
