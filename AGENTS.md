@@ -104,8 +104,9 @@ contrast). Do not claim a visual match you did not see.
 
 ## 8. Known gaps, deliberately not yet fixed
 
-- `npm run lint` fails: `typescript-eslint` is missing from
-  `eslint.config.js`. `check:all` is the working gate.
+- `npm run lint` passes with warnings only (react-refresh export warnings in
+  the shadcn ui primitives). `check:all` remains the pre-commit gate; CI runs
+  both in `.github/workflows/quality.yml`.
 - The design remains bilaterally symmetric; a deliberate asymmetry is the
   highest-value visual next step.
 - The remote snapshot bot can reintroduce stale copy if curation is edited

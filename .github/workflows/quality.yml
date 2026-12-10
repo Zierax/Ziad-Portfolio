@@ -1,0 +1,48 @@
+name: quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guards:
+    name: guards + build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Tokens, line endings, known-bad claims, app typecheck.
+      - run: npm run check:all
+      # Standalone strict typecheck for the serverless routes.
+      - run: |
+          npx tsc --noEmit --target ES2022 --lib ES2023,DOM \
+            --module ESNext --moduleResolution bundler --skipLibCheck \
+            --strict --types node api/log-session.ts api/github-meta.ts
+      - run: npm run build
+
+  links:
+    name: live link sweep
+    runs-on: ubuntu-latest
+    # Network-dependent and slow; run it, but keep it visible as its own job.
+    needs: guards
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check:links

@@ -463,7 +463,7 @@ const ZyoAssistant: React.FC = () => {
     window.addEventListener('mousemove', handleMouse, { passive: true });
 
     let frame: number;
-    let lastWritten = { x: NaN, y: NaN, gx: NaN, gy: NaN, sy: NaN };
+    const lastWritten = { x: NaN, y: NaN, gx: NaN, gy: NaN, sy: NaN };
     const update = () => {
       const ease = reducedMotion.current ? 1 : 0.08;
       if (!draggingRef.current) {
