@@ -115,21 +115,31 @@ const TerminalView = () => {
       onClick={() => inputRef.current?.focus()}
     >
       <style>{`
-        @keyframes zyo-marla-reveal {
-          from { clip-path: inset(0 100% 0 0); opacity: 0; }
-          to   { clip-path: inset(0 0 0 0); opacity: 1; }
-        }
-        @keyframes zyo-marla-glow {
-          0%, 100% { text-shadow: none; }
-          50% { text-shadow: 0 0 10px rgba(57,255,107,0.45); }
+        /* Per-character reveal: the line is clipped to a width that steps in
+           one-character jumps, which is what makes it read as a terminal
+           typing rather than a fade. --n is the character count, --w the full
+           width in ch, --d the per-line stagger. */
+        @keyframes zyo-marla-type { from { width: 0; } to { width: var(--w); } }
+        @keyframes zyo-marla-flicker {
+          0%, 44%, 56%, 84%, 100% { opacity: 1; }
+          48% { opacity: 0.45; }
+          52% { opacity: 1; }
+          88% { opacity: 0.65; }
+          92% { opacity: 1; }
         }
         .marla-line {
           display: block;
-          animation: zyo-marla-reveal 240ms steps(16, end) both;
+          white-space: pre;
+          overflow: hidden;
+          animation: zyo-marla-type 460ms steps(var(--n), end) var(--d) both;
         }
-        .marla-crown { animation: zyo-marla-glow 1.8s ease-in-out 1.4s 2; }
+        .marla-crown {
+          animation:
+            zyo-marla-type 460ms steps(var(--n), end) var(--d) both,
+            zyo-marla-flicker 700ms steps(1) calc(var(--d) + 900ms) 1;
+        }
         @media (prefers-reduced-motion: reduce) {
-          .marla-line, .marla-crown { animation: none; }
+          .marla-line, .marla-crown { animation: none; width: auto; }
         }
       `}</style>
       <div className="relative z-10 border-b border-terminal-green/20 bg-[#07100b]">
@@ -224,19 +234,28 @@ const TerminalView = () => {
                 const isWarn = line.includes("[!]") || line.includes("[*]");
                 const isOk = line.includes("[✓]") || line.includes("[OK]");
                 const isMarla = entry.command.trim().toLowerCase() === "marla";
-                const isCrown = isMarla && lineIdx < 14;
+                // The eleven drawn rows (five crown + six banner) get the flicker.
+                const isCrown = isMarla && lineIdx < 11;
 
                 return (
                   <div
                     key={lineIdx}
-                    className={`min-h-[1.2rem] whitespace-pre-wrap break-words text-[13px] leading-6 md:text-sm
+                    className={`min-h-[1.2rem] text-[13px] leading-6 md:text-sm
+                      ${isMarla ? "marla-line" : "whitespace-pre-wrap break-words"}
                       ${isHeader ? "text-terminal-green" : ""}
                       ${isWarn ? "text-terminal-amber" : ""}
                       ${isOk ? "text-terminal-green" : "text-foreground/80"}
-                      ${isMarla ? "marla-line" : ""}
                       ${isCrown ? "marla-crown" : ""}
                     `}
-                    style={isMarla ? { animationDelay: `${lineIdx * 95}ms` } : undefined}
+                    style={
+                      isMarla
+                        ? ({
+                            "--n": Math.max(1, line.length),
+                            "--w": `${line.length}ch`,
+                            "--d": `${lineIdx * 60}ms`,
+                          } as React.CSSProperties)
+                        : undefined
+                    }
                   >
                     {line || " "}
                   </div>
