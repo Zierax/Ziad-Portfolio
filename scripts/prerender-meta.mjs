@@ -51,15 +51,19 @@ function setTag(html, re, replacement) {
   return html.replace(re, replacement);
 }
 
-function buildPage(route) {
-  const meta = metaFor(route);
+function buildPage(route, opts = {}) {
+  const meta = opts.meta ?? metaFor(route);
   const url = canonicalFor(route);
   const image = meta.image ?? OG_IMAGE;
   let html = template;
 
   html = setTag(html, /<title>[\s\S]*?<\/title>/, `<title>${esc(meta.title)}</title>`);
   html = setTag(html, /<meta name="description"[\s\S]*?\/>/, `<meta name="description" content="${esc(meta.description)}" />`);
-  html = setTag(html, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`);
+  // A noindex document must not advertise a canonical, and an internal
+  // placeholder path must never reach production.
+  html = opts.omitCanonical
+    ? html.replace(/\s*<link rel="canonical"[^>]*>/, "")
+    : setTag(html, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`);
   html = setTag(html, /<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${esc(meta.title)}" />`);
   html = setTag(html, /<meta property="og:description"[\s\S]*?\/>/, `<meta property="og:description" content="${esc(meta.description)}" />`);
   html = setTag(html, /<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`);
@@ -96,10 +100,12 @@ function buildPage(route) {
       },
     ],
   };
-  html = html.replace(
-    "</head>",
-    `  <script type="application/ld+json">\n${JSON.stringify(jsonld, null, 2)}\n  </script>\n</head>`
-  );
+  if (!opts.omitJsonLd) {
+    html = html.replace(
+      "</head>",
+      `  <script type="application/ld+json">\n${JSON.stringify(jsonld, null, 2)}\n  </script>\n</head>`
+    );
+  }
 
   // Matching no-JS summary: same subject as the rendered page, never a
   // different offer to the crawler.
@@ -123,10 +129,12 @@ for (const route of staticRoutes()) {
 // A real 404 document: Vercel serves dist/404.html with HTTP 404 for any path
 // with no static file, so an unknown URL is no longer a soft 200.
 {
-  const { html } = buildPage("/__not_found__");
-  const noindex = html
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${NOT_FOUND_META.title}</title>`)
-    .replace("</head>", `  <meta name="robots" content="noindex, follow" />\n</head>`);
+  const { html } = buildPage("/__not_found__", {
+    meta: NOT_FOUND_META,
+    omitCanonical: true,
+    omitJsonLd: true,
+  });
+  const noindex = html.replace("</head>", `  <meta name="robots" content="noindex, follow" />\n</head>`);
   writeFileSync(join(DIST, "404.html"), noindex);
   console.log("  prerendered 404.html                     (HTTP 404, noindex)");
 }
