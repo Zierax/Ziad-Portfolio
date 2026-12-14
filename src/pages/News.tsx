@@ -1,6 +1,7 @@
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import { newsYears, sortedNews, type NewsKind } from "@/data/news";
+import { sortedNews, type NewsKind } from "@/data/news";
 
 /**
  * /news
@@ -18,7 +19,20 @@ const KIND_STYLE: Record<NewsKind, { dot: string; label: string }> = {
   note: { dot: "bg-zyo-cheek", label: "Note" },
 };
 
+const KINDS: NewsKind[] = ["talk", "publication", "award", "coverage", "release", "note"];
+
 const News = () => {
+  const [filter, setFilter] = useState<NewsKind | "all">("all");
+
+  const items = useMemo(
+    () => sortedNews.filter((item) => filter === "all" || item.kind === filter),
+    [filter]
+  );
+  const years = useMemo(
+    () => [...new Set(items.map((item) => item.date.slice(0, 4)))],
+    [items]
+  );
+
   return (
     <div className="min-h-screen bg-background">
       <div className="mx-auto max-w-[1100px] px-4 py-14 md:px-8 md:py-20">
@@ -31,9 +45,47 @@ const News = () => {
           evidence supports, and a listing is called a listing.
         </p>
 
-        <div className="mt-14 space-y-14">
-          {newsYears.map((year) => {
-            const items = sortedNews.filter((item) => item.date.startsWith(year));
+        {/* A kind filter keeps a growing log scannable without hiding
+            anything: every entry is still reachable under "All". */}
+        <div className="mt-10 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by kind">
+          <button
+            type="button"
+            onClick={() => setFilter("all")}
+            aria-pressed={filter === "all"}
+            className={`border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors ${
+              filter === "all"
+                ? "border-terminal-amber bg-terminal-amber/10 text-terminal-amber"
+                : "border-border text-muted-foreground hover:border-terminal-amber/60 hover:text-foreground"
+            }`}
+          >
+            All · {sortedNews.length}
+          </button>
+          {KINDS.map((kind) => {
+            const count = sortedNews.filter((item) => item.kind === kind).length;
+            if (!count) return null;
+            const active = filter === kind;
+            return (
+              <button
+                key={kind}
+                type="button"
+                onClick={() => setFilter(kind)}
+                aria-pressed={active}
+                className={`inline-flex items-center gap-2 border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors ${
+                  active
+                    ? "border-terminal-amber bg-terminal-amber/10 text-terminal-amber"
+                    : "border-border text-muted-foreground hover:border-terminal-amber/60 hover:text-foreground"
+                }`}
+              >
+                <span className={`h-1.5 w-1.5 rounded-full ${KIND_STYLE[kind].dot}`} aria-hidden />
+                {KIND_STYLE[kind].label} · {count}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-12 space-y-14">
+          {years.map((year) => {
+            const yearItems = items.filter((item) => item.date.startsWith(year));
             return (
               <section key={year} aria-labelledby={`year-${year}`}>
                 <div className="flex items-baseline gap-4">
@@ -42,12 +94,12 @@ const News = () => {
                   </h2>
                   <span className="h-px flex-1 bg-border" aria-hidden />
                   <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                    {items.length} {items.length === 1 ? "entry" : "entries"}
+                    {yearItems.length} {yearItems.length === 1 ? "entry" : "entries"}
                   </span>
                 </div>
 
                 <ol className="mt-6 space-y-0 border-l border-border pl-6 md:pl-8">
-                  {items.map((item) => {
+                  {yearItems.map((item) => {
                     const style = KIND_STYLE[item.kind];
                     const external = item.link?.startsWith("http");
                     return (

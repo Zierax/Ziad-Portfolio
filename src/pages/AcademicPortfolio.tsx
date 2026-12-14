@@ -161,39 +161,106 @@ const AcademicPortfolio = () => {
                     )}
 
                     {/* Research Tab */}
-                    {activeTab === "research" && (
-                        <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 space-y-8">
-                            <h2 className="text-3xl font-serif font-bold text-slate-900 text-center mb-12">Research & Publications</h2>
-                            <div className="grid gap-6">
-                                {academicResearches.map((paper, idx) => (
-                                    <div key={idx} className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
-                                        <div className="flex flex-col md:flex-row justify-between gap-4 mb-4">
-                                            <h3 className="text-xl font-bold text-slate-900 font-serif leading-tight">{paper.title}</h3>
-                                            <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-100 flex-shrink-0 self-start">
-                                                {paper.status ?? paper.date}
-                                            </span>
-                                        </div>
-                                        {paper.journalOrConference && (
-                                            <p className="text-blue-600 text-xs font-bold mb-4">Venue: {paper.journalOrConference}</p>
-                                        )}
-                                        <p className="text-slate-600 text-sm leading-relaxed mb-6">{paper.description}</p>
-                                        <div className="flex flex-wrap gap-3">
-                                            {paper.doiLink && (
-                                                <a href={paper.doiLink} target="_blank" className="flex items-center gap-2 text-xs font-bold bg-slate-900 text-white px-4 py-2 rounded-xl">
-                                                    View Source <ExternalLink size={12} />
-                                                </a>
-                                            )}
-                                            {paper.pdfLink && (
-                                                <a href={paper.pdfLink} target="_blank" className="flex items-center gap-2 text-xs font-bold bg-white text-slate-700 border border-slate-200 px-4 py-2 rounded-xl">
-                                                    Open PDF <FileText size={12} />
-                                                </a>
-                                            )}
-                                        </div>
+                    {activeTab === "research" && (() => {
+                        // Group by what the status actually means. A flat list
+                        // gives a withdrawn paper the same weight as an
+                        // accepted one, which is the opposite of evidence-first.
+                        const groups = [
+                            { key: "accepted", label: "Accepted", hint: "a venue accepted the work",
+                              match: (s: string) => s === "Accepted" },
+                            { key: "withdrawn", label: "Accepted, then withdrawn or redirected", hint: "not in proceedings",
+                              match: (s: string) => /withdrawn/i.test(s) },
+                            { key: "draft", label: "Draft · venue to be announced", hint: "no current venue",
+                              match: (s: string) => /draft/i.test(s) },
+                            { key: "review", label: "Under review", hint: "submitted, no decision",
+                              match: (s: string) => /under review/i.test(s) },
+                            { key: "independent", label: "Independent research, preprints and theory", hint: "self-published record",
+                              match: () => true },
+                        ];
+                        const statusOf = (p: typeof academicResearches[number]) => p.status ?? p.date;
+                        const assigned = groups.map((g) => ({
+                            ...g,
+                            papers: academicResearches.filter((paper) => {
+                                const s = statusOf(paper);
+                                for (const other of groups) {
+                                    if (other.match(s)) return other.key === g.key;
+                                }
+                                return false;
+                            }),
+                        }));
+                        const dois = academicResearches.filter((p) => p.doiLink).length;
+                        const accepted = assigned[0].papers.length;
+                        return (
+                        <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 space-y-10">
+                            <div className="text-center">
+                                <h2 className="text-3xl font-serif font-bold text-slate-900">Research Record</h2>
+                                <p className="mt-3 text-sm text-slate-500">
+                                    Statuses are stated exactly. "Accepted" is never used as a synonym for published.
+                                </p>
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+                                {[
+                                    ["Records", academicResearches.length],
+                                    ["Accepted", accepted],
+                                    ["Versioned DOIs", dois],
+                                    ["Under review", assigned.find((g) => g.key === "review").papers.length],
+                                ].map(([label, value]) => (
+                                    <div key={label as string} className="rounded-2xl border border-slate-200 bg-white p-5 text-center">
+                                        <p className="text-3xl font-black text-slate-900">{value as number}</p>
+                                        <p className="mt-1 text-[10px] font-bold uppercase tracking-widest text-slate-500">{label as string}</p>
                                     </div>
                                 ))}
                             </div>
+
+                            {assigned.filter((g) => g.papers.length > 0).map((group) => (
+                                <section key={group.key}>
+                                    <div className="mb-4 flex flex-wrap items-baseline gap-3 border-b border-slate-200 pb-2">
+                                        <h3 className="font-serif text-xl font-bold text-slate-900">{group.label}</h3>
+                                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">{group.papers.length}</span>
+                                        <span className="text-[11px] text-slate-400">{group.hint}</span>
+                                    </div>
+                                    <div className="grid gap-4">
+                                        {group.papers.map((paper) => (
+                                            <article key={paper.title} className="rounded-2xl border border-slate-200 bg-white p-6 transition-shadow hover:shadow-sm">
+                                                <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+                                                    <h4 className="font-serif text-lg font-bold leading-tight text-slate-900">{paper.title}</h4>
+                                                    <span className="shrink-0 self-start rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-slate-600">
+                                                        {statusOf(paper)}
+                                                    </span>
+                                                </div>
+                                                {paper.journalOrConference && (
+                                                    <p className="mt-2 text-xs font-bold text-blue-700">{paper.journalOrConference}</p>
+                                                )}
+                                                <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-slate-600">{paper.description}</p>
+                                                {paper.impact && (
+                                                    <p className="mt-2 text-[11px] uppercase tracking-wide text-slate-400">Impact: {paper.impact}</p>
+                                                )}
+                                                <div className="mt-4 flex flex-wrap gap-2">
+                                                    {paper.doiLink && (
+                                                        <a href={paper.doiLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-3 py-1.5 text-[11px] font-bold text-white">
+                                                            DOI / record <ExternalLink size={11} />
+                                                        </a>
+                                                    )}
+                                                    {paper.pdfLink && (
+                                                        <a href={paper.pdfLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-bold text-slate-700">
+                                                            PDF <FileText size={11} />
+                                                        </a>
+                                                    )}
+                                                    {paper.link && !paper.doiLink && (
+                                                        <a href={paper.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-bold text-slate-700">
+                                                            Source <ExternalLink size={11} />
+                                                        </a>
+                                                    )}
+                                                </div>
+                                            </article>
+                                        ))}
+                                    </div>
+                                </section>
+                            ))}
                         </div>
-                    )}
+                        );
+                    })()}
 
                     {/* Projects Tab */}
                     {activeTab === "projects" && (

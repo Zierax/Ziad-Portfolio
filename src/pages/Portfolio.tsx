@@ -115,7 +115,13 @@ function RepoLinks({ repoKey, compact = false }: { repoKey: string; compact?: bo
 
 const Portfolio = () => {
   const [viewMode, setViewMode] = useState<ViewMode>("dossier");
-  const primaryResearch = academicResearches.slice(0, 6);
+  // Lead with the strongest status rather than array order: a withdrawn or
+  // draft paper must never outrank an accepted one.
+  const researchRank = (status?: string) =>
+    status === "Accepted" ? 0 : /under review/i.test(status ?? "") ? 1 : /independent|theory|preprint/i.test(status ?? "") ? 2 : /draft/i.test(status ?? "") ? 3 : 4;
+  const primaryResearch = [...academicResearches]
+    .sort((a, b) => researchRank(a.status) - researchRank(b.status))
+    .slice(0, 6);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -906,6 +912,13 @@ const Portfolio = () => {
                       )}
                     </article>
                   ))}
+                  <Link
+                    to="/academic"
+                    className="inline-flex items-center gap-2 border border-terminal-amber/40 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-terminal-amber transition-colors hover:bg-terminal-amber hover:text-black"
+                  >
+                    Full record · {academicResearches.length} entries
+                    <ArrowUpRight size={12} />
+                  </Link>
                 </div>
               </div>
 
