@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   ArrowUpRight,
   BookOpen,
@@ -119,6 +119,20 @@ const Portfolio = () => {
   // draft paper must never outrank an accepted one.
   const researchRank = (status?: string) =>
     status === "Accepted" ? 0 : /under review/i.test(status ?? "") ? 1 : /independent|theory|preprint/i.test(status ?? "") ? 2 : /draft/i.test(status ?? "") ? 3 : 4;
+  // Search is URL-backed: /portfolio?q=... is a real entry point, which is
+  // what makes the WebSite SearchAction in index.html a true statement.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const query = searchParams.get("q") ?? "";
+  const needle = query.trim().toLowerCase();
+  const matches = (haystack: string) => haystack.toLowerCase().includes(needle);
+  const rankMatch = (repo: typeof flagshipRepos[number]) =>
+    !needle || matches(repo.key) || matches(displayName(repo)) || matches(repo.summary ?? "") ||
+    (repo.tags ?? []).some(matches);
+  const filteredFlagship = flagshipRepos.filter(rankMatch);
+  const filteredSpotlight = spotlightRepos.filter(rankMatch);
+  const filteredArchive = archiveRepos.filter(rankMatch);
+  const resultCount = filteredFlagship.length + filteredSpotlight.length;
+
   const primaryResearch = [...academicResearches]
     .sort((a, b) => researchRank(a.status) - researchRank(b.status))
     .slice(0, 6);
@@ -591,8 +605,26 @@ const Portfolio = () => {
                   </a>
                 </div>
 
+                <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center">
+                  <label htmlFor="project-search" className="sr-only">Search projects</label>
+                  <input
+                    id="project-search"
+                    type="search"
+                    value={query}
+                    onChange={(e) => {
+                      const next = e.target.value;
+                      setSearchParams(next ? { q: next } : {}, { replace: true });
+                    }}
+                    placeholder="Filter by name, tag or summary…"
+                    className="w-full border border-border bg-background px-4 py-2.5 font-mono text-sm text-foreground outline-none placeholder:text-muted-foreground/60 focus:border-terminal-green sm:max-w-sm"
+                  />
+                  <p aria-live="polite" className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                    {needle ? `${resultCount} match${resultCount === 1 ? "" : "es"} for "${query.trim()}"` : `${flagshipRepos.length + spotlightRepos.length} public systems`}
+                  </p>
+                </div>
+
                 <div className="grid gap-4 lg:grid-cols-2">
-                  {flagshipRepos.map((repo) => (
+                  {filteredFlagship.map((repo) => (
                     <article key={repo.key} className="group border border-border bg-background p-5 transition-colors hover:border-terminal-green/60">
                       <div className="flex items-start justify-between gap-4">
                         <div>
@@ -712,7 +744,7 @@ const Portfolio = () => {
                   </p>
                 </div>
                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                  {spotlightRepos.map((repo) => (
+                  {filteredSpotlight.map((repo) => (
                     <a
                       key={repo.key}
                       href={repo.url}
@@ -756,10 +788,10 @@ const Portfolio = () => {
                 {archiveRepos.length > 0 && (
                   <details className="mt-10 border border-border bg-background">
                     <summary className="cursor-pointer list-none p-4 font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-terminal-green">
-                      Archive / long tail — {archiveRepos.length} repos (stubs, experiments, older utilities)
+                      Archive / long tail — {filteredArchive.length} repos (stubs, experiments, older utilities)
                     </summary>
                     <div className="grid gap-2 border-t border-border p-4 md:grid-cols-2">
-                      {archiveRepos.map((repo) => (
+                      {filteredArchive.map((repo) => (
                         <a
                           key={repo.key}
                           href={repo.url}
