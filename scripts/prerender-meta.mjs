@@ -1,0 +1,133 @@
+/**
+ * Post-build prerender of route heads.
+ *
+ * The site is an SPA, so every route served the same index.html shell: a
+ * crawler that does not execute JavaScript saw the homepage title, the
+ * homepage description and no body text for /portfolio, /academic, every
+ * engineering note. Google renders JS; most social and AI crawlers do not.
+ *
+ * This writes dist/<route>.html for each route with:
+ *   - that route's title, description, canonical, OG and Twitter tags
+ *   - WebPage + BreadcrumbList JSON-LD
+ *   - a <noscript> summary that matches the visible page (progressive
+ *     enhancement, not cloaking)
+ *
+ * vercel.json sets cleanUrls, so /portfolio serves portfolio.html, and the
+ * SPA rewrite only catches paths with no static document.
+ *
+ * The metadata comes from src/seo/routeMeta.ts itself, bundled here, so there
+ * is exactly one source of truth.
+ */
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { tmpdir } from "node:os";
+import { createRequire } from "node:module";
+import { buildSync } from "esbuild";
+
+const require = createRequire(import.meta.url);
+const DIST = "dist";
+// Outside the repo on purpose: a temp bundle must never be staged or shipped.
+const TMP = join(tmpdir(), "ziad-prerender");
+
+mkdirSync(TMP, { recursive: true });
+buildSync({
+  entryPoints: ["src/seo/routeMeta.ts"],
+  bundle: true,
+  platform: "node",
+  format: "cjs",
+  outfile: `${TMP}/routeMeta.cjs`,
+  alias: { "@": "./src" },
+  logLevel: "error",
+});
+const { metaFor, canonicalFor, staticRoutes, NOT_FOUND_META, SITE, OG_IMAGE } = require(join(TMP, "routeMeta.cjs"));
+
+const template = readFileSync(join(DIST, "index.html"), "utf8");
+
+const esc = (s) =>
+  String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+function setTag(html, re, replacement) {
+  if (!re.test(html)) throw new Error(`template missing expected tag: ${re}`);
+  return html.replace(re, replacement);
+}
+
+function buildPage(route) {
+  const meta = metaFor(route);
+  const url = canonicalFor(route);
+  const image = meta.image ?? OG_IMAGE;
+  let html = template;
+
+  html = setTag(html, /<title>[\s\S]*?<\/title>/, `<title>${esc(meta.title)}</title>`);
+  html = setTag(html, /<meta name="description"[\s\S]*?\/>/, `<meta name="description" content="${esc(meta.description)}" />`);
+  html = setTag(html, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`);
+  html = setTag(html, /<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${esc(meta.title)}" />`);
+  html = setTag(html, /<meta property="og:description"[\s\S]*?\/>/, `<meta property="og:description" content="${esc(meta.description)}" />`);
+  html = setTag(html, /<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`);
+  html = setTag(html, /<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${image}" />`);
+  html = setTag(html, /<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${esc(meta.title)}" />`);
+  html = setTag(html, /<meta name="twitter:description"[\s\S]*?\/>/, `<meta name="twitter:description" content="${esc(meta.description)}" />`);
+  html = setTag(html, /<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${image}" />`);
+
+  const crumbs = route.split("/").filter(Boolean);
+  const jsonld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: meta.title,
+        description: meta.description,
+        isPartOf: { "@id": `${SITE}/#website` },
+        about: { "@id": `${SITE}/#person` },
+        inLanguage: "en",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+          ...crumbs.map((seg, i) => ({
+            "@type": "ListItem",
+            position: i + 2,
+            name: seg.replace(/-/g, " "),
+            item: `${SITE}/${crumbs.slice(0, i + 1).join("/")}`,
+          })),
+        ],
+      },
+    ],
+  };
+  html = html.replace(
+    "</head>",
+    `  <script type="application/ld+json">\n${JSON.stringify(jsonld, null, 2)}\n  </script>\n</head>`
+  );
+
+  // Matching no-JS summary: same subject as the rendered page, never a
+  // different offer to the crawler.
+  html = html.replace(
+    /<body([^>]*)>/,
+    `<body$1>\n    <noscript>\n      <div style="max-width:60ch;margin:4rem auto;padding:0 1.25rem;font-family:monospace;color:#e4d3b4;background:#060a07">\n        <p style="color:#fab742">${esc(meta.title)}</p>\n        <p>${esc(meta.fallback)}</p>\n        <p><a style="color:#a855f7" href="${SITE}/portfolio">/portfolio</a> · <a style="color:#a855f7" href="${SITE}/academic">/academic</a> · <a style="color:#a855f7" href="${SITE}/engineering">/engineering</a></p>\n      </div>\n    </noscript>`
+  );
+
+  return { html, url, title: meta.title };
+}
+
+let written = 0;
+for (const route of staticRoutes()) {
+  const { html, title } = buildPage(route);
+  const out = join(DIST, `${route.replace(/^\//, "")}.html`);
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, html);
+  written += 1;
+  console.log(`  prerendered ${route.padEnd(34)} ${title.slice(0, 48)}`);
+}
+// A real 404 document: Vercel serves dist/404.html with HTTP 404 for any path
+// with no static file, so an unknown URL is no longer a soft 200.
+{
+  const { html } = buildPage("/__not_found__");
+  const noindex = html
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${NOT_FOUND_META.title}</title>`)
+    .replace("</head>", `  <meta name="robots" content="noindex, follow" />\n</head>`);
+  writeFileSync(join(DIST, "404.html"), noindex);
+  console.log("  prerendered 404.html                     (HTTP 404, noindex)");
+}
+console.log(`prerendered ${written} route head(s)`);
