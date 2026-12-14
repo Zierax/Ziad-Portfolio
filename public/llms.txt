@@ -125,6 +125,22 @@ The site currently lists eleven research records. "Accepted" is used only
 where a venue actually accepted the work; CSCW is always labelled workshop;
 withdrawn and editorial-decision items are described as such.
 
+## Recent signal
+
+- 10 Nov 2026: spoke at the CanSecWest 2026 AI in Defense Extension, "Open the
+  Box, Not the Weights", introducing Track C and giving the day's opening
+  remarks.
+- 2026: "Logs, Not Logic" accepted at IEEE CNS CPSSec 2026; "Verification Is
+  the Hard Part" accepted to the ACM CSCW 2026 workshop track; "The Author's
+  Code / Z-Jail" accepted at NILES 2026.
+- Q1 2026: HackerOne VDP, #9 Egypt and top 90 worldwide (12 vulnerabilities,
+  7 critical, within 48 hours).
+- Apr 2026: founded Division-36.
+- Dec 2026: engineering notes published on sandboxes, embedded detection,
+  disclosure and verification.
+
+Dated timeline with sources: https://ziad-portfolio-six.vercel.app/news
+
 ## How to cite
 
 - Name: Ziad Salah. Aliases: Zierax, 0xzyo.

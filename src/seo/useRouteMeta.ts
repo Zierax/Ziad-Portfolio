@@ -41,6 +41,8 @@ export function RouteMeta() {
     setMeta("property", "og:type", "website");
     setMeta("property", "og:site_name", "Ziad Salah — Public Research Dossier");
     setMeta("property", "og:image", image);
+    setMeta("property", "og:image:width", "1200");
+    setMeta("property", "og:image:height", "630");
     setMeta("property", "og:image:alt", `${meta.title} — Ziad Salah (Zierax)`);
     setMeta("name", "twitter:card", "summary_large_image");
     setMeta("name", "twitter:title", meta.title);

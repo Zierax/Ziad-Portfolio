@@ -72,7 +72,7 @@ const AcademicPortfolio = () => {
                             <div className="md:col-span-1 space-y-6">
                                 <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-200/60 text-center flex flex-col items-center">
                                     <div className="w-48 h-48 mb-6 rounded-full overflow-hidden border-4 border-slate-50 shadow-md">
-                                        <img src={profileData.avatar} alt={profileData.name} className="w-full h-full object-cover" />
+                                        <img src={profileData.avatar} alt={`${profileData.name} profile photo`} width={96} height={96} className="w-full h-full object-cover" />
                                     </div>
                                     <h2 className="text-2xl font-serif font-bold text-slate-900 mb-1">{profileData.name}</h2>
                                     <p className="text-blue-600 font-semibold mb-6 uppercase tracking-wider text-[10px]">{profileData.title}</p>

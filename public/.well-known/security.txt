@@ -1,0 +1,7 @@
+# RFC 9116 security contact. Expires must be refreshed before it lapses.
+Contact: mailto:zs.01117875692@gmail.com
+Expires: 2027-12-31T23:59:59Z
+Preferred-Languages: en, ar
+Canonical: https://ziad-portfolio-six.vercel.app/.well-known/security.txt
+Policy: https://ziad-portfolio-six.vercel.app/privacy
+Acknowledgments: https://hackerone.com/0xzyo

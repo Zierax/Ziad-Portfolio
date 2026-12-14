@@ -218,7 +218,9 @@ const Portfolio = () => {
                       <div className="grid grid-cols-[96px_1fr] gap-4">
                         <img
                           src={profileData.avatar}
-                          alt={profileData.name}
+                          alt={`${profileData.name} profile photo`}
+                          width={96}
+                          height={96}
                           className="h-24 w-24 border border-terminal-green/40 object-cover grayscale"
                         />
                         <div className="min-w-0">

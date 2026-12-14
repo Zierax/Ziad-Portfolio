@@ -27,3 +27,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Published on purpose despite *.txt
+!public/.well-known/security.txt
