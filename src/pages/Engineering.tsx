@@ -30,12 +30,25 @@ const Engineering = () => {
   }
 
   if (note) {
+    // Link notes that share a tag. Real topical adjacency, not a random list.
+    const related = engineeringNotes
+      .filter((other) => other.slug !== note.slug && other.tags.some((tag) => note.tags.includes(tag)))
+      .slice(0, 3);
     return (
       <div className="min-h-screen bg-background">
         <article className="mx-auto max-w-3xl px-4 py-14 md:px-8 md:py-20">
-          <Link to="/engineering" className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground hover:text-terminal-green">
-            <ArrowLeft size={13} /> Engineering notes
-          </Link>
+          {/* Visible breadcrumb. It mirrors the BreadcrumbList emitted in the
+              prerendered JSON-LD, which is what search engines expect: the
+              markup should describe a trail the visitor can actually see. */}
+          <nav aria-label="Breadcrumb" className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+            <ol className="flex flex-wrap items-center gap-2">
+              <li><Link to="/" className="hover:text-terminal-green">Home</Link></li>
+              <li aria-hidden>/</li>
+              <li><Link to="/engineering" className="hover:text-terminal-green">Engineering</Link></li>
+              <li aria-hidden>/</li>
+              <li aria-current="page" className="text-terminal-amber">{note.slug}</li>
+            </ol>
+          </nav>
 
           <header className="mt-8 border-b border-border pb-8">
             <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-terminal-amber">
@@ -75,6 +88,22 @@ const Engineering = () => {
                 <span key={tag} className="border border-border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{tag}</span>
               ))}
             </div>
+
+            {related.length > 0 && (
+              <div className="mt-8">
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Related notes</p>
+                <ul className="mt-3 space-y-2">
+                  {related.map((r) => (
+                    <li key={r.slug}>
+                      <Link to={`/engineering/${r.slug}`} className="group inline-flex items-baseline gap-2 text-sm text-foreground hover:text-terminal-green">
+                        <span className="text-terminal-amber" aria-hidden>›</span>
+                        {r.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </footer>
         </article>
       </div>

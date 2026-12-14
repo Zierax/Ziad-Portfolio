@@ -153,4 +153,35 @@ for (const route of staticRoutes()) {
   writeFileSync(join(DIST, "404.html"), noindex);
   console.log("  prerendered 404.html                     (HTTP 404, noindex)");
 }
+// RSS for the engineering notes: a discovery surface that costs nothing and
+// gives aggregators a stable URL to poll.
+{
+  const items = staticRoutes()
+    .filter((r) => r.startsWith("/engineering/"))
+    .map((r) => {
+      const note = getNote(r.slice("/engineering/".length));
+      const url = canonicalFor(r);
+      return `    <item>
+      <title>${esc(note.title)}</title>
+      <link>${url}</link>
+      <guid isPermaLink="true">${url}</guid>
+      <description>${esc(note.summary)}</description>
+      <category>${esc(note.tags.join(", "))}</category>
+    </item>`;
+    })
+    .join("\n");
+  const feed = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Engineering notes — Ziad Salah (Zierax)</title>
+    <link>${SITE}/engineering</link>
+    <description>Technical notes on sandboxes, embedded detection, disclosure and verification.</description>
+    <language>en</language>
+${items}
+  </channel>
+</rss>
+`;
+  writeFileSync(join(DIST, "feed.xml"), feed);
+  console.log("  generated  feed.xml                     (engineering notes)");
+}
 console.log(`prerendered ${written} route head(s)`);
