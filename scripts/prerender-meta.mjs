@@ -40,6 +40,12 @@ buildSync({
   logLevel: "error",
 });
 const { metaFor, canonicalFor, staticRoutes, NOT_FOUND_META, SITE, OG_IMAGE, getNote } = require(join(TMP, "routeMeta.cjs"));
+buildSync({
+  entryPoints: ["src/data/news.ts"],
+  bundle: true, platform: "node", format: "cjs",
+  outfile: `${TMP}/news.cjs`, alias: { "@": "./src" }, logLevel: "error",
+});
+const { sortedNews } = require(join(TMP, "news.cjs"));
 
 const template = readFileSync(join(DIST, "index.html"), "utf8");
 
@@ -183,5 +189,29 @@ ${items}
 `;
   writeFileSync(join(DIST, "feed.xml"), feed);
   console.log("  generated  feed.xml                     (engineering notes)");
+}
+// News feed. Dates are deliberately NOT emitted as pubDate: several entries
+// only have a year, and padding them to a fake RFC-822 date would be a lie.
+{
+  const items = sortedNews.map((item) => `    <item>
+      <title>${esc(item.title)}</title>
+      <link>${item.link?.startsWith("http") ? item.link : `${SITE}/news`}</link>
+      <guid isPermaLink="false">${esc(`${SITE}/news#${item.id}`)}</guid>
+      <description>${esc(`${item.when} · ${item.kind} · ${item.body}`)}</description>
+    </item>`).join("\n");
+  const feed = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Signal log — Ziad Salah (Zierax)</title>
+    <link>${SITE}/news</link>
+    <description>Dated record of talks, accepted papers, awards, releases and coverage.</description>
+    <language>en</language>
+${items}
+  </channel>
+</rss>
+`;
+  mkdirSync(join(DIST, "news"), { recursive: true });
+  writeFileSync(join(DIST, "news/feed.xml"), feed);
+  console.log("  generated  news/feed.xml               (signal log)");
 }
 console.log(`prerendered ${written} route head(s)`);

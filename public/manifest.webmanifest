@@ -1,0 +1,16 @@
+{
+  "name": "Ziad Salah (Zierax) — Public Research Dossier",
+  "short_name": "Zierax",
+  "description": "Mission-critical systems engineer, Division-36 founder, CanSecWest 2026 AI in Defense speaker.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#020403",
+  "theme_color": "#020403",
+  "lang": "en",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

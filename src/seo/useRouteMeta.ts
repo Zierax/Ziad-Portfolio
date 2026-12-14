@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { canonicalFor, metaFor, OG_IMAGE } from "./routeMeta";
 
@@ -26,8 +26,29 @@ function setCanonical(href: string) {
   el.setAttribute("href", href);
 }
 
+/**
+ * SPA route changes do not reload the document, so a screen reader user gets
+ * no announcement that the page changed. This writes the new title into a
+ * polite live region. Skipped on first load, where the title is already read.
+ */
+function announceRoute(title: string) {
+  let el = document.getElementById("route-announcer");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "route-announcer";
+    el.setAttribute("role", "status");
+    el.setAttribute("aria-live", "polite");
+    el.setAttribute("aria-atomic", "true");
+    el.style.cssText =
+      "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap";
+    document.body.appendChild(el);
+  }
+  el.textContent = title;
+}
+
 export function RouteMeta() {
   const { pathname } = useLocation();
+  const first = useRef(true);
 
   useEffect(() => {
     const meta = metaFor(pathname);
@@ -50,6 +71,9 @@ export function RouteMeta() {
     setMeta("name", "twitter:image", image);
     setMeta("name", "twitter:site", "@Zierax_x");
     setCanonical(url);
+
+    if (first.current) first.current = false;
+    else announceRoute(meta.title);
   }, [pathname]);
 
   return null;
