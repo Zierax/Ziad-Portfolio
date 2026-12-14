@@ -19,6 +19,7 @@ const AcademicPortfolio = lazy(() => import("./pages/AcademicPortfolio"));
 // bundle without changing anything a visitor sees.
 const ZyoAssistant = lazy(() => import("./components/ZyoAssistant"));
 const Engineering = lazy(() => import("./pages/Engineering"));
+const News = lazy(() => import("./pages/News"));
 
 import Privacy from "./pages/Privacy";
 import NotFound from "./pages/NotFound";
@@ -52,6 +53,7 @@ const App = () => {
             <Route path="/academic" element={<AcademicPortfolio />} />
             <Route path="/engineering" element={<Engineering />} />
             <Route path="/engineering/:slug" element={<Engineering />} />
+            <Route path="/news" element={<News />} />
             <Route path="/challenge" element={<Challenge />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="*" element={<NotFound />} />

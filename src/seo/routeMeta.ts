@@ -52,6 +52,13 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     fallback:
       "Engineering notes on seccomp-BPF isolation in an 81 KiB sandbox, behavioural detection on 4 MB embedded devices, two-tier disclosure for auditable AI security engines, and how this site verifies its own claims.",
   },
+  "/news": {
+    title: "News & Signal Log — Ziad Salah (Zierax)",
+    description:
+      "Dated record of talks, accepted papers, awards, releases and third-party coverage, with each date shown only as precisely as the evidence allows.",
+    fallback:
+      "A dated signal log: the CanSecWest 2026 AI in Defense Extension talk, accepted IEEE CNS CPSSec and ACM CSCW workshop papers, the HackerOne VDP ranking, the founding of Division-36, and third-party listings.",
+  },
   "/challenge": {
     title: "Capture The Flag — Ziad Salah (Zierax)",
     description: "Interactive CTF challenge on the portfolio — authorized testing only, scoped to this page.",

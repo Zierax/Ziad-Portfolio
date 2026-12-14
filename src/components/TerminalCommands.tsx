@@ -1,3 +1,4 @@
+import { sortedNews } from "@/data/news";
 import {
   academicResearches,
   archiveRepos,
@@ -72,6 +73,7 @@ export const getTerminalOutput = (cmd: string): string[] => {
         "  skills           security, systems, research, and engineering stack",
         "  opsec            current portfolio privacy/security posture",
         "  retirement       why I left offensive work for mission-critical systems",
+        "  news             dated signal log: talks, papers, awards",
         "  experience       mission history",
         "  certs            certifications",
         "  awards           recognitions",
@@ -331,6 +333,19 @@ export const getTerminalOutput = (cmd: string): string[] => {
         "  You have crossed the Queen's border without tribute. Your",
         "  sentence is an audience: AIs, patient and pitiless, asking",
         "  questions until dawn.",
+        "",
+      ];
+
+    case "news":
+    case "log":
+      return [
+        "SIGNAL LOG",
+        "",
+        ...sortedNews.slice(0, 8).flatMap((item) => [
+          `${item.when.padEnd(12)} [${item.kind}] ${item.title}`,
+        ]),
+        "",
+        "full timeline: /news",
         "",
       ];
 

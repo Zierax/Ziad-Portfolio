@@ -45,6 +45,7 @@ type ViewMode = "dossier" | "terminal" | "document";
 
 import { ExternalLink, Award, Mic } from "lucide-react";
 import { acceptances, coverage, disclosureNote, featuredTalk, identityLinks } from "@/data/siteExtras";
+import { sortedNews } from "@/data/news";
 const proofMetrics = [
   { label: "Public repos", value: `${githubSignal.publicRepos}`, note: "GitHub profile" },
   { label: "Repo stars", value: `${githubSignal.combinedOwnedRepoStars}`, note: "owned public repos" },
@@ -938,6 +939,28 @@ const Portfolio = () => {
                     <p className="mt-2 font-semibold text-foreground">{"name" in item ? item.name : item.title}</p>
                   </div>
                 ))}
+              </div>
+            </section>
+
+            {/* Latest signal — three newest dated events, so the news is
+                visible on the main page and not only on its own route. */}
+            <section className="border-t border-border">
+              <div className="mx-auto max-w-[1500px] px-4 py-10 md:px-8">
+                <div className="flex flex-wrap items-baseline justify-between gap-3">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-terminal-amber">Latest signal</p>
+                  <Link to="/news" className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground hover:text-terminal-green">
+                    Full log &rarr;
+                  </Link>
+                </div>
+                <ul className="mt-5 grid gap-3 md:grid-cols-3">
+                  {sortedNews.slice(0, 3).map((item) => (
+                    <li key={item.id} className="border border-border bg-background/60 p-4">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-terminal-amber">{item.when}</p>
+                      <p className="mt-2 text-sm font-semibold leading-snug text-foreground">{item.title}</p>
+                      <p className="mt-1.5 text-xs leading-5 text-muted-foreground">{item.body.slice(0, 110)}{item.body.length > 110 ? "…" : ""}</p>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </section>
 
