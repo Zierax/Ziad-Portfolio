@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { getNote } from "@/data/engineeringNotes";
 
 /**
  * Per-route document metadata for the SPA.
@@ -35,6 +36,11 @@ const ROUTE_META: Record<string, RouteMeta> = {
     title: "Academic Research — Ziad Salah (Zierax)",
     description:
       "Peer-facing research record: metacognitive AI audit, neural music perception, deterministic reasoning engines, and review status.",
+  },
+  "/engineering": {
+    title: "Engineering Notes — Ziad Salah (Zierax)",
+    description:
+      "Long-form technical notes on sandboxes, embedded detection, two-tier disclosure and evidence-driven verification, grounded in public repository documentation.",
   },
   "/challenge": {
     title: "Capture The Flag — Ziad Salah (Zierax)",
@@ -83,7 +89,12 @@ export function RouteMeta() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const meta = ROUTE_META[pathname] ?? DEFAULT_META;
+    // Detail routes are resolved from data, so a note always gets its own
+    // title and description instead of inheriting the homepage's.
+    const note = pathname.startsWith("/engineering/") ? getNote(pathname.slice("/engineering/".length)) : undefined;
+    const meta = note
+      ? { title: `${note.title} — Ziad Salah (Zierax)`, description: note.summary }
+      : ROUTE_META[pathname] ?? DEFAULT_META;
     const url = pathname === "/" ? `${SITE}/` : `${SITE}${pathname}`;
     document.title = meta.title;
     setMeta("name", "description", meta.description);

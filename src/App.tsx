@@ -15,6 +15,7 @@ const Portfolio = lazy(() => import("./pages/Portfolio"));
 const Challenge = lazy(() => import("./pages/Challenge"));
 const Landing = lazy(() => import("./pages/Landing"));
 const AcademicPortfolio = lazy(() => import("./pages/AcademicPortfolio"));
+const Engineering = lazy(() => import("./pages/Engineering"));
 
 import Privacy from "./pages/Privacy";
 import NotFound from "./pages/NotFound";
@@ -44,6 +45,8 @@ const App = () => {
             <Route path="/boot" element={<Boot />} />
             <Route path="/portfolio" element={<Portfolio />} />
             <Route path="/academic" element={<AcademicPortfolio />} />
+            <Route path="/engineering" element={<Engineering />} />
+            <Route path="/engineering/:slug" element={<Engineering />} />
             <Route path="/challenge" element={<Challenge />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="*" element={<NotFound />} />

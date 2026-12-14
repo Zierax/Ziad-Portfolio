@@ -53,6 +53,7 @@ them.
 - Hacker mode / terminal: https://ziad-portfolio-six.vercel.app/boot
 - Public research dossier: https://ziad-portfolio-six.vercel.app/portfolio
 - Academic record: https://ziad-portfolio-six.vercel.app/academic
+- Engineering notes: https://ziad-portfolio-six.vercel.app/engineering
 - CTF challenge: https://ziad-portfolio-six.vercel.app/challenge
 - Privacy policy: https://ziad-portfolio-six.vercel.app/privacy
 - Personal site: https://personal.iamziad.isroot.in
