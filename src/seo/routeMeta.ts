@@ -1,5 +1,9 @@
 import { engineeringNotes, getNote } from "@/data/engineeringNotes";
 
+// Re-exported so the prerender script can describe a note as a TechArticle
+// without duplicating the note data.
+export { getNote };
+
 /**
  * Pure route metadata. No React, no DOM: the client hook and the build-time
  * prerender script both import this, so a route can never describe itself

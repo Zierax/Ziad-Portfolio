@@ -1,5 +1,5 @@
-import aiAccessImg from "../assets/AiAccess.png";
-import criticalsImg from "../assets/6Criticals.png";
+import aiAccessImg from "../assets/AiAccess.webp";
+import criticalsImg from "../assets/6Criticals.webp";
 import {
   githubSignal as liveGithubSignal,
   rankedProjects,

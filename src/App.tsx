@@ -5,7 +5,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Suspense, lazy } from "react";
 import { RouteMeta } from "./seo/useRouteMeta";
-import ZyoAssistant from "./components/ZyoAssistant";
 import { useSessionLogger } from "./hooks/useSessionLogger";
 
 // Route-level splitting: each page loads on demand instead of bloating the
@@ -15,6 +14,10 @@ const Portfolio = lazy(() => import("./pages/Portfolio"));
 const Challenge = lazy(() => import("./pages/Challenge"));
 const Landing = lazy(() => import("./pages/Landing"));
 const AcademicPortfolio = lazy(() => import("./pages/AcademicPortfolio"));
+// The pet is decorative and off the critical path; loading it after first
+// paint keeps ~50 KB of animation and audio code out of the render-blocking
+// bundle without changing anything a visitor sees.
+const ZyoAssistant = lazy(() => import("./components/ZyoAssistant"));
 const Engineering = lazy(() => import("./pages/Engineering"));
 
 import Privacy from "./pages/Privacy";
@@ -27,7 +30,9 @@ const App = () => {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ZyoAssistant />
+      <Suspense fallback={null}>
+        <ZyoAssistant />
+      </Suspense>
       <TooltipProvider>
         <Toaster />
         <Sonner />

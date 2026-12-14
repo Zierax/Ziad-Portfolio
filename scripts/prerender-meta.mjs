@@ -39,7 +39,7 @@ buildSync({
   alias: { "@": "./src" },
   logLevel: "error",
 });
-const { metaFor, canonicalFor, staticRoutes, NOT_FOUND_META, SITE, OG_IMAGE } = require(join(TMP, "routeMeta.cjs"));
+const { metaFor, canonicalFor, staticRoutes, NOT_FOUND_META, SITE, OG_IMAGE, getNote } = require(join(TMP, "routeMeta.cjs"));
 
 const template = readFileSync(join(DIST, "index.html"), "utf8");
 
@@ -86,6 +86,20 @@ function buildPage(route, opts = {}) {
         about: { "@id": `${SITE}/#person` },
         inLanguage: "en",
       },
+      ...(opts.note
+        ? [{
+            "@type": "TechArticle",
+            "@id": `${url}#article`,
+            headline: opts.note.title,
+            description: opts.note.summary,
+            author: { "@id": `${SITE}/#person` },
+            publisher: { "@id": `${SITE}/#person` },
+            datePublished: opts.note.date,
+            keywords: opts.note.tags.join(", "),
+            mainEntityOfPage: { "@id": `${url}#webpage` },
+            inLanguage: "en",
+          }]
+        : []),
       {
         "@type": "BreadcrumbList",
         itemListElement: [
@@ -119,7 +133,8 @@ function buildPage(route, opts = {}) {
 
 let written = 0;
 for (const route of staticRoutes()) {
-  const { html, title } = buildPage(route);
+  const note = route.startsWith("/engineering/") ? getNote(route.slice("/engineering/".length)) : undefined;
+  const { html, title } = buildPage(route, { note });
   const out = join(DIST, `${route.replace(/^\//, "")}.html`);
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, html);
