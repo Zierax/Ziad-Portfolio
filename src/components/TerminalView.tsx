@@ -19,7 +19,7 @@ const TerminalView = () => {
   const [historyIndex, setHistoryIndex] = useState(-1);
   const terminalEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const quickCommands = ["github", "division36", "projects", "research", "mentions", "retirement", "opsec"];
+  const quickCommands = ["github", "division36", "projects", "research", "news", "mentions", "retirement", "opsec"];
 
   useEffect(() => {
     terminalEndRef.current?.scrollIntoView({ behavior: "smooth" });

@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Terminal, Lightbulb, Beaker, ChevronRight } from "lucide-react";
 import { useState, useEffect } from "react";
 import { profileData } from "@/data/profile";
@@ -41,6 +41,12 @@ const Landing = () => {
                     </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-3">
+                    <Link
+                        to="/news"
+                        className="inline-flex items-center gap-1.5 border border-terminal-amber/40 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-terminal-amber transition-colors hover:bg-terminal-amber hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-amber"
+                    >
+                        News <ChevronRight size={12} />
+                    </Link>
                     <a
                         href="https://personal.iamziad.isroot.in"
                         target="_blank"
