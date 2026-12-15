@@ -125,6 +125,17 @@ export const news: NewsItem[] = [
   // Repository creation dates are immutable API facts from the GitHub
   // snapshot (not the mutable star counts), so they are safe to state.
   {
+    id: "sentry-oss",
+    date: "2026",
+    when: "2026",
+    kind: "release",
+    title: "Division-36 joined Sentry's Open Source Sponsorship program",
+    body:
+      "The lab was accepted into Sentry's sponsored open-source plan, which covers error monitoring and observability for qualifying projects with no term limit. Announced by the owner: as of writing, no public Sentry listing names the organization, so this is his statement rather than an independently published one.",
+    link: "https://sentry.io/for/open-source",
+    linkLabel: "Sentry for Open Source",
+  },
+  {
     id: "repo-grafana",
     date: "2026-02-15",
     when: "15 Feb 2026",
