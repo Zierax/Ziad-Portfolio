@@ -1,20 +1,6 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import {
-  ArrowUpRight,
-  BookOpen,
-  Briefcase,
-  Calendar,
-  FileText,
-  Github,
-  Grid3x3,
-  Linkedin,
-  Mail,
-  MapPin,
-  Radar,
-  Shield,
-  Terminal,
-} from "lucide-react";
+import { Search, ArrowUpRight, BookOpen, Briefcase, Calendar, FileText, Github, Grid3x3, Linkedin, Mail, MapPin, Radar, Shield, Terminal } from "lucide-react";
 import TerminalView from "@/components/TerminalView";
 import {
   academicResearches,
@@ -153,7 +139,19 @@ const Portfolio = () => {
             </span>
           </Link>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {/* A palette nobody can find is dead weight, so it gets a real
+                affordance next to the view switches. */}
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("zyo:palette"))}
+              className="inline-flex h-10 items-center gap-2 rounded-sm border border-border px-3 font-mono text-xs tracking-[0.16em] text-muted-foreground transition-colors hover:border-terminal-green/60 hover:text-terminal-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-green"
+              aria-label="Open command palette"
+            >
+              <Search size={14} aria-hidden />
+              <span className="hidden sm:inline">Jump</span>
+              <kbd className="hidden border border-border px-1 text-[10px] md:inline">Ctrl K</kbd>
+            </button>
             {[
               { id: "dossier" as const, label: "Dossier", icon: Grid3x3 },
               { id: "terminal" as const, label: "Terminal", icon: Terminal },

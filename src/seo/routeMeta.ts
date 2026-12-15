@@ -80,9 +80,12 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       "Privacy disclosure: one session record per visit is stored in a private GitHub repository. No cookies, no analytics, no browser fingerprinting, no cross-site tracking.",
   },
   "/boot": {
-    title: "Ziad Salah (Zierax) — Security Researcher",
-    description: DEFAULT_META.description,
-    fallback: "Boot sequence. Enter the dossier at /portfolio.",
+    title: "Hacker Mode — Ziad Salah (Zierax)",
+    description:
+      "The hacker-mode entrance: boot sequence into the read-only evidence console, with the identity, GitHub snapshot, Division-36 systems and OPSEC posture.",
+    fallback:
+      "Hacker-mode boot sequence into the evidence console. The full dossier is at /portfolio.",
+
   },
 };
 

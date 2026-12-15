@@ -15,6 +15,8 @@ interface Command {
   id: string;
   label: string;
   hint: string;
+  /** Extra text to match on (note bodies, tags) without cluttering the hint. */
+  search?: string;
   group: "Pages" | "Notes" | "Actions";
   icon: typeof Search;
   run: () => void;
@@ -59,6 +61,7 @@ export function CommandPalette() {
         id: `note:${note.slug}`,
         label: note.title,
         hint: `Engineering note · ${note.tags[0] ?? ""}`,
+        search: `${note.summary} ${note.tags.join(" ")} ${note.sections.map((s) => `${s.heading} ${s.paragraphs.join(" ")}`).join(" ")}`,
         group: "Notes" as const,
         icon: BookOpen,
         run: () => { navigate(`/engineering/${note.slug}`); close(); },
@@ -101,7 +104,40 @@ export function CommandPalette() {
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     if (!needle) return commands;
-    return commands.filter((c) => `${c.label} ${c.hint} ${c.group}`.toLowerCase().includes(needle));
+    // Subsequence match with a contiguity bonus, so "engsec" finds
+    // "Engineering notes / engineering-seccomp-cost" while a plain substring
+    // search would miss it. Word-start matches score highest.
+    const score = (hay: string): number => {
+      let h = 0, s = 0, streak = 0;
+      for (const ch of needle) {
+        let found = -1;
+        for (let i = h; i < hay.length; i++) {
+          if (hay[i] === ch) { found = i; break; }
+        }
+        if (found < 0) return -1;
+        streak = found === h ? streak + 1 : 0;
+        const boundary = found === 0 || /[\s\/\-_.:]/.test(hay[found - 1]);
+        s += 1 + streak * 2 + (boundary ? 3 : 0);
+        h = found + 1;
+      }
+      return s;
+    };
+    // Weight the title above the hint: a match in "seccomp-BPF..." should beat
+    // a match that only happens by stitching words from the path and group.
+    return commands
+      .map((c) => {
+        let total = 0, matched = false;
+        for (const [text, weight] of [[c.label, 4], [c.hint, 2], [c.search ?? "", 1], [c.group, 1]] as const) {
+          const s = score(text.toLowerCase());
+          if (s >= 0) { total += s * weight; matched = true; }
+        }
+        return { c, s: matched ? total : -1 };
+      })
+      // A floor keeps scattered subsequence hits (every letter on a different
+      // word) out of a short result list.
+      .filter((x) => x.s >= needle.length * 3)
+      .sort((a, b) => b.s - a.s)
+      .map((x) => x.c);
   }, [commands, query]);
 
   useEffect(() => {
@@ -117,6 +153,14 @@ export function CommandPalette() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open, close]);
+
+  // Decoupled open hook: any component can dispatch this without importing
+  // palette state or lifting it into a provider.
+  useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener("zyo:palette", onOpen);
+    return () => window.removeEventListener("zyo:palette", onOpen);
+  }, []);
 
   useEffect(() => {
     if (open) {
