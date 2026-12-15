@@ -214,4 +214,22 @@ ${items}
   writeFileSync(join(DIST, "news/feed.xml"), feed);
   console.log("  generated  news/feed.xml               (signal log)");
 }
+// Keep the sitemap in step with the routes that actually exist. It is edited
+// by hand and by the weekly snapshot bot, so it is completed rather than
+// regenerated: anything already listed keeps its lastmod and priority.
+{
+  const sitemapPath = join(DIST, "sitemap.xml");
+  let xml = readFileSync(sitemapPath, "utf8");
+  const today = new Date().toISOString().slice(0, 10);
+  const missing = staticRoutes().filter((r) => !xml.includes(`<loc>${SITE}${r}</loc>`));
+  if (missing.length) {
+    const entries = missing
+      .map((r) => `  <url>\n    <loc>${SITE}${r}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n`)
+      .join("");
+    xml = xml.replace("</urlset>", `${entries}</urlset>`);
+    writeFileSync(sitemapPath, xml);
+  }
+  console.log(`  sitemap   ${missing.length} route(s) added, ${(xml.match(/<loc>/g) || []).length} total`);
+}
+
 console.log(`prerendered ${written} route head(s)`);

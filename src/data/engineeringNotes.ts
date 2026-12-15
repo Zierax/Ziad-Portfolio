@@ -172,6 +172,110 @@ export const engineeringNotes: EngineeringNote[] = [
       },
     ],
   },
+  {
+    slug: "wcet-argument",
+    title: "Zero heap, bounded time: what a WCET argument actually needs",
+    date: "2026-08",
+    summary:
+      "Safety certification is not about being fast. It is about being unable to be slow, and being able to prove it.",
+    tags: ["RTOS", "WCET", "Safety", "Determinism"],
+    readingMinutes: 6,
+    disclaimer: "Architecture figures are from the mcOS repository README.",
+    sections: [
+      {
+        heading: "The requirement is a bound, not a benchmark",
+        paragraphs: [
+          "mcOS is a deterministic microkernel and RTOS aimed at aerospace, automotive, industrial robotics and defence workloads, with Zephyr as the scheduling and memory substrate underneath a safety layer. The interesting design constraint is not latency. It is that every operation must have a computable worst case, because a certifier asks \"what is the maximum time this can take?\" and an average is not an answer.",
+          "That is why the architecture is zero-heap: all allocation is static, so there is no allocator whose worst case depends on fragmentation history. It is why the scheduler is O(P) in priority levels rather than something with a data-dependent path, and why IPC uses lock-free single-producer single-consumer mailboxes with bounded latency. Every one of those choices removes a branch whose timing you would otherwise have to argue about.",
+        ],
+      },
+      {
+        heading: "Compositional analysis",
+        paragraphs: [
+          "Compositional WCET means you bound each component and then bound their combination, rather than trying to measure the assembled system end to end. On the hardware side, a cycle-accurate DWT counter gives the measurement that the analysis is checked against. The two have to agree: a static bound nobody measured is a guess, and a measurement without a bound is an anecdote.",
+          "Fault Containment Regions are the spatial half of the same idea. Each region has its own fault budget and temporal isolation, so a failure is bounded in space and time rather than propagating. Deterministic recovery follows from the same discipline: recovery is a path with a bound, not a best effort.",
+        ],
+      },
+      {
+        heading: "AI under the same guarantee",
+        paragraphs: [
+          "The unusual part is the inference runtime. It uses fixed-point INT8/INT16 with no FPU dependency, so inference timing is deterministic rather than dependent on floating-point edge cases. A model swap is a single-cycle pointer exchange with a stated worst case under 5 microseconds, and the KV-cache rotates by watermark so the eviction pattern is identical run to run.",
+          "That is the difference between \"AI on an embedded device\" and \"AI inside a safety case\": the second requires that the AI subsystem be as arguable as any other. It targets Cortex-M0 through M4 plus QEMU, and the README states conformance to DO-178C DAL-A and IEC 61508 SIL-4 concepts.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "probe-suite",
+    title: "Seventeen probes, one verdict: designing a deterministic privesc auditor",
+    date: "2026-06",
+    summary:
+      "A privilege-escalation scanner that reports every probe's answer, including the boring ones, because a silent scanner is indistinguishable from a broken one.",
+    tags: ["Linux", "Privilege escalation", "C", "Auditing"],
+    readingMinutes: 5,
+    disclaimer: "Figures are the Z-Privesc repository's own published measurements.",
+    sections: [
+      {
+        heading: "Probes are questions with yes-or-no answers",
+        paragraphs: [
+          "Z-Privesc runs seventeen probes and each one answers a specific question about the host: is there a lingering capability, a writable service path, a misconfigured SUID binary, an LD_PRELOAD exposure. Each probe returns a verdict, and the verdicts aggregate into a risk score on a 0-10, CVSS-like scale with per-finding and per-probe detail.",
+          "The design choice that matters is that a probe that finds nothing says so explicitly. REJECT means \"this probe asked its question and the answer was no\", which is different from a probe that crashed, timed out or was skipped. Collapsing those into silence is how scanners become untrustworthy.",
+        ],
+      },
+      {
+        heading: "What the published numbers mean",
+        paragraphs: [
+          "The repository reports detection recall of 1.000 (37/37) on its planted targets, a full scan in 2.65 seconds producing 40 structured findings, and GTFOBins knowledge coverage of 0.8649 (32/37). That last number is the honest one: it says the tool understands 32 of 37 known GTFOBins techniques, so five are outside its knowledge. Coverage below 1.0 is a fact to publish, not to hide.",
+          "The 2.65 second figure matters for a practical reason: a scan that is cheap enough to run on every host in a fleet gets run, and one that takes minutes does not.",
+        ],
+      },
+      {
+        heading: "Static, small, no dependency chain",
+        paragraphs: [
+          "It ships as a single static C binary with no runtime dependencies, in the spirit of the rest of the tooling here: fewer moving parts means fewer ways for the auditor itself to be the vulnerability. Output is available as text, JSON and HTML for pipeline consumption.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "risk-surface",
+    title: "A risk-surface mapper is not a classifier",
+    date: "2026-07",
+    summary:
+      "Syrth reports the nearest vulnerability class with evidence and a likelihood. It deliberately does not claim to decide whether code is vulnerable.",
+    tags: ["SAST", "CWE", "Python", "Benchmarks"],
+    readingMinutes: 7,
+    disclaimer: "Figures are the Syrth repository's own published benchmark.",
+    sections: [
+      {
+        heading: "Two different statements",
+        paragraphs: [
+          "A finding like \"[CRITICAL] CWE-94 confidence 0.89, sink subprocess.run, origin REQUEST\" is a confirmed flow: untrusted input reaches a dangerous operation. A finding like \"[LOW] CWE-79 confidence 0.40, reaches an XSS sink but no external origin was confirmed\" is a sink contact with no proven flow. Both are reported. The second is not deleted because it is uncertain.",
+          "That distinction is the whole design. Syrth maps where code touches dangerous operations, which class is nearest, how likely that is, and why. It is not a classifier and publishes no accuracy score. A tool that quietly drops its uncertain findings looks more accurate and is less useful.",
+        ],
+      },
+      {
+        heading: "Measured behaviour, and why it is not called accuracy",
+        paragraphs: [
+          "On a corpus of 350 records (175 vulnerable/patched pairs across 24 repositories), scored against an independent AST scan that shares no code with the analyser, the repository reports 95.7% category coverage (111/116), 100% rank agreement, 100% rename invariance, an 89.0% patch kill rate and 100% determinism.",
+          "None of those is a precision or recall figure, and the README says so: the corpus has no reliable negative class, and each patched record still contains its sink call by design. Category coverage asks \"did it name the right class where the independent scan proves one exists\", which is a different question from \"is this code safe\".",
+        ],
+      },
+      {
+        heading: "The comparison table and its caveats",
+        paragraphs: [
+          "Against Bandit, Semgrep's security-audit and OWASP rulesets, and Ruff's security selection, on the same corpus, Syrth reports 111/116 class coverage against Bandit's 23/116 and Semgrep's 17/116, in 3.5 seconds against 19.6 and 99.0.",
+          "The README then argues against its own table, which is why I trust it more than most. A 0/116 usually means the tool does not model that class at all, not that it found nothing. Ruff's zero is a metadata gap: it reports findings without CWE labels, so the class axis cannot score it, and on the axis it can be scored on it reaches 33.6%, second only to Syrth. The mitigation columns must be read with their denominators. And the unflattering headline is stated plainly: Syrth still flags 66 of the 74 patches it detects.",
+        ],
+      },
+      {
+        heading: "Suppression is your decision, not the tool's",
+        paragraphs: [
+          "The only things that remove output are an explicit suppression file and an inline ignore. A threshold marks a finding so a consumer can filter it, but does not delete it. That inversion matters: the scanner's job is to report the risk surface, and the decision to accept risk belongs to the person who owns the code.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const getNote = (slug: string) => engineeringNotes.find((note) => note.slug === slug);
