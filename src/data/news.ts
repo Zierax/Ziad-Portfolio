@@ -125,6 +125,17 @@ export const news: NewsItem[] = [
   // Repository creation dates are immutable API facts from the GitHub
   // snapshot (not the mutable star counts), so they are safe to state.
   {
+    id: "bsidessf",
+    date: "2026-12-11",
+    when: "11 Dec 2026",
+    kind: "talk",
+    title: "Z-Jail accepted for presentation at BSidesSF",
+    body:
+      "The Z-Jail sandbox was accepted for a BSidesSF talk in San Francisco. Announced by the owner: no public program listing names the talk yet. He is currently looking for a grant or sponsor to support the lab's work.",
+    link: "https://bsidessf.org/",
+    linkLabel: "BSidesSF",
+  },
+  {
     id: "sentry-oss",
     date: "2026",
     when: "2026",
