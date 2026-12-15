@@ -112,6 +112,16 @@ export const academicResearches: AcademicResearch[] = [
     impact: "Compliance-directed regional transforms"
   },
   {
+    title: "Z-Jail: A Lightweight Multi-Layer Sandbox for Auditable Native Code Execution on Linux",
+    date: "2026",
+    description: "Functional and performance evaluation of a seven-layer Linux sandbox for untrusted native code. In an 18-scenario suite every adversarial case was rejected, with 2.3 ms mean setup latency (95% CI [2.16, 2.47] ms over 50 samples) and a 1.61 MiB peak resident set; it applied a default seccomp-BPF filter that Bubblewrap does not.",
+    journalOrConference: "2026 IEEE 8th Novel Intelligent and Leading Emerging Sciences Conference (NILES), Giza, Egypt, 22-24 Oct 2026 · IEEE Xplore 14 Dec 2026",
+    doiLink: "https://doi.org/10.1109/NILES71013.2026.11817506",
+    status: "Published",
+    citation: "Ziad Salah; Ahmed Y. Abdelkafy; Mohamed Ali Shaaban; Ashraf A. Mohamed",
+    impact: "Smallest resident set and lowest latency among the process-level sandboxes compared in the paper",
+  },
+  {
     title: "DVF Framework: How Non-Living Intelligence Brings Life to Music",
     date: "2026",
     description: "Philosophical, cognitive, and structural analysis of AI-created sound, arguing the discourse around AI-generated music misses its kinetic meaning. Introduces Structural Activation Potential.",
@@ -189,7 +199,7 @@ export const profileData = {
   email: "zs.01117875692@gmail.com",
   phone: "+201117875692",
   location: "Cairo Core (Egypt)",
-  bio: "Mission-critical systems engineer working where safety, security, and sustainability overlap. Founder of Division-36, an independent lab that ships public evidence: a Linux sandbox cited by Risky Business, a Grafana scanner with 242 stars, embedded-malware benchmarks, and eleven research records stretching from exoplanet pipelines to hallucination suppression — most with versioned Zenodo DOIs. Independent XAI researcher — every claim links to a repo, a benchmark, or a DOI.",
+  bio: "Mission-critical systems engineer working where safety, security, and sustainability overlap. Founder of Division-36, an independent lab that ships public evidence: a Linux sandbox cited by Risky Business, a Grafana scanner with 242 stars, embedded-malware benchmarks, and twelve research records stretching from exoplanet pipelines to hallucination suppression — most with versioned Zenodo DOIs. Independent XAI researcher — every claim links to a repo, a benchmark, or a DOI.",
   avatar: "https://github.com/Zierax.png",
   socials: [
     { platform: "GitHub", url: "https://github.com/Zierax", username: "Zierax" },

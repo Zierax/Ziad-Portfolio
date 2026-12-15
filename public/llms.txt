@@ -108,7 +108,9 @@ them.
   Security Engines — IEEE CNS CPSSec 2026, **accepted**. DOI
   https://doi.org/10.5281/zenodo.20820849
 - Verification Is the Hard Part — ACM CSCW 2026 **workshop track**, accepted.
-- The Author's Code / Z-Jail — NILES 2026, accepted.
+- Z-Jail: A Lightweight Multi-Layer Sandbox for Auditable Native Code Execution
+  on Linux — IEEE NILES 2026, published in IEEE Xplore 14 Dec 2026. DOI
+  https://doi.org/10.1109/NILES71013.2026.11817506
 - PTRR Framework — IEEE AIITA 2026, accepted then withdrawn by the author
   before proceedings. Extended version later ended at editor out-of-scope
   after four review rounds at Scientific Reports. DOI
@@ -121,7 +123,7 @@ them.
   Axiom-Astrophysics, Axiom-01, Axiom-Earth2, Collatz no-go, Truthimatics v2.0
   and RCAM. See /academic for the full list and exact statuses.
 
-The site currently lists eleven research records. "Accepted" is used only
+The site currently lists twelve research records. "Accepted" is used only
 where a venue actually accepted the work; CSCW is always labelled workshop;
 withdrawn and editorial-decision items are described as such.
 
@@ -131,8 +133,8 @@ withdrawn and editorial-decision items are described as such.
   Box, Not the Weights", introducing Track C and giving the day's opening
   remarks.
 - 2026: "Logs, Not Logic" accepted at IEEE CNS CPSSec 2026; "Verification Is
-  the Hard Part" accepted to the ACM CSCW 2026 workshop track; "The Author's
-  Code / Z-Jail" accepted at NILES 2026.
+  the Hard Part" accepted to the ACM CSCW 2026 workshop track.
+- 14 Dec 2026: the Z-Jail sandbox paper published in IEEE Xplore (NILES 2026).
 - Q1 2026: HackerOne VDP, #9 Egypt and top 90 worldwide (12 vulnerabilities,
   7 critical, within 48 hours).
 - Apr 2026: founded Division-36.

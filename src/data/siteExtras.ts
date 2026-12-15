@@ -25,7 +25,7 @@ export interface EvidenceLink {
 export interface Acceptance {
   venue: string;
   work: string;
-  status: "accepted";
+  status: "accepted" | "published";
   detail?: string;
   proof?: EvidenceLink;
 }
@@ -86,9 +86,11 @@ export const acceptances: Acceptance[] = [
     proof: { label: "Workshop acceptance", url: "/evidence/cscw-workshop-acceptance.png" },
   },
   {
-    venue: "NILES 2026",
-    work: "The Author's Code / Z-Jail",
-    status: "accepted",
+    venue: "IEEE NILES 2026 · Giza, Egypt",
+    work: "Z-Jail: A Lightweight Multi-Layer Sandbox for Auditable Native Code Execution on Linux",
+    status: "published",
+    detail: "In IEEE Xplore since 14 Dec 2026.",
+    proof: { label: "DOI 10.1109/NILES71013.2026.11817506", url: "https://doi.org/10.1109/NILES71013.2026.11817506" },
   },
 ];
 

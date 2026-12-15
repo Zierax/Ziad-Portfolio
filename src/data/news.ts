@@ -70,12 +70,15 @@ export const news: NewsItem[] = [
     linkLabel: "Workshop acceptance",
   },
   {
-    id: "niles-2026",
-    date: "2026",
-    when: "2026",
+    id: "z-jail-ieee",
+    date: "2026-12-14",
+    when: "14 Dec 2026",
     kind: "publication",
-    title: "The Author's Code / Z-Jail accepted at NILES 2026",
-    body: "Paper covering the Z-Jail sandbox design. Accepted.",
+    title: "Z-Jail paper published in IEEE Xplore",
+    body:
+      "\"Z-Jail: A Lightweight Multi-Layer Sandbox for Auditable Native Code Execution on Linux\" appeared in the 2026 IEEE NILES proceedings (Giza, Egypt, 22-24 Oct 2026). Reported: every adversarial scenario in an 18-case suite rejected, 2.3 ms mean setup latency (95% CI [2.16, 2.47] ms, 50 samples) and 1.61 MiB peak resident set.",
+    link: "https://doi.org/10.1109/NILES71013.2026.11817506",
+    linkLabel: "DOI 10.1109/NILES71013.2026.11817506",
   },
   {
     id: "hackerone-vdp",

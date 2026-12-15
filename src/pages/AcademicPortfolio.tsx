@@ -166,6 +166,8 @@ const AcademicPortfolio = () => {
                         // gives a withdrawn paper the same weight as an
                         // accepted one, which is the opposite of evidence-first.
                         const groups = [
+                            { key: "published", label: "Published", hint: "in a venue's proceedings",
+                              match: (s: string) => /published/i.test(s) },
                             { key: "accepted", label: "Accepted", hint: "a venue accepted the work",
                               match: (s: string) => s === "Accepted" },
                             { key: "withdrawn", label: "Accepted, then withdrawn or redirected", hint: "not in proceedings",
@@ -189,7 +191,7 @@ const AcademicPortfolio = () => {
                             }),
                         }));
                         const dois = academicResearches.filter((p) => p.doiLink).length;
-                        const accepted = assigned[0].papers.length;
+                        const accepted = assigned.find((g) => g.key === "accepted").papers.length + assigned.find((g) => g.key === "published").papers.length;
                         return (
                         <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 space-y-10">
                             <div className="text-center">
@@ -202,7 +204,7 @@ const AcademicPortfolio = () => {
                             <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
                                 {[
                                     ["Records", academicResearches.length],
-                                    ["Accepted", accepted],
+                                    ["Accepted / published", accepted],
                                     ["Versioned DOIs", dois],
                                     ["Under review", assigned.find((g) => g.key === "review").papers.length],
                                 ].map(([label, value]) => (

@@ -2,67 +2,67 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ziad-portfolio-six.vercel.app/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://ziad-portfolio-six.vercel.app/portfolio</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://ziad-portfolio-six.vercel.app/academic</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ziad-portfolio-six.vercel.app/challenge</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ziad-portfolio-six.vercel.app/privacy</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://ziad-portfolio-six.vercel.app/engineering</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ziad-portfolio-six.vercel.app/engineering/seccomp-cost</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ziad-portfolio-six.vercel.app/engineering/37kb-detector</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ziad-portfolio-six.vercel.app/engineering/two-tier-disclosure</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ziad-portfolio-six.vercel.app/engineering/evidence-before-myth</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ziad-portfolio-six.vercel.app/news</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
