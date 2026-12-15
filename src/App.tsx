@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Suspense, lazy } from "react";
 import { RouteMeta } from "./seo/useRouteMeta";
 import { useSessionLogger } from "./hooks/useSessionLogger";
+import CommandPalette from "./components/CommandPalette";
 
 // Route-level splitting: each page loads on demand instead of bloating the
 // initial bundle (was a single 521 KB chunk). Shell stays eager.
@@ -40,6 +41,7 @@ const App = () => {
         <Sonner />
         <BrowserRouter>
           <RouteMeta />
+          <CommandPalette />
           <Suspense
             fallback={
               <div className="flex min-h-screen items-center justify-center bg-[#020403] font-mono text-sm tracking-[0.2em] text-terminal-green">

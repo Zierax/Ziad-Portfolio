@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
-import { canonicalFor, metaFor, OG_IMAGE } from "./routeMeta";
+import { canonicalFor, metaFor, ogImageFor } from "./routeMeta";
 
 /**
  * Per-route document metadata for the SPA, mirrored from routeMeta.ts so the
@@ -53,7 +53,7 @@ export function RouteMeta() {
   useEffect(() => {
     const meta = metaFor(pathname);
     const url = canonicalFor(pathname);
-    const image = meta.image ?? OG_IMAGE;
+    const image = ogImageFor(pathname);
     document.title = meta.title;
     setMeta("name", "description", meta.description);
     setMeta("property", "og:title", meta.title);

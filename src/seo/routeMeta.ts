@@ -109,6 +109,18 @@ export function metaFor(pathname: string): RouteMeta {
   return ROUTE_META[pathname] ?? NOT_FOUND_META;
 }
 
+/** Stable, filesystem-safe key for a route's generated social card. */
+export function ogSlug(pathname: string): string {
+  const clean = pathname.replace(/^\/+|\/+$/g, "");
+  return clean === "" ? "home" : clean.replace(/\//g, "-");
+}
+
+/** The card for a route; the shared default is used for the homepage. */
+export function ogImageFor(pathname: string): string {
+  if (pathname === "/") return OG_IMAGE;
+  return `${SITE}/og/${ogSlug(pathname)}.png`;
+}
+
 export function canonicalFor(pathname: string): string {
   return pathname === "/" ? `${SITE}/` : `${SITE}${pathname}`;
 }
