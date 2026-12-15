@@ -20,6 +20,7 @@ const AcademicPortfolio = lazy(() => import("./pages/AcademicPortfolio"));
 const ZyoAssistant = lazy(() => import("./components/ZyoAssistant"));
 const Engineering = lazy(() => import("./pages/Engineering"));
 const News = lazy(() => import("./pages/News"));
+const Speaking = lazy(() => import("./pages/Speaking"));
 
 import Privacy from "./pages/Privacy";
 import NotFound from "./pages/NotFound";
@@ -54,6 +55,7 @@ const App = () => {
             <Route path="/engineering" element={<Engineering />} />
             <Route path="/engineering/:slug" element={<Engineering />} />
             <Route path="/news" element={<News />} />
+            <Route path="/speaking" element={<Speaking />} />
             <Route path="/challenge" element={<Challenge />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="*" element={<NotFound />} />

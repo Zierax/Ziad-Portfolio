@@ -55,6 +55,7 @@ them.
 - Academic record: https://ziad-portfolio-six.vercel.app/academic
 - Engineering notes: https://ziad-portfolio-six.vercel.app/engineering
 - News / signal log: https://ziad-portfolio-six.vercel.app/news
+- Speaking & press kit: https://ziad-portfolio-six.vercel.app/speaking
 - CTF challenge: https://ziad-portfolio-six.vercel.app/challenge
 - Privacy policy: https://ziad-portfolio-six.vercel.app/privacy
 - Personal site: https://personal.iamziad.isroot.in

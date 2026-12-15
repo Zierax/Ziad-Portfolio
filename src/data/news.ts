@@ -129,9 +129,9 @@ export const news: NewsItem[] = [
     date: "2026-12-11",
     when: "11 Dec 2026",
     kind: "talk",
-    title: "Z-Jail accepted for presentation at BSidesSF",
+    title: "Z-Jail accepted for presentation at BSidesSF 2027",
     body:
-      "The Z-Jail sandbox was accepted for a BSidesSF talk in San Francisco. Announced by the owner: no public program listing names the talk yet. He is currently looking for a grant or sponsor to support the lab's work.",
+      "The Z-Jail sandbox was accepted for a talk at BSidesSF 2027 (San Francisco, 3-4 Apr 2027). Announced by the owner: no public program listing names the talk yet. He is currently looking for a grant or sponsor to support the lab's work.",
     link: "https://bsidessf.org/",
     linkLabel: "BSidesSF",
   },

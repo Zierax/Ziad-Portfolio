@@ -1192,6 +1192,7 @@ const Portfolio = () => {
           <div className="flex flex-wrap justify-center gap-5">
             <Link to="/engineering" className="hover:text-terminal-green">Engineering Notes</Link>
             <Link to="/news" className="hover:text-terminal-green">News</Link>
+            <Link to="/speaking" className="hover:text-terminal-green">Speaking</Link>
             <Link to="/challenge" className="hover:text-terminal-green">Capture The Flag</Link>
             <Link to="/privacy" className="hover:text-terminal-green">Privacy</Link>
             <span>© {new Date().getFullYear()} Ziad Salah</span>

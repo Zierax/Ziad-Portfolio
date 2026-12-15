@@ -59,6 +59,13 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     fallback:
       "A dated signal log: the CanSecWest 2026 AI in Defense Extension talk, accepted IEEE CNS CPSSec and ACM CSCW workshop papers, the HackerOne VDP ranking, the founding of Division-36, and third-party listings.",
   },
+  "/speaking": {
+    title: "Speaking & Press Kit — Ziad Salah (Zierax)",
+    description:
+      "Talks delivered and accepted, quotable bios, social card and contact for conference organisers and journalists. CanSecWest 2026 AI in Defense; BSidesSF 2027.",
+    fallback:
+      "Speaking record and press kit: the CanSecWest 2026 AI in Defense Extension talk on two-tier disclosure, an accepted BSidesSF 2027 talk on Z-Jail, one-line and paragraph bios, a 1200x630 social card and contact details.",
+  },
   "/challenge": {
     title: "Capture The Flag — Ziad Salah (Zierax)",
     description: "Interactive CTF challenge on the portfolio — authorized testing only, scoped to this page.",

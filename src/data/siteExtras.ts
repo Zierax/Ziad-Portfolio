@@ -144,6 +144,51 @@ export const coverage: Coverage[] = [
   },
 ];
 
+/**
+ * Talks. `status` is the exact word the evidence supports: "delivered" only
+ * where the conference page is live, "accepted" only where the owner has an
+ * acceptance and no public listing exists yet.
+ */
+export const talks = [
+  {
+    title: "Open the Box, Not the Weights: A Two-Tier Disclosure Model for Auditable Edge Security Engines",
+    venue: "CanSecWest 2026 · AI in Defense Extension",
+    when: "10 Nov 2026",
+    status: "delivered" as const,
+    detail: "Introduced Track C and gave the day's opening remarks.",
+    links: [
+      { label: "Talk page", url: "https://www.secwest.net/realigned/presentations/open-the-box-not-the-weights-a-two-tier-disclosure-model-for-auditable-edge-security-engines" },
+    ] as EvidenceLink[],
+  },
+  {
+    title: "Z-Jail: A Lightweight Multi-Layer Sandbox for Auditable Native Code Execution on Linux",
+    venue: "BSidesSF 2027 · San Francisco",
+    when: "3-4 Apr 2027",
+    status: "accepted" as const,
+    detail: "Accepted; the public program does not list it yet.",
+    links: [{ label: "BSidesSF", url: "https://bsidessf.org/" }] as EvidenceLink[],
+  },
+];
+
+/** Ready-to-quote bios. Every claim here also appears in the verified record. */
+export const pressKit = {
+  short:
+    "Ziad Salah (Zierax) is a mission-critical systems engineer, founder of Division-36, and a CanSecWest 2026 AI in Defense Extension speaker.",
+  medium:
+    "Ziad Salah (Zierax) is a Mission-Critical Systems Safety, Security and Sustainability Engineer and the founder of Division-36, an independent lab publishing security, systems and AI benchmarks. He spoke at the CanSecWest 2026 AI in Defense Extension on two-tier disclosure for auditable edge security engines, and his peer-reviewed work appears at IEEE CNS CPSSec and the ACM CSCW workshop track. His open-source systems include the Z-Jail Linux sandbox, the Planck-99 embedded malware benchmarks, Z-Privesc, Syrth and the mcOS deterministic RTOS.",
+  assets: [
+    { label: "Social card, 1200x630", url: "/og-default.png" },
+    { label: "Avatar (GitHub)", url: "https://github.com/Zierax.png" },
+  ] as EvidenceLink[],
+  contact: [
+    { label: "Email", url: "mailto:zs.01117875692@gmail.com" },
+    { label: "Schedule", url: "https://cal.com/zierax" },
+    { label: "Personal site", url: "https://personal.iamziad.isroot.in" },
+  ] as EvidenceLink[],
+  availability:
+    "Open to conference invitations, and currently looking for a grant or sponsor to support Division-36's work. Also available for advice and mentorship.",
+};
+
 /** Public profiles only. No email addresses are surfaced from the source folder. */
 export const identityLinks: EvidenceLink[] = [
   { label: "ORCID", url: "https://orcid.org/0009-0002-6813-2416" },
