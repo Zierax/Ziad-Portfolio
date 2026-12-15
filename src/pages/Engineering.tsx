@@ -57,7 +57,7 @@ const Engineering = () => {
               <span className="inline-flex items-center gap-1"><Clock size={11} /> {note.readingMinutes} min</span>
             </div>
             <h1 className="mt-4 font-cyber text-3xl font-black leading-tight text-foreground md:text-5xl">{note.title}</h1>
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{note.summary}</p>
+            <p className="mt-5 max-w-[68ch] text-lg leading-relaxed text-muted-foreground">{note.summary}</p>
             {note.disclaimer && (
               <p className="mt-6 border-l-2 border-terminal-amber/60 pl-4 font-mono text-[11px] uppercase tracking-[0.14em] text-terminal-amber">
                 {note.disclaimer}
@@ -71,7 +71,7 @@ const Engineering = () => {
                 <h2 className="font-cyber text-xl text-foreground md:text-2xl">{section.heading}</h2>
                 <div className="mt-4 space-y-4">
                   {section.paragraphs.map((para) => (
-                    <p key={para} className="text-[15px] leading-7 text-muted-foreground">{para}</p>
+                    <p key={para} className="max-w-[68ch] text-base leading-8 text-muted-foreground">{para}</p>
                   ))}
                   {section.code && (
                     <pre className="overflow-x-auto border border-border bg-card/60 p-4 font-mono text-xs leading-6 text-terminal-green">{section.code}</pre>
@@ -139,7 +139,7 @@ const Engineering = () => {
                 {entry.title}
                 <ArrowUpRight size={18} className="mt-1 shrink-0 text-muted-foreground transition-colors group-hover:text-terminal-green" />
               </h2>
-              <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">{entry.summary}</p>
+              <p className="mt-3 max-w-[68ch] text-sm leading-6 text-muted-foreground">{entry.summary}</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {entry.tags.map((tag) => (
                   <span key={tag} className="border border-border px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">{tag}</span>

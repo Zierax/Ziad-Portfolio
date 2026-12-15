@@ -63,6 +63,17 @@ function buildPage(route, opts = {}) {
   const image = meta.image ?? OG_IMAGE;
   let html = template;
 
+  // The static head describes the homepage, including a ProfilePage node.
+  // That is correct on "/" and wrong everywhere else, so it is dropped from
+  // the inherited graph on other routes rather than left to mislead.
+  if (route !== "/") {
+    html = html.replace(/(<script type="application\/ld\+json">\s*)([\s\S]*?)(\s*<\/script>)/, (all, open, body, close) => {
+      const data = JSON.parse(body);
+      data["@graph"] = data["@graph"].filter((node) => node["@type"] !== "ProfilePage");
+      return open + JSON.stringify(data, null, 2) + close;
+    });
+  }
+
   html = setTag(html, /<title>[\s\S]*?<\/title>/, `<title>${esc(meta.title)}</title>`);
   html = setTag(html, /<meta name="description"[\s\S]*?\/>/, `<meta name="description" content="${esc(meta.description)}" />`);
   // A noindex document must not advertise a canonical, and an internal
@@ -78,12 +89,22 @@ function buildPage(route, opts = {}) {
   html = setTag(html, /<meta name="twitter:description"[\s\S]*?\/>/, `<meta name="twitter:description" content="${esc(meta.description)}" />`);
   html = setTag(html, /<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${image}" />`);
 
+  if (opts.note) {
+    html = setTag(html, /<meta property="og:type" content="[^"]*" \/>/, '<meta property="og:type" content="article" />');
+    html = html.replace(
+      "</head>",
+      `  <meta property="article:published_time" content="${opts.note.date}" />\n` +
+      `  <meta property="article:author" content="Ziad Salah" />\n` +
+      `  <meta property="article:section" content="${esc(opts.note.tags[0] || "Engineering")}" />\n</head>`
+    );
+  }
+
   const crumbs = route.split("/").filter(Boolean);
   const jsonld = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebPage",
+        "@type": opts.collection ? "CollectionPage" : "WebPage",
         "@id": `${url}#webpage`,
         url,
         name: meta.title,
@@ -91,6 +112,9 @@ function buildPage(route, opts = {}) {
         isPartOf: { "@id": `${SITE}/#website` },
         about: { "@id": `${SITE}/#person` },
         inLanguage: "en",
+        ...(opts.collection
+          ? { hasPart: staticRoutes().filter((r) => r.startsWith(route + "/")).map((r) => ({ "@type": "TechArticle", "@id": `${SITE}${r}#article`, url: `${SITE}${r}`, headline: getNote(r.slice(route.length + 1))?.title })) }
+          : {}),
       },
       ...(opts.note
         ? [{
@@ -101,6 +125,7 @@ function buildPage(route, opts = {}) {
             author: { "@id": `${SITE}/#person` },
             publisher: { "@id": `${SITE}/#person` },
             datePublished: opts.note.date,
+            dateModified: opts.note.date,
             keywords: opts.note.tags.join(", "),
             mainEntityOfPage: { "@id": `${url}#webpage` },
             inLanguage: "en",
@@ -140,7 +165,7 @@ function buildPage(route, opts = {}) {
 let written = 0;
 for (const route of staticRoutes()) {
   const note = route.startsWith("/engineering/") ? getNote(route.slice("/engineering/".length)) : undefined;
-  const { html, title } = buildPage(route, { note });
+  const { html, title } = buildPage(route, { note, collection: route === "/engineering" });
   const out = join(DIST, `${route.replace(/^\//, "")}.html`);
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, html);

@@ -52,7 +52,7 @@ const Speaking = () => (
       <h1 className="mt-3 font-cyber text-4xl font-black uppercase leading-tight text-foreground md:text-6xl">
         Talks, bios, assets
       </h1>
-      <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+      <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-muted-foreground">
         What has been delivered, what is accepted, and what an organiser needs
         to quote. Statuses use the exact word the evidence supports.
       </p>
@@ -75,7 +75,7 @@ const Speaking = () => (
                   {talk.status}
                 </span>
               </div>
-              <p className="mt-3 text-sm leading-6 text-muted-foreground">{talk.detail}</p>
+              <p className="mt-3 max-w-[68ch] text-sm leading-6 text-muted-foreground">{talk.detail}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {talk.links.map((l) => (
                   <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer"

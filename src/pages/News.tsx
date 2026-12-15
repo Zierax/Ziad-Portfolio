@@ -72,7 +72,7 @@ const Entry = ({ item, index }: { item: (typeof sortedNews)[number]; index: numb
       <h3 className="mt-2 font-cyber text-lg leading-snug text-foreground transition-colors group-hover:text-terminal-green md:text-xl">
         {item.title}
       </h3>
-      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">{item.body}</p>
+      <p className="mt-2 max-w-[68ch] text-[15px] leading-7 text-muted-foreground">{item.body}</p>
 
       {item.link && (
         external ? (
@@ -119,7 +119,7 @@ const News = () => {
           What actually
           <span className="block text-terminal-green">happened<span className="ml-1 inline-block w-[0.6ch] animate-pulse text-terminal-amber motion-reduce:animate-none">_</span></span>
         </h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+        <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-muted-foreground">
           Dated entries only. A year is shown as a year when that is all the
           evidence supports, and a listing is called a listing.
         </p>
