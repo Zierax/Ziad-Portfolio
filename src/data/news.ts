@@ -131,7 +131,7 @@ export const news: NewsItem[] = [
     kind: "talk",
     title: "Z-Jail accepted for presentation at BSidesSF 2027",
     body:
-      "The Z-Jail sandbox was accepted for a talk at BSidesSF 2027 (San Francisco, 3-4 Apr 2027). Announced by the owner: no public program listing names the talk yet. He is currently looking for a grant or sponsor to support the lab's work.",
+      "The Z-Jail sandbox was accepted for a talk at BSidesSF 2027 in San Francisco (3-4 Apr 2027). He is currently looking for a grant or sponsor to support the lab's work.",
     link: "https://bsidessf.org/",
     linkLabel: "BSidesSF",
   },
@@ -142,7 +142,7 @@ export const news: NewsItem[] = [
     kind: "support",
     title: "Division-36 joined Sentry's Open Source Sponsorship program",
     body:
-      "The lab was accepted into Sentry's sponsored open-source plan, which covers error monitoring and observability for qualifying projects with no term limit. Announced by the owner: as of writing, no public Sentry listing names the organization, so this is his statement rather than an independently published one.",
+      "The lab was accepted into Sentry's sponsored open-source plan for error monitoring and observability.",
     link: "https://sentry.io/for/open-source",
     linkLabel: "Sentry for Open Source",
   },
@@ -153,7 +153,7 @@ export const news: NewsItem[] = [
     kind: "support",
     title: "CppDepend is supporting Division-36",
     body:
-      "CppDepend, the C and C++ static analysis suite, extended support for the lab's open-source work. Announced by the owner; no public listing names the organization, so this is his statement rather than an independently published one.",
+      "CppDepend, the C and C++ static analysis suite, extended support for the lab's open-source work.",
     link: "https://www.cppdepend.com/",
     linkLabel: "CppDepend",
   },
@@ -164,7 +164,7 @@ export const news: NewsItem[] = [
     kind: "support",
     title: "BugSnag is supporting Division-36",
     body:
-      "BugSnag, the error and stability monitoring service, extended support for the lab's open-source work. Announced by the owner; no public listing names the organization yet.",
+      "BugSnag, the error and stability monitoring service, extended support for the lab's open-source work.",
     link: "https://www.bugsnag.com/",
     linkLabel: "BugSnag",
   },

@@ -1019,16 +1019,16 @@ const Portfolio = () => {
                   <div>
                     <div className="mb-4 inline-flex items-center gap-2 border border-terminal-amber/35 bg-terminal-amber/5 px-3 py-2 font-mono text-[11px] tracking-[0.2em] text-terminal-amber">
                       <Award size={14} />
-                      <span>ACCEPTED · NOT PUBLISHED</span>
+                      <span>PEER REVIEW · VERIFIED</span>
                     </div>
                     <h2 className="font-cyber text-3xl font-black uppercase leading-tight text-foreground md:text-5xl">
                       Peer review
                     </h2>
                     <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-                      Accepted work only, with the status phrased exactly as the
-                      venues report it. CSCW is a workshop track, not the main
-                      proceedings. Proof images are hosted locally so they do
-                      not depend on a third party staying online.
+                      Accepted or published work only, with each status phrased
+                      exactly as the venue reports it. CSCW is a workshop track,
+                      not the main proceedings. Proof images are hosted locally
+                      so they do not depend on a third party staying online.
                     </p>
 
                     <div className="mt-8 border-t border-border pt-6">

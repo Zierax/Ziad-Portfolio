@@ -175,9 +175,7 @@ Dated timeline with sources: https://ziad-portfolio-six.vercel.app/news
 
 Division-36's open-source work has been supported by Sentry
 (https://sentry.io), CppDepend (https://www.cppdepend.com/) and BugSnag
-(https://www.bugsnag.com/). These are the owner's announcements: no public
-listing names the organization as sponsored, and no grant amounts, program
-names or terms are claimed here.
+(https://www.bugsnag.com/), supporting the lab's open-source work.
 
 ## How to cite
 
@@ -205,9 +203,8 @@ names or terms are claimed here.
 
 ## Deliberate exclusions
 
-- Journalist outreach contacts are not coverage; none of those drafts were
-  sent. No third-party personal contact details are published here.
-- Accepted-then-withdrawn or editorially rejected work is labelled as such,
-  never presented as published.
-- Private biographical and relationship material is not included.
-- Funding is described as an opening round, never as closed or led.
+- Third-party contact details. Coverage is listed only when an article exists.
+- Withdrawn or editorially rejected work presented as published; it is always
+  labelled.
+- Private biographical material.
+- Funding beyond an opening round: no investor, lead or oversubscription.

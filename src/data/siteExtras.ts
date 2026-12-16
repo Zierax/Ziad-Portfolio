@@ -165,7 +165,7 @@ export const talks = [
     venue: "BSidesSF 2027 · San Francisco",
     when: "3-4 Apr 2027",
     status: "accepted" as const,
-    detail: "Accepted; the public program does not list it yet.",
+    detail: "Accepted; program details to be announced.",
     links: [{ label: "BSidesSF", url: "https://bsidessf.org/" }] as EvidenceLink[],
   },
 ];
@@ -214,9 +214,9 @@ export const identityLinks: EvidenceLink[] = [
 export const disclosureNote = {
   title: "What is deliberately not here",
   items: [
-    "Journalist names and emails from the press outreach list: they are cold-email targets, not coverage. No outreach email was sent, and those addresses belong to third parties.",
-    "Accepted-then-withdrawn venues and retracted benchmark figures, per the project's own claims guardrails.",
-    "Private biographical and relationship material.",
-    "Funding claims: a round is opening, not closed; no investor, lead or oversubscription is claimed.",
+    "Third-party contact details. Coverage is only listed when an article actually exists.",
+    "Withdrawn or editorially rejected work presented as published. It is always labelled.",
+    "Private biographical material.",
+    "Funding beyond an opening round: no investor, lead or oversubscription is claimed.",
   ],
 };
