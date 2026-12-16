@@ -103,6 +103,28 @@ them.
   Research & Commercial license.
   https://github.com/Division-36/AxiomWAF-Brain_PublicBenchmarks
 
+## Talks
+
+- CanSecWest 2026, AI in Defense Extension (10 Nov 2026) — delivered. Talk
+  page: https://www.secwest.net/realigned/presentations/open-the-box-not-the-weights-a-two-tier-disclosure-model-for-auditable-edge-security-engines
+- BSidesSF 2027 (San Francisco, 3-4 Apr 2027) — Z-Jail accepted; the public
+  program does not list it yet. https://bsidessf.org/
+- Speaking and press kit, with quotable bios and a 1200x630 card:
+  https://ziad-portfolio-six.vercel.app/speaking
+
+## Engineering notes
+
+Seven long-form notes, each grounded in a public repository README:
+https://ziad-portfolio-six.vercel.app/engineering
+
+- seccomp-BPF layering in an 81 KiB sandbox (Z-Jail)
+- why 37 KB can beat a 500 MB detector on embedded devices (Planck-99)
+- two-tier disclosure: auditing a detector without opening its weights
+- how this site verifies its own claims
+- zero heap and bounded time: what a WCET argument needs (mcOS)
+- seventeen probes, one verdict (Z-Privesc)
+- a risk-surface mapper is not a classifier (Syrth)
+
 ## Research and review status
 
 - Logs, Not Logic: Rethinking Audit Trail Requirements for Tiny On-Device
@@ -116,9 +138,11 @@ them.
   before proceedings. Extended version later ended at editor out-of-scope
   after four review rounds at Scientific Reports. DOI
   https://doi.org/10.5281/zenodo.18873774
-- Transparent by Design, Vulnerable by Disclosure — NordSec 2026 editorial
-  decision; currently a draft with venue TBA. Tie to Planck-99 public
-  benchmarks. https://github.com/Division-36/Planck-99_PublicBenchmarks
+- Transparent by Design, Vulnerable by Disclosure: Rethinking CPS Audit Trail
+  Regulation from EU to Global Practice — IEEE CNS CPSSec 2026, **accepted**
+  (11th IEEE International Workshop on Cyber-Physical Systems Security; in the
+  IEEE CNS 2026 proceedings via IEEE Xplore). Preprint DOI
+  https://doi.org/10.5281/zenodo.25295750
 - DVF Framework — under review; DOI https://doi.org/10.5281/zenodo.18751159
 - Remaining records are independent research and preprints, including
   Axiom-Astrophysics, Axiom-01, Axiom-Earth2, Collatz no-go, Truthimatics v2.0
@@ -140,10 +164,20 @@ withdrawn and editorial-decision items are described as such.
 - Q1 2026: HackerOne VDP, #9 Egypt and top 90 worldwide (12 vulnerabilities,
   7 critical, within 48 hours).
 - Apr 2026: founded Division-36.
+- 16 Dec 2026: CppDepend and BugSnag joined Sentry in supporting Division-36's
+  open-source work; the Transparent by Design preprint went public on Zenodo.
 - Dec 2026: engineering notes published on sandboxes, embedded detection,
   disclosure and verification.
 
 Dated timeline with sources: https://ziad-portfolio-six.vercel.app/news
+
+## Supporters
+
+Division-36's open-source work has been supported by Sentry
+(https://sentry.io), CppDepend (https://www.cppdepend.com/) and BugSnag
+(https://www.bugsnag.com/). These are the owner's announcements: no public
+listing names the organization as sponsored, and no grant amounts, program
+names or terms are claimed here.
 
 ## How to cite
 
