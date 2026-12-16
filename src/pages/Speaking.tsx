@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Mic, Clipboard, Check } from "lucide-react";
 import { useState } from "react";
-import { pressKit, talks } from "@/data/siteExtras";
+import { pressKit, supporters, talks } from "@/data/siteExtras";
 
 /**
  * /speaking
@@ -128,6 +128,24 @@ const Speaking = () => (
         <p className="mt-6 border-l-2 border-terminal-amber/60 pl-4 text-sm leading-6 text-muted-foreground">
           {pressKit.availability}
         </p>
+
+        <div className="mt-8">
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Supported by</p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {supporters.map((s) => (
+              <li key={s.url}>
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 border border-border px-3 py-1.5 font-mono text-[11px] text-foreground transition-colors hover:border-terminal-green hover:text-terminal-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-green"
+                >
+                  {s.name} <ArrowUpRight size={11} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <div className="mt-12 flex flex-wrap gap-3">

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowUpRight, Award, BookOpen, GitBranch, Mic, Newspaper, PenLine,
+  ArrowUpRight, Award, BookOpen, GitBranch, Handshake, Mic, Newspaper, PenLine,
 } from "lucide-react";
 import { sortedNews, type NewsKind } from "@/data/news";
 
@@ -21,6 +21,7 @@ const KIND_META: Record<NewsKind, { icon: typeof Mic; label: string; text: strin
   award: { icon: Award, label: "Award", text: "text-terminal-red", ring: "border-terminal-red/50", glow: "bg-terminal-red" },
   coverage: { icon: Newspaper, label: "Coverage", text: "text-terminal-blue", ring: "border-terminal-blue/50", glow: "bg-terminal-blue" },
   release: { icon: GitBranch, label: "Release", text: "text-terminal-green/80", ring: "border-terminal-green/30", glow: "bg-terminal-green/70" },
+  support: { icon: Handshake, label: "Support", text: "text-zyo-cheek", ring: "border-zyo-cheek/50", glow: "bg-zyo-cheek" },
   note: { icon: PenLine, label: "Note", text: "text-zyo-cheek", ring: "border-zyo-cheek/50", glow: "bg-zyo-cheek" },
 };
 const KINDS = Object.keys(KIND_META) as NewsKind[];

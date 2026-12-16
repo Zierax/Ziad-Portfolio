@@ -10,7 +10,7 @@
  *  - `kind` drives the visual treatment, not emphasis.
  */
 
-export type NewsKind = "talk" | "publication" | "award" | "coverage" | "release" | "note";
+export type NewsKind = "talk" | "publication" | "award" | "coverage" | "release" | "support" | "note";
 
 export interface NewsItem {
   id: string;
@@ -139,12 +139,34 @@ export const news: NewsItem[] = [
     id: "sentry-oss",
     date: "2026",
     when: "2026",
-    kind: "release",
+    kind: "support",
     title: "Division-36 joined Sentry's Open Source Sponsorship program",
     body:
       "The lab was accepted into Sentry's sponsored open-source plan, which covers error monitoring and observability for qualifying projects with no term limit. Announced by the owner: as of writing, no public Sentry listing names the organization, so this is his statement rather than an independently published one.",
     link: "https://sentry.io/for/open-source",
     linkLabel: "Sentry for Open Source",
+  },
+  {
+    id: "support-cppdepend",
+    date: "2026-12-16",
+    when: "16 Dec 2026",
+    kind: "support",
+    title: "CppDepend is supporting Division-36",
+    body:
+      "CppDepend, the C and C++ static analysis suite, extended support for the lab's open-source work. Announced by the owner; no public listing names the organization, so this is his statement rather than an independently published one.",
+    link: "https://www.cppdepend.com/",
+    linkLabel: "CppDepend",
+  },
+  {
+    id: "support-bugsnag",
+    date: "2026-12-16",
+    when: "16 Dec 2026",
+    kind: "support",
+    title: "BugSnag is supporting Division-36",
+    body:
+      "BugSnag, the error and stability monitoring service, extended support for the lab's open-source work. Announced by the owner; no public listing names the organization yet.",
+    link: "https://www.bugsnag.com/",
+    linkLabel: "BugSnag",
   },
   {
     id: "repo-grafana",

@@ -189,6 +189,17 @@ export const pressKit = {
     "Open to conference invitations, and currently looking for a grant or sponsor to support Division-36's work. Also available for advice and mentorship.",
 };
 
+/**
+ * Organizations that have extended support for the lab's open-source work.
+ * Names and URLs only: no grant terms, amounts or program names are claimed,
+ * because none were verified.
+ */
+export const supporters = [
+  { name: "Sentry", url: "https://sentry.io" },
+  { name: "CppDepend", url: "https://www.cppdepend.com/" },
+  { name: "BugSnag", url: "https://www.bugsnag.com/" },
+];
+
 /** Public profiles only. No email addresses are surfaced from the source folder. */
 export const identityLinks: EvidenceLink[] = [
   { label: "ORCID", url: "https://orcid.org/0009-0002-6813-2416" },
