@@ -48,6 +48,13 @@ for (const file of files) {
     if (needle === "ITHUB_TOKEN" && ALLOWED.has(file)) continue;
     problems.push(`${file}: "${needle}" — ${why}`);
   }
+  // Cross-claim guard: the CPSSec acceptance belongs to "Transparent by
+  // Design", not "Logs, Not Logic" (the acceptance notice names the former).
+  for (const line of text.split("\n")) {
+    if (/Logs, Not Logic/i.test(line) && /CPSSec|CPS-Sec/i.test(line)) {
+      problems.push(`${file}: "Logs, Not Logic" paired with CPSSec — the notice names "Transparent by Design": ${line.trim().slice(0, 90)}`);
+    }
+  }
 }
 
 if (problems.length) {

@@ -73,8 +73,8 @@ export const featuredTalk = {
 /** Accepted work only. "Accepted" is used, never "published". */
 export const acceptances: Acceptance[] = [
   {
-    venue: "IEEE CNS CPSSec 2026",
-    work: "Logs, Not Logic",
+    venue: "IEEE CNS CPSSec 2026 · 11th IEEE Workshop on Cyber-Physical Systems Security",
+    work: "Transparent by Design, Vulnerable by Disclosure",
     status: "accepted",
     proof: { label: "Acceptance notice", url: "/evidence/ieee-cns-cpssec-acceptance.png" },
   },

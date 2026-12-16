@@ -97,19 +97,19 @@ export const academicResearches: AcademicResearch[] = [
     title: "Logs, Not Logic: Rethinking Audit Trail Requirements for Tiny On-Device Security Engines",
     date: "2026",
     description: "Regulatory and embedded-security paper on EU Cyber Resilience Act audit-trail requirements for tiny on-device engines. Argues un-bypassable compliance via tiered architecture.",
-    journalOrConference: "IEEE CNS CPSSec 2026 (Accepted)",
+    journalOrConference: "Zenodo preprint (23 Jun 2026) · no venue decision recorded",
     doiLink: "https://doi.org/10.5281/zenodo.20820849",
-    status: "Accepted",
+    status: "Preprint",
     impact: "Un-bypassable compliance via tiered architecture"
   },
   {
     title: "Transparent by Design, Vulnerable by Disclosure: Rethinking CPS Audit Trail Regulation from EU to Global Practice",
     date: "2026",
     description: "CPS-regulatory paper arguing that statutory audit-trail requirements across five jurisdictions (EU CRA, Saudi OTCC-1, US IoT Act/NIST/FDA, UK PSTI, Japan CPSF/JC-STAR) rarely mandate disclosure of internal decision logic, tying conformity to the Planck-99 public benchmarks. Public preprint on Zenodo, 16 Dec 2026.",
-    journalOrConference: "Zenodo preprint (16 Dec 2026) · venue TBA after a NordSec 2026 editorial decision",
+    journalOrConference: "IEEE CNS CPSSec 2026 (Accepted) · 11th IEEE International Workshop on Cyber-Physical Systems Security, in the IEEE CNS 2026 proceedings via IEEE Xplore · Zenodo preprint 16 Dec 2026",
     doiLink: "https://doi.org/10.5281/zenodo.25295750",
     link: "https://zenodo.org/records/25295750",
-    status: "Preprint · venue TBA",
+    status: "Accepted",
     impact: "Compliance-directed regional transforms"
   },
   {

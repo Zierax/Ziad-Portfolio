@@ -53,9 +53,9 @@ export const news: NewsItem[] = [
     date: "2026",
     when: "2026",
     kind: "publication",
-    title: "Logs, Not Logic accepted at IEEE CNS CPSSec 2026",
+    title: "Transparent by Design accepted at IEEE CNS CPSSec 2026",
     body:
-      "Regulatory and embedded-security paper on EU Cyber Resilience Act audit-trail requirements for tiny on-device engines. Accepted, not yet published.",
+      "CPS audit-trail regulation paper covering the EU CRA, Saudi OTCC-1, US IoT Act/NIST/FDA, UK PSTI and Japan CPSF/JC-STAR. Accepted to the 11th IEEE International Workshop on Cyber-Physical Systems Security, to appear in the IEEE CNS 2026 proceedings via IEEE Xplore.",
     link: "/evidence/ieee-cns-cpssec-acceptance.png",
     linkLabel: "Acceptance notice",
   },
@@ -175,7 +175,7 @@ export const news: NewsItem[] = [
     kind: "publication",
     title: "Preprint published: Transparent by Design, Vulnerable by Disclosure",
     body:
-      "Open preprint on Zenodo of the CPS audit-trail paper, arguing that regulations across five jurisdictions require auditability without mandating disclosure of the decision logic behind it. A venue is still to be announced after a NordSec 2026 editorial decision.",
+      "Open Zenodo preprint of the CPS audit-trail paper, which argues that regulations across five jurisdictions require auditability without mandating disclosure of the decision logic behind it. The paper is accepted at IEEE CNS CPSSec 2026.",
     link: "https://zenodo.org/records/25295750",
     linkLabel: "Zenodo record",
   },

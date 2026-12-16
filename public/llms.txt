@@ -106,7 +106,7 @@ them.
 ## Research and review status
 
 - Logs, Not Logic: Rethinking Audit Trail Requirements for Tiny On-Device
-  Security Engines — IEEE CNS CPSSec 2026, **accepted**. DOI
+  Security Engines — Zenodo preprint, no venue decision recorded. DOI
   https://doi.org/10.5281/zenodo.20820849
 - Verification Is the Hard Part — ACM CSCW 2026 **workshop track**, accepted.
 - Z-Jail: A Lightweight Multi-Layer Sandbox for Auditable Native Code Execution
@@ -133,8 +133,9 @@ withdrawn and editorial-decision items are described as such.
 - 10 Nov 2026: spoke at the CanSecWest 2026 AI in Defense Extension, "Open the
   Box, Not the Weights", introducing Track C and giving the day's opening
   remarks.
-- 2026: "Logs, Not Logic" accepted at IEEE CNS CPSSec 2026; "Verification Is
-  the Hard Part" accepted to the ACM CSCW 2026 workshop track.
+- 2026: "Transparent by Design, Vulnerable by Disclosure" accepted at IEEE CNS
+  CPSSec 2026; "Verification Is the Hard Part" accepted to the ACM CSCW 2026
+  workshop track.
 - 14 Dec 2026: the Z-Jail sandbox paper published in IEEE Xplore (NILES 2026).
 - Q1 2026: HackerOne VDP, #9 Egypt and top 90 worldwide (12 vulnerabilities,
   7 critical, within 48 hours).
