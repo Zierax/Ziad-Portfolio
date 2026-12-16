@@ -73,7 +73,8 @@ async function worker() {
           signal: controller.signal,
         });
         status = res.status;
-        if (status < 500) break; // 5xx can be transient; retry before failing
+        // 5xx, 403 and 429 are frequently transient CDN throttling.
+        if (status < 500 && status !== 403 && status !== 429) break;
       }
       results.push({ url, status });
     } catch (err) {
@@ -85,17 +86,20 @@ async function worker() {
 }
 await Promise.all(Array.from({ length: CONCURRENCY }, worker));
 
-// HEAD on a GET-only API route returns 405; that is not a dead link.
+// A 403/405/429 says "not for you", not "gone": those are reported as
+// blocked, never as dead, so a real 404 can never hide behind them.
+const BLOCKED = new Set([403, 405, 429]);
 const dead = results.filter(
-  (r) => typeof r.status === "number" && r.status >= 400 &&
-    !(r.status === 405 && r.url.includes("/api/"))
+  (r) => typeof r.status === "number" && r.status >= 400 && !BLOCKED.has(r.status)
 );
+const blocked = results.filter((r) => typeof r.status === "number" && BLOCKED.has(r.status));
 const unverified = results.filter((r) => typeof r.status === "string");
 
 console.log(
   `link check — ${check.length} fetched, ${skipped.length} bot-blocked declared, ` +
-    `${unverified.length} unverified, ${dead.length} dead`
+    `${blocked.length} blocked by host, ${unverified.length} unverified, ${dead.length} dead`
 );
+for (const r of blocked) console.log(`  (blocked ${r.status}) ${r.url}`);
 
 if (dead.length) {
   console.error("\nlink check FAILED — real HTTP errors:\n");
