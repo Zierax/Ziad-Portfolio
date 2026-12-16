@@ -169,6 +169,17 @@ export const news: NewsItem[] = [
     linkLabel: "BugSnag",
   },
   {
+    id: "transparent-preprint",
+    date: "2026-12-16",
+    when: "16 Dec 2026",
+    kind: "publication",
+    title: "Preprint published: Transparent by Design, Vulnerable by Disclosure",
+    body:
+      "Open preprint on Zenodo of the CPS audit-trail paper, arguing that regulations across five jurisdictions require auditability without mandating disclosure of the decision logic behind it. A venue is still to be announced after a NordSec 2026 editorial decision.",
+    link: "https://zenodo.org/records/25295750",
+    linkLabel: "Zenodo record",
+  },
+  {
     id: "repo-grafana",
     date: "2026-02-15",
     when: "15 Feb 2026",

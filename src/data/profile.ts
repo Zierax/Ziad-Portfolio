@@ -103,12 +103,13 @@ export const academicResearches: AcademicResearch[] = [
     impact: "Un-bypassable compliance via tiered architecture"
   },
   {
-    title: "Transparent by Design, Vulnerable by Disclosure",
+    title: "Transparent by Design, Vulnerable by Disclosure: Rethinking CPS Audit Trail Regulation from EU to Global Practice",
     date: "2026",
-    description: "CPS-regulatory paper tied to the Planck-99 public benchmarks: regional transforms after compliance directions.",
-    journalOrConference: "NordSec 2026 — editorial decision; draft, venue TBA",
-    link: "https://github.com/Division-36/Planck-99_PublicBenchmarks",
-    status: "Draft — venue TBA",
+    description: "CPS-regulatory paper arguing that statutory audit-trail requirements across five jurisdictions (EU CRA, Saudi OTCC-1, US IoT Act/NIST/FDA, UK PSTI, Japan CPSF/JC-STAR) rarely mandate disclosure of internal decision logic, tying conformity to the Planck-99 public benchmarks. Public preprint on Zenodo, 16 Dec 2026.",
+    journalOrConference: "Zenodo preprint (16 Dec 2026) · venue TBA after a NordSec 2026 editorial decision",
+    doiLink: "https://doi.org/10.5281/zenodo.25295750",
+    link: "https://zenodo.org/records/25295750",
+    status: "Preprint · venue TBA",
     impact: "Compliance-directed regional transforms"
   },
   {
