@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { getTerminalOutput } from "./TerminalCommands";
 import { marlaFrames } from "@/data/marlaFrames";
+import { marlaReply } from "@/data/marlaChat";
 import { Search, ShieldCheck, Sparkles, TerminalSquare, ArrowUpRight, Copy, Check } from "lucide-react";
 
 const TerminalView = () => {
@@ -18,6 +19,7 @@ const TerminalView = () => {
   const [commandHistory, setCommandHistory] = useState<string[]>([]);
   const [copied, setCopied] = useState(false);
   const [historyIndex, setHistoryIndex] = useState(-1);
+  const [chatting, setChatting] = useState(false);
   const terminalEndRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   // Only auto-follow new output when the visitor is already at the bottom.
@@ -74,6 +76,30 @@ const TerminalView = () => {
   const executeCommand = (cmd: string) => {
     // One animation at a time: a new command settles any running playback.
     stopMarla();
+
+    const low = cmd.trim().toLowerCase();
+    // Once `marla` has opened the gate, every line goes to the warden until
+    // you say exit. `marla` itself still replays the kingdom, and clear
+    // still clears the console.
+    if (chatting && low !== "marla") {
+      if (low === "clear" || low === "cls") {
+        setHistory([]);
+        setInput("");
+        return;
+      }
+      if (["exit", "quit", "bye", "leave"].includes(low)) {
+        setChatting(false);
+        setHistory((prev) => [...prev, { command: cmd, output: ["The gate closes behind you.", ""] }]);
+      } else {
+        setHistory((prev) => [...prev, { command: cmd, output: marlaReply(cmd) }]);
+      }
+      setCommandHistory((prev) => [...prev, cmd]);
+      setHistoryIndex(-1);
+      setInput("");
+      return;
+    }
+
+    if (low === "marla") setChatting(true);
 
     // The kingdom easter egg plays frame by frame, then settles on the
     // static frame plus the decree. Under reduced motion it just prints
@@ -345,7 +371,7 @@ const TerminalView = () => {
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           className="flex-1 bg-transparent border-none outline-none text-foreground font-mono text-sm placeholder:text-muted-foreground/60"
-          placeholder="Type help to begin · / focus · ? help · Esc blur"
+          placeholder={chatting ? "Speak to the warden · exit to leave the gate" : "Type help to begin · / focus · ? help · Esc blur"}
           autoFocus
           spellCheck={false}
           autoComplete="off"

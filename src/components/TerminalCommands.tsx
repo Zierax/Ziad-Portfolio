@@ -335,6 +335,8 @@ export const getTerminalOutput = (cmd: string): string[] => {
         "  The gate answers to the crown, the crown answers to the",
         "  queen, and the queen answers to no one.",
         "",
+        "  The warden attends. Ask her anything, or type exit.",
+        "",
       ];
 
     case "news":
