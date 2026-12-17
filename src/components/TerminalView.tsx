@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { getTerminalOutput } from "./TerminalCommands";
+import { marlaFrames } from "@/data/marlaFrames";
 import { Search, ShieldCheck, Sparkles, TerminalSquare, ArrowUpRight, Copy, Check } from "lucide-react";
 
 const TerminalView = () => {
   const [input, setInput] = useState("");
-  const [history, setHistory] = useState<Array<{ command: string; output: string[] }>>([
+  const [history, setHistory] = useState<Array<{ command: string; output: string[]; animated?: boolean; id?: number }>>([
     {
       command: "",
       output: getTerminalOutput("banner"),
@@ -19,6 +20,17 @@ const TerminalView = () => {
   const [historyIndex, setHistoryIndex] = useState(-1);
   const terminalEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const marlaTimer = useRef<number | null>(null);
+  const marlaIdRef = useRef(0);
+
+  const stopMarla = useCallback(() => {
+    if (marlaTimer.current !== null) {
+      window.clearInterval(marlaTimer.current);
+      marlaTimer.current = null;
+    }
+  }, []);
+
+  useEffect(() => stopMarla, [stopMarla]);
   const quickCommands = ["github", "division36", "projects", "research", "news", "mentions", "retirement", "opsec"];
 
   useEffect(() => {
@@ -47,6 +59,37 @@ const TerminalView = () => {
   }, []);
 
   const executeCommand = (cmd: string) => {
+    // One animation at a time: a new command settles any running playback.
+    stopMarla();
+
+    // The kingdom easter egg plays frame by frame, then settles on the
+    // static frame plus the decree. Under reduced motion it just prints
+    // the settled form once and never moves.
+    if (cmd.trim().toLowerCase() === "marla" &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      marlaIdRef.current += 1;
+      const id = marlaIdRef.current;
+      let frame = 0;
+      setHistory((prev) => [...prev, { command: cmd, output: marlaFrames[0], animated: true, id }]);
+      setCommandHistory((prev) => [...prev, cmd]);
+      setHistoryIndex(-1);
+      setInput("");
+      marlaTimer.current = window.setInterval(() => {
+        frame += 1;
+        if (frame >= marlaFrames.length) {
+          stopMarla();
+          setHistory((prev) =>
+            prev.map((entry) => (entry.id === id ? { ...entry, output: getTerminalOutput("marla") } : entry))
+          );
+          return;
+        }
+        setHistory((prev) =>
+          prev.map((entry) => (entry.id === id ? { ...entry, output: marlaFrames[frame] } : entry))
+        );
+      }, 260);
+      return;
+    }
+
     const output = getTerminalOutput(cmd);
 
     if (cmd.trim().toLowerCase() === "clear" || cmd.trim().toLowerCase() === "cls") {
@@ -233,8 +276,8 @@ const TerminalView = () => {
                 const isHeader = line.includes("═══") || line.includes("───") || line.includes("╔");
                 const isWarn = line.includes("[!]") || line.includes("[*]");
                 const isOk = line.includes("[✓]") || line.includes("[OK]");
-                const isMarla = entry.command.trim().toLowerCase() === "marla";
-                // The eleven drawn rows (five crown + six banner) get the flicker.
+                const isMarla = entry.command.trim().toLowerCase() === "marla" && !entry.animated;
+                // The drawn kingdom rows get the flicker (static form only).
                 const isCrown = isMarla && lineIdx < 11;
 
                 return (

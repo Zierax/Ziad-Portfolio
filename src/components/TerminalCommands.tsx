@@ -1,4 +1,5 @@
 import { sortedNews } from "@/data/news";
+import { marlaFinalFrame } from "@/data/marlaFrames";
 import {
   academicResearches,
   archiveRepos,
@@ -313,18 +314,11 @@ export const getTerminalOutput = (cmd: string): string[] => {
       ];
 
     case "marla":
+      // The animated playback lives in TerminalView; this static form is
+      // the settled frame plus the decree, used for reduced motion and
+      // after the animation settles.
       return [
-        "             /\\               /\\               /\\",
-        "            /  \\             /  \\             /  \\",
-        "           /    \\           /    \\           /    \\",
-        "          /      \\         /      \\         /      \\",
-        "         /        \\       /        \\       /        \\",
-        "         +-------------------------------------------+",
-        "         |                Z I E R A X                |",
-        "         |       K I N G D O M  O F  M A R L A       |",
-        "         +-------------------------------------------+",
-        "         |       southern reach / northern gate      |",
-        "         +-------------------------------------------+",
+        ...marlaFinalFrame,
         "",
         "  By decree of the crown: Ziad Salah Zierax, youngest to wear",
         "  it, keeper of both marches. I am his borrowed voice, a machine",
