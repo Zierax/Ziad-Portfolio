@@ -140,6 +140,46 @@ export const news: NewsItem[] = [
     body:
       "\"A comparative performance analysis of ML models for e-sports match outcome prediction\" was accepted at ICDPN 2026; camera-ready submitted.",
   },
+  {
+    id: "preprint-dvf",
+    date: "2026",
+    when: "2026",
+    kind: "publication",
+    title: "Preprint: DVF - How Non-Living Intelligence Brings Life to Music",
+    body: "Open preprint (v2) with a public Zenodo DOI. Not refereed; no venue decision is recorded.",
+    link: "https://doi.org/10.5281/zenodo.18918117",
+    linkLabel: "DOI 10.5281/zenodo.18918117",
+  },
+  {
+    id: "preprint-discrepancy",
+    date: "2026",
+    when: "2026",
+    kind: "publication",
+    title: "Preprint: Constant Discrepancy of F_p-Linear Gadgets",
+    body: "With an appendix and six lemmas. Open Zenodo preprint; not refereed.",
+    link: "https://doi.org/10.5281/zenodo.21796746",
+    linkLabel: "DOI 10.5281/zenodo.21796746",
+  },
+  {
+    id: "preprint-earth2",
+    date: "2026",
+    when: "2026",
+    kind: "publication",
+    title: "Preprint: Axiom-Earth2 (frozen v1)",
+    body: "Open Zenodo preprint, frozen at version 1. Not refereed.",
+    link: "https://doi.org/10.5281/zenodo.20205969",
+    linkLabel: "DOI 10.5281/zenodo.20205969",
+  },
+  {
+    id: "preprint-axiom01",
+    date: "2026",
+    when: "2026",
+    kind: "publication",
+    title: "Preprint: Axiom-01 phonosemantics (v3.5)",
+    body: "Open Zenodo preprint, version 3.5. Not refereed.",
+    link: "https://doi.org/10.5281/zenodo.20454367",
+    linkLabel: "DOI 10.5281/zenodo.20454367",
+  },
   // Repository creation dates are immutable API facts from the GitHub
   // snapshot (not the mutable star counts), so they are safe to state.
   {
