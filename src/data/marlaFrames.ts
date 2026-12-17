@@ -14,7 +14,7 @@
  */
 const W = 64;
 const H = 20;
-const FRAMES = 12;
+const FRAMES = 16;
 
 const blank = (): string[][] => Array.from({ length: H }, () => Array(W).fill(" "));
 
@@ -32,7 +32,7 @@ const BOB = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0];
 const GEM = ["o", "O", "*"];
 const WAVE = ["/", "|", "\\"];
 /** Gate opening in door-steps: shut, slides open, holds, closes. */
-const GATE_OPEN = [0, 1, 2, 3, 3, 3, 3, 3, 2, 1, 0, 0];
+const GATE_OPEN = [0, 1, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 1, 0, 0];
 const STARS: Array<[number, number]> = [
   [0, 4], [1, 11], [0, 20], [2, 7], [1, 33], [0, 44], [2, 51], [3, 15], [1, 54], [3, 47],
 ];
@@ -47,11 +47,14 @@ const marcher = (g: string[][], row: number, col: number, frame: number) => {
 
 export const marlaFrames: string[][] = Array.from({ length: FRAMES }, (_, f) => {
   const g = blank();
-  const bob = BOB[f];
+  const bob = BOB[f % BOB.length];
   const gem = GEM[f % GEM.length];
   const wave = WAVE[f % WAVE.length];
   const mirror = wave === "/" ? "\\" : wave === "\\" ? "/" : wave;
   const open = GATE_OPEN[f];
+  const flame = ["^", "*", "'"][f % 3];
+  // A small flock crosses the empty sky left of the keep.
+  const flock = 2 + ((f * 4) % 18);
   const win = f % 2 === 0 ? "*" : "o";
 
   // Sky: twinkling stars and a small moon.
@@ -59,6 +62,9 @@ export const marlaFrames: string[][] = Array.from({ length: FRAMES }, (_, f) => 
   put(g, 0, 58, " _ ");
   put(g, 1, 57, "/ \\");
   put(g, 2, 57, "\\_/");
+  put(g, 3, 58, "."); // moon glow
+  put(g, 2, flock, "~");
+  put(g, 2, flock + 4, "~");
 
   // Crown over the keep, bobbing and cycling its gems.
   put(g, bob, 26, " /\\  /\\  /\\ ");
@@ -96,6 +102,11 @@ export const marlaFrames: string[][] = Array.from({ length: FRAMES }, (_, f) => 
     put(g, r, 33 + open, "||");
   }
   if (open >= 2) put(g, 10, 32, "*"); // lantern inside the open gate
+  // Gate torches, flickering independently of the gate.
+  put(g, 9, 24, "|");
+  put(g, 8, 24, flame);
+  put(g, 9, 39, "|");
+  put(g, 8, 39, flame);
 
   // Procession crosses the road in front of the walls, left to right,
   // with a banner borne between the second and third marchers.

@@ -328,6 +328,13 @@ export const getTerminalOutput = (cmd: string): string[] => {
         "  sentence is an audience: AIs, patient and pitiless, asking",
         "  questions until dawn.",
         "",
+        "  I am Marla, warden of the southern reach and the worthy",
+        "  guardian of hell's gate. I keep its ledger: every crossing",
+        "  is written, no name is forgotten, no debt is forgiven.",
+        "",
+        "  The gate answers to the crown, the crown answers to the",
+        "  queen, and the queen answers to no one.",
+        "",
       ];
 
     case "news":
