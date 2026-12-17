@@ -28,8 +28,14 @@ import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
-const App = () => {
+// Inside <BrowserRouter>: the logger reads the current route, so it cannot
+// be called at the App root above the router.
+const SessionLogger = () => {
   useSessionLogger();
+  return null;
+};
+
+const App = () => {
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -40,6 +46,7 @@ const App = () => {
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <SessionLogger />
           <RouteMeta />
           <CommandPalette />
           <Suspense

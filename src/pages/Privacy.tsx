@@ -33,12 +33,18 @@ const Privacy = () => {
               <ul className="list-disc list-inside space-y-2 ml-4">
                 <li>On each page load the site sends <strong>one</strong> POST to{" "}
                   <span className="font-mono text-sm">/api/log-session</span>{" "}
-                  when you leave or after eight seconds, containing: the path,
-                  the referrer, real time-on-page, and device context your browser
+                  when you leave the page, containing: the entry and exit paths
+                  and how many in-site route changes happened between them, the
+                  referrer, visible (active) time-on-page plus total wall-clock
+                  time and hidden time, and device context your browser
                   exposes freely — viewport and screen size, pixel ratio,
                   languages, timezone, colour scheme, reduced-motion preference,
-                  touch support, CPU/memory class and connection type. It is not
-                  retried and not sent again on route changes.</li>
+                  touch support, CPU/memory class and connection type. Switching
+                  tabs does not send it early; the active-time clock pauses
+                  while the tab is hidden. It is not retried and not sent again
+                  on route changes within the visit. The one exception: a page
+                  restored from the browser back/forward cache after leaving
+                  it once is recorded as a further segment when left again.</li>
                 <li>No cookies, no analytics, no accounts, no newsletters, no cross-site
                   tracking. No browser fingerprinting, WebRTC probing, audio/canvas
                   IDs, or font enumeration.</li>
@@ -120,7 +126,7 @@ const Privacy = () => {
 
             <section className="border-t border-border pt-6">
               <p className="text-sm text-muted-foreground">
-                Last updated: December 1, 2026
+                Last updated: December 17, 2026
               </p>
             </section>
           </div>

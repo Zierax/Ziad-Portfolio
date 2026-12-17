@@ -43,7 +43,7 @@ interface Res {
 
 const OWNER = "Zierax";
 const REPO = "ZiadTraffic";
-const ENDPOINT_VERSION = 3;
+const ENDPOINT_VERSION = 4;
 const MAX_BODY_BYTES = 8 * 1024;
 const MAX_FIELD = 200;
 const MAX_SUMMARY_RETRIES = 3;
@@ -116,6 +116,12 @@ function sessionId(): string {
   if (typeof crypto !== "undefined" && crypto.getRandomValues) crypto.getRandomValues(bytes);
   else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
   return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/** Coerce an untrusted numeric field to a bounded non-negative integer. */
+function boundedInt(value: unknown, max: number): number {
+  const n = Math.trunc(Number(value) || 0);
+  return Number.isFinite(n) ? Math.min(max, Math.max(0, n)) : 0;
 }
 
 /** First value of a header, bounded. Never used for identity, only context. */
@@ -250,10 +256,20 @@ async function route(req: Req, res: Res) {
   const id = sessionId();
   const geo = field(incoming.geo, "Unknown", 60);
   const referrer = field(incoming.referrer, "Direct");
-  const duration = Math.min(86_400, Math.max(0, Math.trunc(Number(incoming.duration) || 0)));
+  // `duration` is active (visible) seconds as measured by the client.
+  // Wall-clock and hidden spans travel alongside it so a backgrounded tab
+  // cannot masquerade as engaged time. All bounded; a client can still lie
+  // about its own timings, which is acceptable for a session log and is
+  // never used for identity or paths.
+  const duration = boundedInt(incoming.duration, 86_400);
+  const wallDuration = boundedInt(incoming.wallDuration, 604_800);
+  const hiddenDuration = boundedInt(incoming.hiddenDuration, 604_800);
+  const routeChanges = boundedInt(incoming.routeChanges, 10_000);
   const isTarget = incoming.isTarget === true;
   const org = isTarget ? field(incoming.org, "Unknown", 60) : null;
   const page = field(incoming.page, "/", 120);
+  const entryPageRaw = field(incoming.entryPage, page, 120);
+  const entryPage = entryPageRaw.startsWith("/") ? entryPageRaw : page;
 
   const ua = header(req, "user-agent", 300);
   const deviceIn = incoming.device;
@@ -293,6 +309,13 @@ async function route(req: Req, res: Res) {
       visit: {
         flushReason: field(incoming.flushReason, "unknown", 24),
         visibility: field(incoming.visibility, "unknown", 16),
+        entryPath: entryPage,
+        exitPath: page,
+        routeChanges,
+        segment: boundedInt(incoming.segment, 1000) || 1,
+        activeSeconds: duration,
+        wallSeconds: wallDuration,
+        hiddenSeconds: hiddenDuration,
       },
       device,
     },
@@ -301,9 +324,10 @@ async function route(req: Req, res: Res) {
   // 1. Append one bounded line to summary.md. Retry on concurrent SHA races.
   const targetTag = isTarget ? `**[TARGET DETECTED - ${org}]** ` : "";
   const uaShort = (ua || "unknown").slice(0, 48);
+  const routeInfo = routeChanges > 0 ? ` | From: ${entryPage} | Nav: ${routeChanges}` : "";
   const line =
     `${stamp} | IP: ${ip} | Geo: ${record.context.network.country ?? geo} | Ref: ${referrer} | ` +
-    `Dur: ${duration}s | Page: ${page} | UA: ${uaShort} | ${targetTag}Session: ${id}\n`;
+    `Dur: ${duration}s | Page: ${page}${routeInfo} | UA: ${uaShort} | ${targetTag}Session: ${id}\n`;
   let appended = false;
   let lastError = "";
   for (let attempt = 0; attempt < MAX_SUMMARY_RETRIES; attempt++) {
