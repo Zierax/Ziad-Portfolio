@@ -294,6 +294,14 @@ const TerminalView = () => {
                 const isWarn = line.includes("[!]") || line.includes("[*]");
                 const isOk = line.includes("[✓]") || line.includes("[OK]");
                 const isMarla = entry.command.trim().toLowerCase() === "marla" && !entry.animated;
+                const isMarlaOutput = entry.command.trim().toLowerCase() === "marla";
+                // Depth for the marla scene: sky and castle in terminal green,
+                // the road and banner in amber, and the decree in amber.
+                const marlaTone =
+                  lineIdx >= 20 ? "text-terminal-amber"
+                  : lineIdx >= 18 ? "text-terminal-amber/90"
+                  : lineIdx === 17 ? "text-terminal-green/45"
+                  : "text-terminal-green/85";
                 // The drawn kingdom rows get the flicker (static form only).
                 const isCrown = isMarla && lineIdx < 11;
 
@@ -302,9 +310,9 @@ const TerminalView = () => {
                     key={lineIdx}
                     className={`min-h-[1.2rem] text-[13px] leading-6 md:text-sm
                       ${isMarla ? "marla-line" : "whitespace-pre-wrap break-words"}
-                      ${isHeader ? "text-terminal-green" : ""}
-                      ${isWarn ? "text-terminal-amber" : ""}
-                      ${isOk ? "text-terminal-green" : "text-foreground/80"}
+                      ${isMarlaOutput
+                        ? marlaTone
+                        : `${isHeader ? "text-terminal-green" : ""} ${isWarn ? "text-terminal-amber" : ""} ${isOk ? "text-terminal-green" : "text-foreground/80"}`}
                       ${isCrown ? "marla-crown" : ""}
                     `}
                     style={
