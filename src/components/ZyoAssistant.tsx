@@ -459,6 +459,20 @@ const ZyoAssistant: React.FC = () => {
       mouseRef.current = { x: e.clientX, y: e.clientY };
       lastMoveRef.current = Date.now();
     };
+    // Attention, not just cursor-following: when something takes focus
+    // (the terminal input, search, the palette) Zyo looks at it. The gaze
+    // loop below reads the same point, so this needs no other changes.
+    // Elements inside Zyo himself are ignored, and reduced motion skips
+    // gaze entirely in the loop already.
+    const handleFocus = (e: FocusEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (!el || el === document.body || botRef.current?.contains(el)) return;
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 && r.height === 0) return;
+      mouseRef.current = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      lastMoveRef.current = Date.now();
+    };
+    document.addEventListener('focusin', handleFocus);
     window.addEventListener('resize', handleResize);
     window.addEventListener('mousemove', handleMouse, { passive: true });
 
@@ -514,6 +528,7 @@ const ZyoAssistant: React.FC = () => {
     update();
     return () => {
       cancelAnimationFrame(frame);
+      document.removeEventListener('focusin', handleFocus);
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouse);
     };
