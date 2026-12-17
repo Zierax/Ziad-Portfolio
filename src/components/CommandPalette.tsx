@@ -116,7 +116,7 @@ export function CommandPalette() {
         }
         if (found < 0) return -1;
         streak = found === h ? streak + 1 : 0;
-        const boundary = found === 0 || /[\s\/\-_.:]/.test(hay[found - 1]);
+        const boundary = found === 0 || /[\s/\-_.:]/.test(hay[found - 1]);
         s += 1 + streak * 2 + (boundary ? 3 : 0);
         h = found + 1;
       }
