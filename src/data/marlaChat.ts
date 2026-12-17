@@ -91,9 +91,10 @@ const TOPICS: Topic[] = [
     id: "research",
     patterns: [/research/, /\bpaper\b/, /publication/, /academic/, /\bdoi\b/, /preprint/],
     answer:
-      "The research record is at /academic, grouped by status. It includes Transparent by " +
-      "Design (accepted at IEEE CNS CPSSec 2026), Logs, Not Logic (a Zenodo preprint with no " +
-      "venue decision recorded), and Z-Jail (published in the 2026 IEEE NILES proceedings).",
+      "The research record is at /academic, grouped by status. Logs, Not Logic is a " +
+      "Zenodo preprint with no venue decision recorded. Transparent by Design is " +
+      "accepted at IEEE CNS CPSSec 2026, and Z-Jail appeared in the 2026 IEEE NILES " +
+      "proceedings.",
     more:
       "Statuses mirror the Zenodo/SSRN records and the author's profile README as of the " +
       "snapshot date. The IEEE CNS acceptance notice is hosted under /evidence.",
