@@ -268,6 +268,11 @@ async function route(req: Req, res: Res) {
   const isTarget = incoming.isTarget === true;
   const org = isTarget ? field(incoming.org, "Unknown", 60) : null;
   const page = field(incoming.page, "/", 120);
+  // Hoisted so the summary line can state what triggered the record: rows
+  // written before the 8 s-timeout fix have no Flush field at all, which
+  // makes stale history distinguishable from a live bug at a glance.
+  const flushReason = field(incoming.flushReason, "unknown", 24);
+  const segment = boundedInt(incoming.segment, 1000) || 1;
   const entryPageRaw = field(incoming.entryPage, page, 120);
   const entryPage = entryPageRaw.startsWith("/") ? entryPageRaw : page;
 
@@ -307,12 +312,12 @@ async function route(req: Req, res: Res) {
         referer: header(req, "referer", 300),
       },
       visit: {
-        flushReason: field(incoming.flushReason, "unknown", 24),
+        flushReason,
         visibility: field(incoming.visibility, "unknown", 16),
         entryPath: entryPage,
         exitPath: page,
         routeChanges,
-        segment: boundedInt(incoming.segment, 1000) || 1,
+        segment,
         activeSeconds: duration,
         wallSeconds: wallDuration,
         hiddenSeconds: hiddenDuration,
@@ -325,9 +330,10 @@ async function route(req: Req, res: Res) {
   const targetTag = isTarget ? `**[TARGET DETECTED - ${org}]** ` : "";
   const uaShort = (ua || "unknown").slice(0, 48);
   const routeInfo = routeChanges > 0 ? ` | From: ${entryPage} | Nav: ${routeChanges}` : "";
+  const flushInfo = ` | Flush: ${flushReason}${segment > 1 ? ` | Seg: ${segment}` : ""}`;
   const line =
     `${stamp} | IP: ${ip} | Geo: ${record.context.network.country ?? geo} | Ref: ${referrer} | ` +
-    `Dur: ${duration}s | Page: ${page}${routeInfo} | UA: ${uaShort} | ${targetTag}Session: ${id}\n`;
+    `Dur: ${duration}s | Page: ${page}${routeInfo}${flushInfo} | UA: ${uaShort} | ${targetTag}Session: ${id}\n`;
   let appended = false;
   let lastError = "";
   for (let attempt = 0; attempt < MAX_SUMMARY_RETRIES; attempt++) {
