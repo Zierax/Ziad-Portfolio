@@ -468,16 +468,20 @@ export function marlaReply(input: string): string[] {
   }
 
   const qTokens = tokens(raw);
-  let best: Entry | null = null;
-  let bestScore = 0;
-  for (const entry of KB) {
-    const s = scoreEntry(entry, qTokens, q);
-    if (s > bestScore) { best = entry; bestScore = s; }
-  }
+  const ranked = KB
+    .map((entry) => ({ entry, score: scoreEntry(entry, qTokens, q) }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score);
 
-  if (best && bestScore >= 1.5) {
-    lastEntry = best;
-    return wrap(best.answer);
+  const strong = ranked.filter((x) => x.score >= 1.5);
+  if (strong.length > 0) {
+    // Two intents in one question get two answers, but only when the second
+    // is a real match rather than a stray keyword.
+    const picked = strong
+      .slice(0, 2)
+      .filter((x, i) => i === 0 || x.score >= Math.max(3, strong[0].score * 0.5));
+    lastEntry = picked[0].entry;
+    return wrap(picked.map((x) => x.entry.answer).join(" "));
   }
 
   lastEntry = null;
