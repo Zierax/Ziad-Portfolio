@@ -122,6 +122,24 @@ export const news: NewsItem[] = [
     link: "https://trendshift.io/repositories/46346",
     linkLabel: "Trendshift",
   },
+  {
+    id: "callguard-icca",
+    date: "2026",
+    when: "2026",
+    kind: "publication",
+    title: "CALLGUARD accepted for oral presentation at IEEE-ICCA 2026",
+    body:
+      "\"CALLGUARD: contract-driven, local-first architecture for adversarial call screening\" was accepted for oral presentation (Scopus, DBLP and Web of Science indexed). The system itself is private; this entry is the paper record only.",
+  },
+  {
+    id: "lol-icdpn",
+    date: "2026",
+    when: "2026",
+    kind: "publication",
+    title: "E-sports match-outcome analysis accepted at ICDPN 2026",
+    body:
+      "\"A comparative performance analysis of ML models for e-sports match outcome prediction\" was accepted at ICDPN 2026; camera-ready submitted.",
+  },
   // Repository creation dates are immutable API facts from the GitHub
   // snapshot (not the mutable star counts), so they are safe to state.
   {

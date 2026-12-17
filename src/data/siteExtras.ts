@@ -7,7 +7,8 @@
  *  - claims guardrails (press/.../08-claims-guardrails.md) decide the exact
  *    wording: "accepted", never "published"; CSCW is always "workshop";
  *    no age superlative, no investor claims, no retracted metrics;
- *  - ICDPN is deliberately omitted at the owner's request;
+ *  - ICDPN appears in the news log at the owner's request, with no
+ *    external-mention listing;
  *  - the journalist outreach list is NOT coverage. Nothing from
  *    13-journalists-verified.md appears here: those are cold-email targets,
  *    none of the 22 drafts were sent, and it contains third-party emails.
