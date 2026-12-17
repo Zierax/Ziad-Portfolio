@@ -19,6 +19,11 @@ const TerminalView = () => {
   const [copied, setCopied] = useState(false);
   const [historyIndex, setHistoryIndex] = useState(-1);
   const terminalEndRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  // Only auto-follow new output when the visitor is already at the bottom.
+  // The marla animation rewrites history twelve times, and the old code
+  // yanked the viewport back down on every frame while it was being read.
+  const stickToBottom = useRef(true);
   const inputRef = useRef<HTMLInputElement>(null);
   const marlaTimer = useRef<number | null>(null);
   const marlaIdRef = useRef(0);
@@ -34,8 +39,16 @@ const TerminalView = () => {
   const quickCommands = ["github", "division36", "projects", "research", "news", "mentions", "retirement", "opsec"];
 
   useEffect(() => {
-    terminalEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (stickToBottom.current) {
+      terminalEndRef.current?.scrollIntoView({ behavior: "auto", block: "end" });
+    }
   }, [history]);
+
+  const handleScroll = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    stickToBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -262,7 +275,11 @@ const TerminalView = () => {
       </div>
 
       {/* Terminal Output Area */}
-      <div className="relative z-10 h-[620px] overflow-y-auto overflow-x-auto p-4 md:p-6 space-y-3 no-scrollbar scroll-smooth">
+      <div
+        ref={scrollRef}
+        onScroll={handleScroll}
+        className="relative z-10 h-[620px] overflow-y-auto overflow-x-auto p-4 md:p-6 space-y-3 no-scrollbar"
+      >
         {history.map((entry, idx) => (
           <div key={idx} className="animate-fade-in">
             {entry.command && (
