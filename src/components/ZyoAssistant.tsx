@@ -400,6 +400,8 @@ const ZyoAssistant: React.FC = () => {
   const pupilGroupRef = useRef<SVGGElement>(null);
   const leanRef = useRef<SVGGElement>(null);
   const moodRef = useRef<Mood>('idle');
+  // Small body weight-shift that accompanies an idle fidget, in degrees.
+  const weightShiftRef = useRef(0);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
   const mobileBtnRef = useRef<HTMLButtonElement>(null);
   const posRef = useRef<Position>(HOME_POS());
@@ -477,7 +479,7 @@ const ZyoAssistant: React.FC = () => {
     window.addEventListener('mousemove', handleMouse, { passive: true });
 
     let frame: number;
-    const lastWritten = { x: NaN, y: NaN, gx: NaN, gy: NaN, sy: NaN };
+    const lastWritten = { x: NaN, y: NaN, gx: NaN, gy: NaN, sy: NaN, shift: NaN };
     const update = () => {
       const ease = reducedMotion.current ? 1 : 0.08;
       if (!draggingRef.current) {
@@ -513,14 +515,17 @@ const ZyoAssistant: React.FC = () => {
         const rgx = Math.round(gx * 100) / 100;
         const rgy = Math.round(gy * 100) / 100;
         const sy = MOOD_SQUASH[moodRef.current];
-        if (rgx !== lastWritten.gx || rgy !== lastWritten.gy || sy !== lastWritten.sy) {
+        const shift = weightShiftRef.current;
+        if (rgx !== lastWritten.gx || rgy !== lastWritten.gy || sy !== lastWritten.sy || shift !== lastWritten.shift) {
           pupilGroupRef.current.setAttribute("transform", `translate(${rgx},${rgy})`);
-          const lean = Math.max(-LEAN_MAX_DEG, Math.min(LEAN_MAX_DEG, -rgx * 0.55));
+          // The counter-lean carries a brief weight-shift when he fidgets,
+          // so idle is never a perfectly still loop.
+          const lean = Math.max(-LEAN_MAX_DEG, Math.min(LEAN_MAX_DEG, -rgx * 0.55 + shift));
           leanRef.current.setAttribute(
             "transform",
             `rotate(${lean.toFixed(2)} 55 58) translate(55 104) scale(1 ${sy}) translate(-55 -104)`
           );
-          lastWritten.gx = rgx; lastWritten.gy = rgy; lastWritten.sy = sy;
+          lastWritten.gx = rgx; lastWritten.gy = rgy; lastWritten.sy = sy; lastWritten.shift = shift;
         }
       }
       frame = requestAnimationFrame(update);
@@ -540,11 +545,19 @@ const ZyoAssistant: React.FC = () => {
   // reduced motion and suppressed while the pointer is active.
   useEffect(() => {
     if (reducedMotion.current) return;
+    let settle: number | undefined;
     const id = window.setInterval(() => {
       if (draggingRef.current || Date.now() - lastMoveRef.current < 20000) return;
       setFidget((n) => (n + 1) % 3);
+      // The weight-shift rides along with the fidget and settles back.
+      weightShiftRef.current = Math.random() < 0.5 ? 1.4 : -1.2;
+      window.clearTimeout(settle);
+      settle = window.setTimeout(() => { weightShiftRef.current = 0; }, 2600);
     }, 20000);
-    return () => window.clearInterval(id);
+    return () => {
+      window.clearInterval(id);
+      window.clearTimeout(settle);
+    };
   }, []);
 
   // ----------------------------------------
