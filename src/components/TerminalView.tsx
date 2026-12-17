@@ -86,7 +86,7 @@ const TerminalView = () => {
         setHistory((prev) =>
           prev.map((entry) => (entry.id === id ? { ...entry, output: marlaFrames[frame] } : entry))
         );
-      }, 260);
+      }, 200);
       return;
     }
 
