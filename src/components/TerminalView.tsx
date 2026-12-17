@@ -38,7 +38,7 @@ const TerminalView = () => {
   }, []);
 
   useEffect(() => stopMarla, [stopMarla]);
-  const quickCommands = ["github", "division36", "projects", "research", "news", "mentions", "retirement", "opsec"];
+  const quickCommands = ["github", "division36", "projects", "research", "news", "mentions", "retirement", "opsec", "marla"];
 
   useEffect(() => {
     if (stickToBottom.current) {

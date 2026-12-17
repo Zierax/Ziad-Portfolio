@@ -390,10 +390,9 @@ export function marlaReply(input: string): string[] {
     return wrap(`rot13: ${out}`);
   }
   if ((m = q.match(/^(hex|binary|decimal)\s+(\S+)$/))) {
-    // "decimal 0xff" honours the prefix; otherwise the word sets the radix.
-    const prefix = m[1] === "decimal" && /^0x/i.test(m[2]);
-    const base = prefix ? 16 : m[1] === "hex" ? 16 : m[1] === "binary" ? 2 : 10;
-    const n = Number.parseInt(m[2].replace(/^0x/i, ""), base);
+    // The word names the OUTPUT base: "hex 255" converts 255 to 0xFF rather
+    // than reading "255" as hexadecimal digits. A 0x prefix always means hex.
+    const n = Number.parseInt(m[2].replace(/^0x/i, ""), /^0x/i.test(m[2]) ? 16 : 10);
     if (Number.isFinite(n)) {
       return wrap(`${m[2]} = ${n} decimal = 0x${n.toString(16).toUpperCase()} = 0b${n.toString(2)}`);
     }
@@ -423,6 +422,40 @@ export function marlaReply(input: string): string[] {
   if (/\d/.test(expr) && /[+\-*/%^]/.test(expr)) {
     const v = evaluate(expr);
     if (v !== null) return wrap(`${expr} = ${v}`);
+  }
+
+  // A directory of the gate's knowledge, derived from the base itself so it
+  // cannot drift from what she actually knows.
+  if (/^(topics|directory|what do you know|knowledge|list)$/.test(q)) {
+    return wrap(
+      `The ledger holds: ${KB.map((e) => e.id).join(", ")}. ` +
+      "Beyond the ledger: arithmetic, palindrome checks, rot13, base conversion, " +
+      "primality, dice and coins, fibonacci, reverse, spell, a riddle, a blessing and a ward."
+    );
+  }
+  if (/^(?:a |another )?riddle$/.test(q)) {
+    return wrap(
+      "I have a gate but no hinges, a crown but no king, and a ledger that never " +
+      "forgets. What am I? ... The gate itself. Ask 'topics' to see what else it holds."
+    );
+  }
+  if (/^(?:a )?blessing$|^bless (?:me|this gate)$/.test(q)) {
+    return wrap(
+      "May your binaries be small, your syscalls few, and your audit trail honest. " +
+      "Cross with a quiet mind; the torches remember."
+    );
+  }
+  if (/^(?:a )?(?:curse|ward)$/.test(q)) {
+    return wrap(
+      "I do not curse. I record: may every claim you make find a witness, and every " +
+      "number you quote find its source. That is the harshest thing the gate can wish."
+    );
+  }
+  if (/(?:who|what) (?:made|created|built|wrote) you/.test(q)) {
+    return wrap(
+      "I was written, not trained: the console and the warden's table in this " +
+      "repository are all of me. Ziad built the gate; the words are his, arranged."
+    );
   }
 
   // Conversational memory: 'more' continues the last answer; a bare pronoun
