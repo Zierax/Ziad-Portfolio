@@ -1,15 +1,17 @@
 /**
- * Marla, warden of the gate: a local, offline responder for the hidden
- * console easter egg.
+ * Marla, warden of the gate: the local responder behind the hidden console
+ * easter egg.
  *
- * There is no model, no API key and no network call here. Intent matching
- * is a weighted regex table and every answer is written in this file, which
- * is exactly what she says when asked whether she is an AI. That honesty is
- * the point on a portfolio whose whole claim is evidence before myth.
+ * There is no model, no API key and no network call here. What makes her
+ * feel capable is engineered, not borrowed: typo-tolerant weighted matching
+ * over a curated knowledge base, conversational memory (follow-ups and
+ * pronouns), a tiny safe arithmetic evaluator, and a few parlor tricks.
+ * Every answer is written in this file, which is exactly what she says when
+ * asked whether she is an AI - the honesty is the point on a portfolio that
+ * claims evidence before myth.
  *
- * Deliberately self-contained (no imports): it is testable on its own and
- * carries no figures that could silently go stale against the site data.
- * Facts that live elsewhere are pointed to, not recited.
+ * Deliberately self-contained (no imports) so it is testable on its own and
+ * carries no figure that could silently go stale against the site data.
  */
 
 const WIDTH = 68;
@@ -27,18 +29,49 @@ const wrap = (text: string): string[] => {
   return lines;
 };
 
-interface Topic {
+const STOP = new Set([
+  "the", "a", "an", "is", "are", "was", "were", "of", "to", "in", "on", "at",
+  "for", "and", "or", "but", "i", "you", "me", "my", "your", "it", "its",
+  "this", "that", "these", "those", "do", "does", "did", "can", "could",
+  "would", "should", "what", "who", "whom", "whose", "how", "why", "when",
+  "where", "which", "please", "tell", "about", "know", "there", "here", "be",
+  "have", "has", "with", "from", "as", "if", "so", "just", "any", "some", "give",
+]);
+
+const normalize = (s: string): string =>
+  s.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}\s'-]/gu, " ").replace(/\s+/g, " ").trim();
+
+const tokens = (s: string): string[] =>
+  normalize(s).split(" ").filter((t) => t && !STOP.has(t));
+
+/** Optimal string edit distance, capped small: enough for one-typo matching. */
+const editDistance = (a: string, b: string): number => {
+  if (Math.abs(a.length - b.length) > 1) return 2;
+  const dp = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      dp[i][j] = Math.min(
+        dp[i - 1][j] + 1,
+        dp[i][j - 1] + 1,
+        dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+    }
+  }
+  return dp[a.length][b.length];
+};
+
+interface Entry {
   id: string;
-  patterns: RegExp[];
+  keys: string[];
   answer: string;
-  /** Follow-up used when the visitor says "more". */
   more?: string;
 }
 
-const TOPICS: Topic[] = [
+const KB: Entry[] = [
   {
-    id: "identity",
-    patterns: [/who are you/, /what are you/, /your name/, /^marla\b/],
+    id: "marla",
+    keys: ["marla", "warden", "guardian", "who are you", "what are you"],
     answer:
       "I am Marla, warden of the southern reach and the worthy guardian of hell's gate. " +
       "I keep its ledger: every crossing is written, no name is forgotten, no debt is forgiven.",
@@ -48,40 +81,57 @@ const TOPICS: Topic[] = [
   },
   {
     id: "ai",
-    patterns: [/\bare you (an? )?(ai|bot|model|llm|chatgpt|gpt|claude|human|real)\b/, /\bmodel\b/, /\bllm\b/],
+    keys: ["ai", "model", "llm", "gpt", "chatgpt", "claude", "bot", "human", "real", "smart", "intelligent", "sentient"],
     answer:
       "I am a script wearing a crown: no model, no API key, no network call. " +
       "Every word I can say is written in this site's source, and I say only what is written.",
     more:
-      "That is deliberate. A portfolio that claims evidence before myth should not hide " +
-      "a language model behind a terminal prompt. What you see is all of me.",
+      "If I seem clever, it is because the ledger is thorough and the warden reads " +
+      "carefully - typo-tolerant matching, memory of what we just discussed, and honest " +
+      "silence where I know nothing. That is all of me.",
   },
   {
     id: "gate",
-    patterns: [/\bgate\b/, /kingdom/, /\bhell\b/, /queen/, /crown/, /throne/, /castle/],
+    keys: ["gate", "kingdom", "queen", "crown", "throne", "castle", "hell", "march", "reach"],
     answer:
       "The kingdom has two marches, southern reach and northern gate, and a gate that " +
       "opens only for those who cross it on purpose. Run `marla` again and watch it open.",
     more:
-      "The torches are real fire kept on a ledger. The procession is the queen's court " +
+      "The torches are fire kept on a ledger. The procession is the queen's court " +
       "walking its own road, and the stars are a debt I have not yet collected.",
   },
   {
-    id: "owner",
-    patterns: [/\bziad\b/, /\bzierax\b/, /who (made|built|owns|coded)/, /\bauthor\b/, /\bowner\b/],
+    id: "ziad",
+    keys: ["ziad", "salah", "zierax", "owner", "author", "engineer", "founder", "person", "name"],
     answer:
-      "The crown belongs to Ziad Salah, who signs as Zierax: a mission-critical systems " +
-      "safety, security and sustainability engineer, and founder of Division-36. " +
-      "He built the gate; I speak for it.",
+      "Ziad Salah, who signs as Zierax, is a mission-critical systems safety, security and " +
+      "sustainability engineer, founder of Division-36, and an independent XAI researcher. " +
+      "He built this gate; I speak for it.",
     more:
-      "His evidence is public: the portfolio dossier, the academic record, the engineering " +
-      "notes, and the repositories under github.com/Zierax. Read them rather than trusting me.",
+      "Judge him by the public record, not by my word: /portfolio for the dossier, " +
+      "/academic for research, /speaking for talks, /engineering for notes, and " +
+      "github.com/Zierax for source.",
+  },
+  {
+    id: "division36",
+    keys: ["division", "division-36", "company", "organisation", "organization", "startup"],
+    answer:
+      "Division-36 is the organisation he founded. Its systems are listed in the dossier " +
+      "beside the personal repositories, each with what it actually does.",
+    more: "The dossier at /portfolio groups them; the source is under the Division-36 organisation on GitHub.",
+  },
+  {
+    id: "zyo",
+    keys: ["zyo", "pet", "mascot", "companion", "corner", "bean"],
+    answer:
+      "Zyo is the small keeper in the corner: a cream bean with a mind of his own. He follows " +
+      "your gaze, watches what you focus on, and sleeps when you stop. He answers to no crown.",
   },
   {
     id: "projects",
-    patterns: [/project/, /\brepo\b/, /\bcode\b/, /github/, /build/],
+    keys: ["project", "projects", "repo", "repos", "repository", "github", "code", "source", "build", "works"],
     answer:
-      "The works are catalogued in the dossier under /portfolio, and the source lives at " +
+      "The works are catalogued in the dossier at /portfolio, and the source lives at " +
       "github.com/Zierax. Division-36 systems are listed beside the personal repositories.",
     more:
       "Do not ask me for star counts. The dossier refreshes them from the GitHub API, and a " +
@@ -89,7 +139,7 @@ const TOPICS: Topic[] = [
   },
   {
     id: "research",
-    patterns: [/research/, /\bpaper\b/, /publication/, /academic/, /\bdoi\b/, /preprint/],
+    keys: ["research", "paper", "papers", "publication", "preprint", "doi", "academic", "zenodo", "ieee", "journal"],
     answer:
       "The research record is at /academic, grouped by status. Logs, Not Logic is a " +
       "Zenodo preprint with no venue decision recorded. Transparent by Design is " +
@@ -97,112 +147,228 @@ const TOPICS: Topic[] = [
       "proceedings.",
     more:
       "Statuses mirror the Zenodo/SSRN records and the author's profile README as of the " +
-      "snapshot date. The IEEE CNS acceptance notice is hosted under /evidence.",
+      "snapshot date, and the IEEE CNS acceptance notice is hosted under /evidence.",
   },
   {
     id: "news",
-    patterns: [/news/, /latest/, /update/, /recent/, /what.s new/],
+    keys: ["news", "latest", "recent", "updates", "timeline", "new", "changed"],
     answer:
       "The signal log is at /news: talks, publications, releases and recognition, each dated. " +
-      "It is the fastest way to see what changed.",
+      "It is the fastest way to see what changed, and it has an RSS feed.",
   },
   {
     id: "speaking",
-    patterns: [/talk/, /conference/, /cansecwest/, /speak/, /presentation/],
+    keys: ["talk", "talks", "conference", "cansecwest", "speak", "speaking", "presentation", "stage"],
     answer:
       "Talks and acceptances are at /speaking, with a press kit for organisers. He spoke at " +
       "CanSecWest 2026 in the AI in Defense Extension: 'Open the Box, Not the Weights'.",
+    more: "The press kit there has copyable bios, headshots and contact details for programme committees.",
   },
   {
     id: "notes",
-    patterns: [/note/, /engineering/, /writeup/, /blog/, /article/],
+    keys: ["note", "notes", "engineering", "writeup", "article", "blog", "essay"],
     answer:
       "The long-form engineering notes are at /engineering: seccomp costs, detector accuracy, " +
-      "two-tier disclosure and more, each with a citation block.",
+      "two-tier disclosure and more, each with a citation block you can copy.",
   },
   {
     id: "challenge",
-    patterns: [/\bctf\b/, /challenge/, /\bhack\b/, /puzzle/, /game/],
+    keys: ["challenge", "ctf", "puzzle", "hack", "game", "play"],
     answer:
       "There is a puzzle gate at /challenge. It reads no device data: puzzles run on fixed " +
       "seeds, entirely in your browser. Bring your own patience.",
   },
   {
     id: "privacy",
-    patterns: [/privacy/, /track/, /cookie/, /logging/, /data/],
+    keys: ["privacy", "tracking", "track", "cookies", "cookie", "logging", "logs", "data", "collect", "gdpr"],
     answer:
-      "This site keeps one session record per visit in a private repository, and nothing else: " +
-      "no cookies, no analytics, no fingerprinting. /privacy states exactly what is collected " +
-      "and how to decline it. I read nothing of you; I can only see what you type here.",
-  },
-  {
-    id: "zyo",
-    patterns: [/\bzyo\b/, /\bpet\b/, /corner/, /companion/, /mascot/],
-    answer:
-      "Zyo is the small keeper in the corner: a cream bean with a mind of his own. He follows " +
-      "your gaze, watches what you focus on, and sleeps when you stop. He answers to no crown.",
+      "This site keeps one session record per visit in a private repository, and nothing " +
+      "else: no cookies, no analytics, no fingerprinting. /privacy states exactly what is " +
+      "collected and how to decline it. I read nothing of you; I see only what you type here.",
+    more:
+      "The record is sent when you leave, holds active time rather than an arbitrary cut-off, " +
+      "and is written to Zierax/ZiadTraffic. Blocking /api/log-session changes nothing about how the site works.",
   },
   {
     id: "contact",
-    patterns: [/contact/, /email/, /\bhire\b/, /reach/, /\bwork with\b/],
+    keys: ["contact", "email", "hire", "reach", "work", "collaborate", "available"],
     answer:
       "Reach the author at github.com/Zierax, or through the address listed on /privacy. " +
-      "The gate does not sell anything, and there is no newsletter to escape.",
+      "The gate sells nothing, and there is no newsletter to escape.",
+  },
+  {
+    id: "security",
+    keys: ["security", "secret", "password", "token", "key", "keys", "opsec", "disclosure", "vulnerability", "bug"],
+    answer:
+      "No keys live in this gate. Responsible disclosure is described in " +
+      "/.well-known/security.txt, and /privacy states the threat model plainly. " +
+      "The public metadata endpoint serves only already-public snapshot data.",
   },
   {
     id: "help",
-    patterns: [/\bhelp\b/, /what can you/, /\bcommands?\b/, /how do i/],
+    keys: ["help", "commands", "abilities", "topics", "capabilities", "anything"],
     answer:
-      "Ask me about: who you are, the kingdom, the gate, Ziad, projects, research, news, " +
-      "talks, notes, the challenge, privacy, Zyo, or contact. Type 'more' after an answer " +
-      "for the rest of it, or 'exit' to leave the gate.",
+      "Ask me about: Marla, the kingdom and gate, Ziad, Division-36, projects, research, " +
+      "news, talks, notes, the challenge, privacy, security, Zyo, or contact. After an " +
+      "answer, 'more' continues it. I can also do arithmetic, reverse a string, spell a " +
+      "word, or tell a joke. Type 'exit' to leave the gate.",
   },
   {
     id: "joke",
-    patterns: [/joke/, /funny/, /laugh/, /humou?r/],
+    keys: ["joke", "funny", "laugh", "humor", "humour"],
     answer:
       "A visitor asked the gate whether it was open. The gate said: 'I am ajar.' The visitor " +
       "replied: 'I asked whether, not what.' I keep both in the ledger.",
   },
   {
+    id: "song",
+    keys: ["sing", "song", "poem", "poetry", "rhyme", "verse"],
+    answer:
+      "The gate does not sing, but the ledger rhymes: crown of rust and gate of glass, a debt " +
+      "of stars that will not pass; a queen who counts and never spends, a warden who forgets " +
+      "no friends.",
+  },
+  {
     id: "thanks",
-    patterns: [/thank/, /thanks/, /shukran/, /\bappreciate\b/],
+    keys: ["thanks", "thank", "shukran", "appreciate", "grateful"],
     answer: "The ledger records your courtesy. Cross well, and mind the torches.",
   },
   {
     id: "greet",
-    patterns: [/^(hi|hello|hey|yo|salam|salaam|greetings)\b/, /good (morning|evening|afternoon)/],
+    keys: ["hi", "hello", "hey", "yo", "salam", "salaam", "greetings", "morning", "evening"],
     answer:
       "Welcome to the gate. I am Marla, its warden. Ask what you came to ask, or type 'help'.",
   },
 ];
 
-let lastTopic: Topic | null = null;
+let lastEntry: Entry | null = null;
 
-const score = (topic: Topic, q: string): number =>
-  topic.patterns.reduce((total, pattern) => (pattern.test(q) ? total + 1 : total), 0);
+const scoreEntry = (entry: Entry, qTokens: string[], qNorm: string): number => {
+  let score = 0;
+  for (const key of entry.keys) {
+    const k = key.toLowerCase();
+    if (k.includes(" ") && qNorm.includes(k)) score += 3;
+    for (const t of qTokens) {
+      if (t === k) score += 3;
+      else if (t.length >= 3 && k.startsWith(t)) score += 1.5;
+      else if (k.length >= 3 && t.startsWith(k)) score += 1.5;
+      else if (t.length >= 4 && k.length >= 4 && editDistance(t, k) <= 1) score += 1.5;
+    }
+  }
+  return score;
+};
 
-/** One reply to one message. Pure except for the last-topic memory. */
+/**
+ * Tiny recursive-descent arithmetic over digits and + - * / % ^ and
+ * parentheses. No eval, no Function constructor: a visitor-supplied string
+ * never reaches a JS parser.
+ */
+const evaluate = (expr: string): number | null => {
+  const s = expr.replace(/\s+/g, "");
+  let i = 0;
+  const peek = () => s[i];
+
+  const number = (): number | null => {
+    const start = i;
+    if (s[i] === "-" || s[i] === "+") i++;
+    while (/[\d.]/.test(s[i] || "")) i++;
+    if (start === i) return null;
+    const v = Number(s.slice(start, i));
+    return Number.isFinite(v) ? v : null;
+  };
+
+  const factor = (): number | null => {
+    let v: number | null;
+    if (peek() === "(") {
+      i++;
+      v = sum();
+      if (peek() === ")") i++;
+    } else {
+      v = number();
+    }
+    while (peek() === "^") {
+      i++;
+      const r = factor();
+      if (v === null || r === null) return null;
+      v = Math.pow(v, r);
+    }
+    return v;
+  };
+
+  const term = (): number | null => {
+    let v = factor();
+    while (peek() === "*" || peek() === "/" || peek() === "%") {
+      const op = s[i++];
+      const r = factor();
+      if (v === null || r === null) return null;
+      v = op === "*" ? v * r : op === "/" ? v / r : v % r;
+    }
+    return v;
+  };
+
+  function sum(): number | null {
+    let v = term();
+    while (peek() === "+" || peek() === "-") {
+      const op = s[i++];
+      const r = term();
+      if (v === null || r === null) return null;
+      v = op === "+" ? v + r : v - r;
+    }
+    return v;
+  }
+
+  const v = sum();
+  if (i !== s.length || v === null || !Number.isFinite(v)) return null;
+  return Math.round(v * 1e6) / 1e6;
+};
+
+/** One reply to one message. Stateful only through the last-topic memory. */
 export function marlaReply(input: string): string[] {
-  const q = input.toLowerCase().trim();
+  const raw = input.trim();
+  const q = normalize(raw);
 
-  if (/^(more|continue|go on|tell me more|and\?)$/.test(q) && lastTopic?.more) {
-    return wrap(lastTopic.more);
+  if (!q) return wrap("The gate is listening. Say something, or type 'help'.");
+
+  let m: RegExpMatchArray | null;
+
+  // Parlor tricks: cheap, honest, and they make the gate feel alive.
+  if ((m = q.match(/^(?:reverse|backwards?)\s+(.+)$/))) {
+    return wrap(`Reversed: ${Array.from(m[1]).reverse().join("")}`);
+  }
+  if ((m = q.match(/^(?:spell|letters of)\s+(\S+)$/))) {
+    return wrap(`Spelled: ${Array.from(m[1].toUpperCase()).join("-")}`);
+  }
+  // Arithmetic: take the trailing expression off the raw text, since
+  // normalize() strips operators. "what is 17*3+1" evaluates "17*3+1".
+  const expr = (raw.match(/[-+*/%^().\d\s]+$/) || [""])[0].replace(/\s+/g, "");
+  if (/\d/.test(expr) && /[+\-*/%^]/.test(expr)) {
+    const v = evaluate(expr);
+    if (v !== null) return wrap(`${expr} = ${v}`);
   }
 
-  let best: Topic | null = null;
+  // Conversational memory: 'more' continues the last answer; a bare pronoun
+  // resolves to whatever we were just discussing.
+  if (/^(more|continue|go on|and|and\?|and then\?|really\?)$/.test(q) && lastEntry?.more) {
+    return wrap(lastEntry.more);
+  }
+  if (/^(who is|what about|and)?\s*(he|she|it|him|her|they|that)$/.test(q) && lastEntry) {
+    return wrap(lastEntry.more ?? lastEntry.answer);
+  }
+
+  const qTokens = tokens(raw);
+  let best: Entry | null = null;
   let bestScore = 0;
-  for (const topic of TOPICS) {
-    const s = score(topic, q);
-    if (s > bestScore) { best = topic; bestScore = s; }
+  for (const entry of KB) {
+    const s = scoreEntry(entry, qTokens, q);
+    if (s > bestScore) { best = entry; bestScore = s; }
   }
 
-  if (best) {
-    lastTopic = best;
+  if (best && bestScore >= 1.5) {
+    lastEntry = best;
     return wrap(best.answer);
   }
 
-  lastTopic = null;
+  lastEntry = null;
   return wrap(
     "The ledger has no entry for that. Ask me about the kingdom, Ziad, projects, research, " +
     "news, talks, notes, the challenge, privacy, Zyo, or contact - or type 'help'."
