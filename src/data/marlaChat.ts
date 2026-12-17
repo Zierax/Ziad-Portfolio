@@ -229,6 +229,43 @@ const KB: Entry[] = [
       "no friends.",
   },
   {
+    id: "zjail",
+    keys: ["z-jail", "zjail", "sandbox", "seccomp"],
+    answer:
+      "Z-Jail is his multi-layer Linux sandbox: namespaces, pivot_root, seccomp-BPF and " +
+      "capability dropping with an evidence-based verdict engine. It appeared in the 2026 " +
+      "IEEE NILES proceedings.",
+    more: "There is an engineering note on the real cost of seccomp-BPF in a small binary at /engineering.",
+  },
+  {
+    id: "twotier",
+    keys: ["two-tier", "disclosure", "weights"],
+    answer:
+      "Two-tier disclosure is the model he argues for: publish the behaviour so a defender can audit and reproduce it, while the weights stay closed. The case study is Planck-99.",
+    more: "The talk is at /speaking and the written note at /engineering.",
+  },
+  {
+    id: "logsnotlogic",
+    keys: ["logs not logic"],
+    answer:
+      "Logs, Not Logic is a preprint hosted on Zenodo. No venue decision is recorded for it.",
+  },
+  {
+    id: "transparentbydesign",
+    keys: ["transparent by design"],
+    answer:
+      "Transparent by Design is the paper accepted at IEEE CNS CPSSec 2026; the acceptance notice is hosted under /evidence.",
+  },
+  {
+    id: "site",
+    keys: ["site", "website", "page", "pages", "section", "sections", "navigation", "where"],
+    answer:
+      "The gate has six rooms: /portfolio (dossier and projects), /academic (research), " +
+      "/engineering (long-form notes), /news (the signal log), /speaking (talks and press kit) " +
+      "and /challenge (a puzzle). /privacy states what is collected.",
+    more: "The terminal you are in also answers real commands - type 'help' at the gate prompt, or 'exit' to leave me.",
+  },
+  {
     id: "thanks",
     keys: ["thanks", "thank", "shukran", "appreciate", "grateful"],
     answer: "The ledger records your courtesy. Cross well, and mind the torches.",
@@ -337,6 +374,48 @@ export function marlaReply(input: string): string[] {
   }
   if ((m = q.match(/^(?:spell|letters of)\s+(\S+)$/))) {
     return wrap(`Spelled: ${Array.from(m[1].toUpperCase()).join("-")}`);
+  }
+  if ((m = q.match(/^(?:is\s+)?(.+?)\s+(?:a\s+)?palindrome\??$/))) {
+    const letters = [...m[1].toLowerCase()].filter((c) => /[a-z0-9]/.test(c));
+    const yes = letters.join("") === [...letters].reverse().join("");
+    return wrap(yes
+      ? `Yes - "${m[1].trim()}" reads the same backwards.`
+      : `No - "${m[1].trim()}" reversed is "${Array.from(m[1].trim()).reverse().join("")}".`);
+  }
+  if ((m = q.match(/^rot13\s+(\S+)$/))) {
+    const out = Array.from(m[1].toUpperCase()).map((c) => {
+      const k = c.charCodeAt(0);
+      return k >= 65 && k <= 90 ? String.fromCharCode(((k - 65 + 13) % 26) + 65) : c;
+    }).join("");
+    return wrap(`rot13: ${out}`);
+  }
+  if ((m = q.match(/^(hex|binary|decimal)\s+(\S+)$/))) {
+    // "decimal 0xff" honours the prefix; otherwise the word sets the radix.
+    const prefix = m[1] === "decimal" && /^0x/i.test(m[2]);
+    const base = prefix ? 16 : m[1] === "hex" ? 16 : m[1] === "binary" ? 2 : 10;
+    const n = Number.parseInt(m[2].replace(/^0x/i, ""), base);
+    if (Number.isFinite(n)) {
+      return wrap(`${m[2]} = ${n} decimal = 0x${n.toString(16).toUpperCase()} = 0b${n.toString(2)}`);
+    }
+  }
+  if ((m = q.match(/^is\s+(\d+)\s+(?:a\s+)?prime\??$/))) {
+    const n = Number(m[1]);
+    let prime = n >= 2;
+    for (let d = 2; prime && d * d <= n; d++) if (n % d === 0) prime = false;
+    return wrap(prime ? `${n} is prime.` : `${n} is not prime.`);
+  }
+  if (/^(?:flip|toss)\s+(?:a\s+)?coin$/.test(q)) {
+    return wrap(`The coin lands: ${Math.random() < 0.5 ? "HEADS" : "TAILS"}. The ledger records it either way.`);
+  }
+  if ((m = q.match(/^roll\s+(?:a\s+)?(?:d(\d+)|die)$/))) {
+    const sides = Math.min(1000, Math.max(2, Number(m[1]) || 6));
+    return wrap(`You roll a d${sides}: ${1 + Math.floor(Math.random() * sides)}.`);
+  }
+  if ((m = q.match(/^fib(?:onacci)?\s+(\d+)$/))) {
+    const n = Math.min(78, Number(m[1]));
+    let a = 0, b = 1;
+    for (let k = 0; k < n; k++) [a, b] = [b, a + b];
+    return wrap(`fib(${n}) = ${a}`);
   }
   // Arithmetic: take the trailing expression off the raw text, since
   // normalize() strips operators. "what is 17*3+1" evaluates "17*3+1".
