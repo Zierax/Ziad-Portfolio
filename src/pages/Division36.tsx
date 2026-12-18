@@ -1,126 +1,226 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { division36Systems } from "@/data/profile";
 import { supporters } from "@/data/siteExtras";
 
 /**
  * Division-36: the lab page.
  *
- * Every system shown here comes from `division36Systems`, which is sourced
- * from the GitHub snapshot and its overrides - nothing is described that the
- * repository data does not already say. Supporter names come from
- * `siteExtras.supporters`: they are owner announcements, so only the name and
- * the company link are presented, never what a company provides. There are no
- * logo assets in the repository, so the marks are typographic, not invented
- * brand images.
+ * Deliberately a different visual language from the rest of the site: the
+ * portfolio is a dark CRT terminal, so the lab reads as a printed lab sheet -
+ * paper, ink, one signal colour, editorial type, numbered specimens. Same
+ * verified data as everywhere else:
+ *  - systems come from `division36Systems` (GitHub snapshot + overrides);
+ *  - supporters come from `siteExtras.supporters` and are owner
+ *    announcements, so only names and company links are shown, never what a
+ *    company provides;
+ *  - no logo assets exist in the repository, so the supporter wall is
+ *    typographic, and no brand image is invented.
  */
+
+const MARKS = ["§", "¶", "†", "‡", "·", "§"];
+
+const SectionLabel = ({ n, children }: { n: string; children: string }) => (
+  <div className="flex items-baseline gap-4 border-b-2 border-[#141414] pb-2">
+    <span className="font-mono text-[11px] tracking-[0.2em] text-[#ff4d00]">{n}</span>
+    <h2 className="font-mono text-[11px] uppercase tracking-[0.32em] text-[#141414]">{children}</h2>
+  </div>
+);
+
 const Division36 = () => {
   return (
-    <div className="min-h-screen bg-background font-mono text-foreground">
-      <header className="border-b border-border">
-        <div className="container mx-auto flex max-w-5xl items-center justify-between px-4 py-6">
-          <Link to="/portfolio" className="terminal-text flex items-center gap-2 text-sm tracking-widest">
-            <span>←</span> BACK TO PORTFOLIO
-          </Link>
-          <Link to="/news" className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-terminal-amber hover:underline">
-            News <ArrowUpRight size={12} />
-          </Link>
+    <div className="min-h-screen bg-[#f4f1ea] text-[#141414] antialiased">
+      <style>{`
+        @keyframes d36-spin { to { transform: rotate(360deg); } }
+        @keyframes d36-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        .d36-spin { animation: d36-spin 26s linear infinite; transform-origin: 50% 50%; }
+        .d36-marquee { animation: d36-marquee 38s linear infinite; }
+        @media (prefers-reduced-motion: reduce) {
+          .d36-spin, .d36-marquee { animation: none; }
+        }
+        .d36-grain {
+          background-image: radial-gradient(#141414 0.6px, transparent 0.7px);
+          background-size: 4px 4px;
+          opacity: 0.08;
+        }
+      `}</style>
+
+      {/* Masthead */}
+      <header className="border-b-2 border-[#141414] px-5 py-4 md:px-10">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.24em]">
+          <Link to="/portfolio" className="hover:text-[#ff4d00]">← Portfolio</Link>
+          <span className="hidden text-[#141414]/60 sm:block">Lab sheet · Division-36 · 2026</span>
+          <Link to="/news" className="hover:text-[#ff4d00]">News ↗</Link>
         </div>
       </header>
 
-      <main className="container mx-auto max-w-5xl px-4 py-12">
-        <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Independent systems lab</p>
-        <h1 className="mt-3 font-cyber text-4xl font-bold tracking-widest text-terminal-green md:text-5xl">
-          DIVISION-36
-        </h1>
-        <p className="mt-5 max-w-2xl text-sm leading-7 text-muted-foreground">
-          Division-36 is the lab Ziad Salah (Zierax) founded in 2026: independent research and
-          engineering for mission-critical systems, security tooling and public benchmarks. The
-          systems below are the ones in the public repository record.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a
-            href="https://github.com/Division-36"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 border border-terminal-green/40 px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-terminal-green transition-colors hover:bg-terminal-green hover:text-black"
-          >
-            GitHub organisation <ArrowUpRight size={12} />
-          </a>
-          <Link
-            to="/portfolio"
-            className="inline-flex items-center gap-1.5 border border-terminal-amber/40 px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-terminal-amber transition-colors hover:bg-terminal-amber hover:text-black"
-          >
-            Full dossier <ArrowUpRight size={12} />
-          </Link>
+      {/* Hero */}
+      <section className="relative overflow-hidden border-b-2 border-[#141414]">
+        <div className="d36-grain pointer-events-none absolute inset-0" aria-hidden />
+        <div className="relative mx-auto max-w-6xl px-5 pb-10 pt-12 md:px-10 md:pt-16">
+          <div className="flex items-start justify-between gap-6">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-[#141414]/60">
+                Independent systems lab
+              </p>
+              <h1 className="mt-4 font-sans text-[15vw] font-black uppercase leading-[0.82] tracking-[-0.04em] md:text-[10rem]">
+                Division
+                <span className="ml-[0.06em] inline-block bg-[#141414] px-[0.08em] text-[#f4f1ea]">36</span>
+              </h1>
+            </div>
+            <svg viewBox="0 0 100 100" className="d36-spin mt-2 hidden h-24 w-24 shrink-0 sm:block" aria-hidden>
+              <g stroke="#ff4d00" strokeWidth="6" strokeLinecap="round">
+                <line x1="50" y1="6" x2="50" y2="94" />
+                <line x1="6" y1="50" x2="94" y2="50" />
+                <line x1="19" y1="19" x2="81" y2="81" />
+                <line x1="81" y1="19" x2="19" y2="81" />
+              </g>
+              <circle cx="50" cy="50" r="7" fill="#f4f1ea" stroke="#141414" strokeWidth="4" />
+            </svg>
+          </div>
+
+          <div className="mt-10 grid gap-8 md:grid-cols-[1.6fr_1fr]">
+            <p className="max-w-2xl text-base leading-8 text-[#141414]/85 md:text-lg">
+              <span className="float-left mr-3 mt-1 font-sans text-6xl font-black leading-[0.75] text-[#ff4d00]">D</span>
+              ivision-36 is the lab Ziad Salah (Zierax) founded in 2026: independent research and
+              engineering for mission-critical systems, security tooling and public benchmarks. It
+              builds the parts that are hard to break, and publishes the evidence so nobody has to
+              take its word for it.
+            </p>
+            <div className="border-l-2 border-[#ff4d00] pl-5 font-mono text-[11px] uppercase leading-6 tracking-[0.18em] text-[#141414]/70">
+              <p>Est. 2026</p>
+              <p>{division36Systems.length} public systems</p>
+              <p>{supporters.length} supporters named</p>
+              <p className="mt-3 normal-case tracking-normal text-[#141414]/50">
+                Figures come from the public repository record.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-10 flex flex-wrap gap-3 font-mono text-[10px] uppercase tracking-[0.2em]">
+            <a
+              href="https://github.com/Division-36"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 border-2 border-[#141414] px-4 py-2 transition-colors hover:bg-[#141414] hover:text-[#f4f1ea]"
+            >
+              GitHub organisation <ArrowUpRight size={12} />
+            </a>
+            <Link
+              to="/portfolio"
+              className="inline-flex items-center gap-2 border-2 border-[#141414] bg-[#ff4d00] px-4 py-2 text-[#f4f1ea] transition-colors hover:bg-[#141414]"
+            >
+              Full dossier <ArrowUpRight size={12} />
+            </Link>
+          </div>
         </div>
 
-        <section className="mt-14" aria-labelledby="systems-heading">
-          <div className="flex items-center gap-2 border-b border-border pb-3">
-            <ShieldCheck size={16} className="text-terminal-green" />
-            <h2 id="systems-heading" className="text-xs uppercase tracking-[0.22em] text-terminal-green">
-              Systems
-            </h2>
-            <span className="ml-auto text-[10px] text-muted-foreground">{division36Systems.length} listed</span>
-          </div>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {division36Systems.map((system) => (
-              <article key={system.name} className="group border border-border bg-card/30 p-5 transition-colors hover:border-terminal-green/40">
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="font-cyber text-lg text-foreground">{system.name}</h3>
-                  <span className="shrink-0 text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{system.owner}</span>
-                </div>
-                <p className="mt-1 text-[11px] text-terminal-amber">{system.metric}</p>
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">{system.summary}</p>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {system.tags.map((tag) => (
-                    <span key={tag} className="border border-border px-1.5 py-0.5 text-[9px] uppercase tracking-[0.12em] text-muted-foreground">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                {system.url && (
-                  <a
-                    href={system.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.16em] text-terminal-green hover:underline"
-                  >
-                    Repository <ArrowUpRight size={11} />
-                  </a>
-                )}
-              </article>
+        {/* Ticker */}
+        <div className="overflow-hidden border-t-2 border-[#141414] bg-[#141414] py-2 text-[#f4f1ea]" aria-hidden>
+          <div className="d36-marquee flex w-max gap-8 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.3em]">
+            {[0, 1].map((i) => (
+              <span key={i} className="flex gap-8">
+                {Array.from({ length: 3 }).flatMap(() => [
+                  "Mission-critical systems",
+                  "Security tooling",
+                  "Public benchmarks",
+                  "Evidence before myth",
+                ]).map((word, j) => (
+                  <span key={`${i}-${j}`} className="flex items-center gap-8">
+                    {word} <span className="text-[#ff4d00]">✳</span>
+                  </span>
+                ))}
+              </span>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="mt-14" aria-labelledby="supporters-heading">
-          <div className="border-b border-border pb-3">
-            <h2 id="supporters-heading" className="text-xs uppercase tracking-[0.22em] text-terminal-green">
-              Supported by
-            </h2>
+      {/* Systems */}
+      <section className="mx-auto max-w-6xl px-5 py-14 md:px-10" aria-labelledby="systems-heading">
+        <SectionLabel n="01">Systems in the record</SectionLabel>
+        <h2 id="systems-heading" className="sr-only">Systems</h2>
+        <ol className="mt-0">
+          {division36Systems.map((system, i) => (
+            <li
+              key={system.name}
+              className="group border-b border-[#141414]/25 transition-colors hover:bg-[#141414] hover:text-[#f4f1ea]"
+            >
+              <div className="grid gap-3 px-2 py-6 md:grid-cols-[4rem_1.1fr_1.6fr] md:items-start md:gap-8">
+                <span className="font-mono text-[11px] tracking-[0.2em] text-[#ff4d00] group-hover:text-[#ff4d00]">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3 className="font-sans text-2xl font-black uppercase tracking-tight md:text-3xl">{system.name}</h3>
+                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#ff4d00]">{system.metric}</p>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {system.tags.map((tag) => (
+                      <span key={tag} className="border border-current px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] opacity-60">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <p className="text-sm leading-6 opacity-75">{system.summary}</p>
+                  {system.url && (
+                    <a
+                      href={system.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#ff4d00] hover:underline"
+                    >
+                      Repository <ArrowUpRight size={11} />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Supporters */}
+      <section className="border-y-2 border-[#141414] bg-[#141414] text-[#f4f1ea]" aria-labelledby="supporters-heading">
+        <div className="mx-auto max-w-6xl px-5 py-14 md:px-10">
+          <div className="flex items-baseline gap-4 border-b-2 border-[#f4f1ea]/30 pb-2">
+            <span className="font-mono text-[11px] tracking-[0.2em] text-[#ff4d00]">02</span>
+            <h2 id="supporters-heading" className="font-mono text-[11px] uppercase tracking-[0.32em]">Supported by</h2>
           </div>
-          <ul className="mt-6 flex flex-wrap gap-3">
-            {supporters.map((supporter) => (
-              <li key={supporter.name}>
+          <ul className="mt-8 flex flex-wrap items-baseline gap-x-10 gap-y-6">
+            {supporters.map((supporter, i) => (
+              <li key={supporter.name} className="flex items-baseline gap-3">
+                <span className="font-mono text-[10px] text-[#ff4d00]" aria-hidden>{MARKS[i % MARKS.length]}</span>
                 <a
                   href={supporter.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-border bg-card/40 px-4 py-2.5 text-sm text-foreground transition-colors hover:border-terminal-green/50 hover:text-terminal-green"
+                  className="font-sans text-3xl font-black uppercase tracking-tight transition-colors hover:text-[#ff4d00] md:text-5xl"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-terminal-green" aria-hidden />
                   {supporter.name}
                 </a>
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-[11px] leading-5 text-muted-foreground">
-            Support listings are announcements from the companies named; the site claims nothing
-            about what each one provides. Marks are typographic: the repository holds no logo assets.
+          <p className="mt-10 max-w-2xl font-mono text-[10px] leading-5 uppercase tracking-[0.14em] text-[#f4f1ea]/50">
+            Support listings are announcements from the companies named; this page claims nothing
+            about what each one provides. The marks are typographic - the repository holds no logo
+            assets - so no brand image is invented.
           </p>
-        </section>
-      </main>
+        </div>
+      </section>
+
+      {/* Colophon */}
+      <footer className="mx-auto max-w-6xl px-5 py-10 md:px-10">
+        <div className="flex flex-col justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[#141414]/60 sm:flex-row">
+          <p>Division-36 · lab sheet · printed in the browser</p>
+          <div className="flex gap-6">
+            <a href="https://github.com/Division-36" target="_blank" rel="noopener noreferrer" className="hover:text-[#ff4d00]">GitHub ↗</a>
+            <Link to="/speaking" className="hover:text-[#ff4d00]">Press kit ↗</Link>
+            <Link to="/privacy" className="hover:text-[#ff4d00]">Privacy ↗</Link>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 };
