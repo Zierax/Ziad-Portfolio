@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { division36Systems } from "@/data/profile";
 import { supporters } from "@/data/siteExtras";
+import division36Mark from "@/assets/division36-mark.png";
 
 /**
  * Division-36: the lab page.
@@ -14,8 +15,9 @@ import { supporters } from "@/data/siteExtras";
  *  - supporters come from `siteExtras.supporters` and are owner
  *    announcements, so only names and company links are shown, never what a
  *    company provides;
- *  - no logo assets exist in the repository, so the supporter wall is
- *    typographic, and no brand image is invented.
+ *  - the emblem is Division-36's own logo from its GitHub organisation
+ *    profile; supporter marks stay typographic since no logo assets are
+ *    bundled for them.
  */
 
 const MARKS = ["§", "¶", "†", "‡", "·", "§"];
@@ -31,12 +33,10 @@ const Division36 = () => {
   return (
     <div className="min-h-screen bg-[#f4f1ea] text-[#141414] antialiased">
       <style>{`
-        @keyframes d36-spin { to { transform: rotate(360deg); } }
         @keyframes d36-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        .d36-spin { animation: d36-spin 26s linear infinite; transform-origin: 50% 50%; }
         .d36-marquee { animation: d36-marquee 38s linear infinite; }
         @media (prefers-reduced-motion: reduce) {
-          .d36-spin, .d36-marquee { animation: none; }
+          .d36-marquee { animation: none; }
         }
         .d36-grain {
           background-image: radial-gradient(#141414 0.6px, transparent 0.7px);
@@ -68,29 +68,14 @@ const Division36 = () => {
                 <span className="ml-[0.06em] inline-block bg-[#141414] px-[0.08em] text-[#f4f1ea]">36</span>
               </h1>
             </div>
-            <svg viewBox="0 0 100 100" className="d36-spin mt-2 hidden h-24 w-24 shrink-0 sm:block" aria-hidden>
-              <g stroke="#1A7D33" strokeWidth="1.5" strokeLinecap="round">
-                <line x1="94" y1="50" x2="6" y2="50" />
-                <line x1="93.3" y1="57.6" x2="6.7" y2="42.4" />
-                <line x1="91.3" y1="65" x2="8.7" y2="35" />
-                <line x1="88.1" y1="72" x2="11.9" y2="28" />
-                <line x1="83.7" y1="78.3" x2="16.3" y2="21.7" />
-                <line x1="78.3" y1="83.7" x2="21.7" y2="16.3" />
-                <line x1="72" y1="88.1" x2="28" y2="11.9" />
-                <line x1="65" y1="91.3" x2="35" y2="8.7" />
-                <line x1="57.6" y1="93.3" x2="42.4" y2="6.7" />
-                <line x1="50" y1="94" x2="50" y2="6" />
-                <line x1="42.4" y1="93.3" x2="57.6" y2="6.7" />
-                <line x1="35" y1="91.3" x2="65" y2="8.7" />
-                <line x1="28" y1="88.1" x2="72" y2="11.9" />
-                <line x1="21.7" y1="83.7" x2="78.3" y2="16.3" />
-                <line x1="16.3" y1="78.3" x2="83.7" y2="21.7" />
-                <line x1="11.9" y1="72" x2="88.1" y2="28" />
-                <line x1="8.7" y1="65" x2="91.3" y2="35" />
-                <line x1="6.7" y1="57.6" x2="93.3" y2="42.4" />
-              </g>
-              <circle cx="50" cy="50" r="7" fill="#f4f1ea" stroke="#141414" strokeWidth="4" />
-            </svg>
+            <img
+              src={division36Mark}
+              alt=""
+              aria-hidden
+              width={136}
+              height={136}
+              className="mt-2 hidden h-24 w-24 shrink-0 sm:block"
+            />
           </div>
 
           <div className="mt-10 grid gap-8 md:grid-cols-[1.6fr_1fr]">
@@ -218,8 +203,8 @@ const Division36 = () => {
           </ul>
           <p className="mt-10 max-w-2xl font-mono text-[10px] leading-5 uppercase tracking-[0.14em] text-[#f4f1ea]/50">
             Support listings are announcements from the companies named; this page claims nothing
-            about what each one provides. The marks are typographic - the repository holds no logo
-            assets - so no brand image is invented.
+            about what each one provides. The marks are typographic - no supporter logo assets are
+            bundled - so no brand image is invented.
           </p>
         </div>
       </section>
