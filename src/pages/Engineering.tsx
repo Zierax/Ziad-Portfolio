@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowUpRight, Clock } from "lucide-react";
+import { SITE } from "@/seo/routeMeta";
+import { ArrowLeft, ArrowUpRight, Check, Clipboard, Clock } from "lucide-react";
 import { engineeringNotes, getNote } from "@/data/engineeringNotes";
 
 /**
@@ -9,6 +11,39 @@ import { engineeringNotes, getNote } from "@/data/engineeringNotes";
  * land on; the article is the long-form content that gives the site enough
  * textual depth to be worth linking to.
  */
+/** Citation block with copy-to-clipboard, so the note is easy to cite. */
+const CiteBlock = ({ bibtex, permalink }: { bibtex: string; permalink: string }) => {
+  const [copied, setCopied] = useState(false);
+  return (
+    <div className="mt-8 border border-border bg-background/60 p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Cite this note</p>
+        <button
+          type="button"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(bibtex);
+              setCopied(true);
+              window.setTimeout(() => setCopied(false), 1600);
+            } catch {
+              setCopied(false);
+            }
+          }}
+          className="inline-flex items-center gap-1.5 border border-border px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:border-terminal-green hover:text-terminal-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-green"
+          aria-label="Copy BibTeX"
+        >
+          {copied ? <Check size={11} /> : <Clipboard size={11} />}
+          {copied ? "Copied" : "BibTeX"}
+        </button>
+      </div>
+      <pre className="mt-3 overflow-x-auto font-mono text-[11px] leading-5 text-foreground/75">{bibtex}</pre>
+      <p className="mt-3 font-mono text-[10px] text-muted-foreground">
+        Permalink: <a href={permalink} className="text-terminal-green hover:underline">{permalink}</a>
+      </p>
+    </div>
+  );
+};
+
 const Engineering = () => {
   const { slug } = useParams();
   const note = slug ? getNote(slug) : undefined;
@@ -30,6 +65,17 @@ const Engineering = () => {
   }
 
   if (note) {
+    const sectionId = (heading: string) =>
+      heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    const permalink = `${SITE}/engineering/${note.slug}`;
+    const year = (note.date.match(/\d{4}/) || ["2026"])[0];
+    const bibtex = `@misc{zyo_${note.slug.replace(/-/g, "_")},
+  author = {Salah, Ziad},
+  title  = {${note.title}},
+  year   = {${year}},
+  note   = {Engineering note, Ziad Salah (Zierax)},
+  url    = {${permalink}}
+}`;
     // Link notes that share a tag. Real topical adjacency, not a random list.
     const related = engineeringNotes
       .filter((other) => other.slug !== note.slug && other.tags.some((tag) => note.tags.includes(tag)))
@@ -65,10 +111,31 @@ const Engineering = () => {
             )}
           </header>
 
+          {note.sections.length > 1 && (
+            <nav aria-label="On this page" className="mt-8 border border-border bg-card/30 p-4">
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">On this page</p>
+              <ol className="mt-3 space-y-1.5">
+                {note.sections.map((s, i) => (
+                  <li key={s.heading} className="flex gap-2 text-sm">
+                    <span className="font-mono text-terminal-amber" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
+                    <a href={`#${sectionId(s.heading)}`} className="text-foreground/85 hover:text-terminal-green hover:underline">{s.heading}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+
           <div className="mt-10 space-y-10">
             {note.sections.map((section) => (
-              <section key={section.heading}>
-                <h2 className="font-cyber text-xl text-foreground md:text-2xl">{section.heading}</h2>
+              <section key={section.heading} id={sectionId(section.heading)} className="scroll-mt-24">
+                <h2 className="group font-cyber text-xl text-foreground md:text-2xl">
+                  {section.heading}
+                  <a
+                    href={`#${sectionId(section.heading)}`}
+                    aria-label={`Link to ${section.heading}`}
+                    className="ml-2 text-terminal-amber/0 transition-colors group-hover:text-terminal-amber/70 focus-visible:text-terminal-amber"
+                  >#</a>
+                </h2>
                 <div className="mt-4 space-y-4">
                   {section.paragraphs.map((para) => (
                     <p key={para} className="max-w-[68ch] text-base leading-8 text-muted-foreground">{para}</p>
@@ -88,6 +155,8 @@ const Engineering = () => {
                 <span key={tag} className="border border-border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{tag}</span>
               ))}
             </div>
+
+            <CiteBlock bibtex={bibtex} permalink={permalink} />
 
             {related.length > 0 && (
               <div className="mt-8">
