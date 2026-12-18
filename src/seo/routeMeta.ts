@@ -66,6 +66,13 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     fallback:
       "Speaking record and press kit: the CanSecWest 2026 AI in Defense Extension talk on two-tier disclosure, an accepted BSidesSF 2027 talk on Z-Jail, one-line and paragraph bios, a 1200x630 social card and contact details.",
   },
+  "/division36": {
+    title: "Division-36 — Independent Systems Lab",
+    description:
+      "Division-36 is the independent lab founded by Ziad Salah (Zierax): mission-critical systems, security tooling and public benchmarks, with the systems in its public repository record.",
+    fallback:
+      "Division-36 is the independent systems lab founded by Ziad Salah (Zierax) in 2026: mission-critical systems, security tooling and public benchmarks. Public systems include Planck-99, Z-Jail, Z-Privesc and Axiom-WAF.",
+  },
   "/challenge": {
     title: "Capture The Flag — Ziad Salah (Zierax)",
     description: "Interactive CTF challenge on the portfolio — authorized testing only, scoped to this page.",

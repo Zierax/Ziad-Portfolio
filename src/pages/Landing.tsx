@@ -42,6 +42,12 @@ const Landing = () => {
                 </div>
                 <div className="flex shrink-0 items-center gap-3">
                     <Link
+                        to="/division36"
+                        className="inline-flex items-center gap-1.5 border border-terminal-green/40 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-terminal-green transition-colors hover:bg-terminal-green hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-green"
+                    >
+                        Division-36 <ChevronRight size={12} />
+                    </Link>
+                    <Link
                         to="/news"
                         className="inline-flex items-center gap-1.5 border border-terminal-amber/40 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-terminal-amber transition-colors hover:bg-terminal-amber hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-amber"
                     >
