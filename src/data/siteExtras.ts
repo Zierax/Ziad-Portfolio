@@ -199,6 +199,7 @@ export const supporters = [
   { name: "Sentry", url: "https://sentry.io" },
   { name: "CppDepend", url: "https://www.cppdepend.com/" },
   { name: "BugSnag", url: "https://www.bugsnag.com/" },
+  { name: "Bump.sh", url: "https://bump.sh" },
 ];
 
 /** Public profiles only. No email addresses are surfaced from the source folder. */

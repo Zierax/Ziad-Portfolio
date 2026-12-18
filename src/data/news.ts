@@ -227,6 +227,16 @@ export const news: NewsItem[] = [
     linkLabel: "BugSnag",
   },
   {
+    id: "support-bumpsh",
+    date: "2026",
+    when: "2026",
+    kind: "support",
+    title: "Bump.sh is supporting Division-36",
+    body: "Bump.sh, the API documentation platform, is supporting the lab's work.",
+    link: "https://bump.sh",
+    linkLabel: "Bump.sh",
+  },
+  {
     id: "transparent-preprint",
     date: "2026-12-16",
     when: "16 Dec 2026",
