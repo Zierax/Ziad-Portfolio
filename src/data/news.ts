@@ -237,6 +237,16 @@ export const news: NewsItem[] = [
     linkLabel: "Bump.sh",
   },
   {
+    id: "support-appsignal",
+    date: "2026",
+    when: "2026",
+    kind: "support",
+    title: "AppSignal is supporting Division-36",
+    body: "AppSignal, the application monitoring platform, is supporting the lab's work.",
+    link: "https://www.appsignal.com/",
+    linkLabel: "AppSignal",
+  },
+  {
     id: "transparent-preprint",
     date: "2026-12-16",
     when: "16 Dec 2026",

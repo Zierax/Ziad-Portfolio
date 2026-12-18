@@ -200,6 +200,7 @@ export const supporters = [
   { name: "CppDepend", url: "https://www.cppdepend.com/" },
   { name: "BugSnag", url: "https://www.bugsnag.com/" },
   { name: "Bump.sh", url: "https://bump.sh" },
+  { name: "AppSignal", url: "https://www.appsignal.com/" },
 ];
 
 /** Public profiles only. No email addresses are surfaced from the source folder. */
