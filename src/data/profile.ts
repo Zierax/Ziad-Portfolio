@@ -241,14 +241,6 @@ export const division36Systems: LabSystem[] = [
     url: "https://github.com/Division-36/Z-Privesc",
   },
   {
-    name: "Axiom-WAF",
-    owner: "Division-36",
-    summary: "Reasoning-based WAF benchmark work that frames attack detection as logic saturation instead of static pattern matching.",
-    metric: "99.50% accuracy · MCC 0.9712",
-    tags: ["WAF", "Hypothesis Testing", "Benchmarks"],
-    url: "https://github.com/Division-36/AxiomWAF-Brain_PublicBenchmarks",
-  },
-  {
     name: "Syrth",
     owner: "Division-36",
     summary: "Static analysis for Python that maps the nearest vulnerability class to each risky point, with evidence and a likelihood. A risk-surface mapper, not a verdict machine — it publishes no accuracy score.",

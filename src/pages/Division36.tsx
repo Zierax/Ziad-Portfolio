@@ -69,11 +69,25 @@ const Division36 = () => {
               </h1>
             </div>
             <svg viewBox="0 0 100 100" className="d36-spin mt-2 hidden h-24 w-24 shrink-0 sm:block" aria-hidden>
-              <g stroke="#1A7D33" strokeWidth="6" strokeLinecap="round">
-                <line x1="50" y1="6" x2="50" y2="94" />
-                <line x1="6" y1="50" x2="94" y2="50" />
-                <line x1="19" y1="19" x2="81" y2="81" />
-                <line x1="81" y1="19" x2="19" y2="81" />
+              <g stroke="#1A7D33" strokeWidth="1.5" strokeLinecap="round">
+                <line x1="94" y1="50" x2="6" y2="50" />
+                <line x1="93.3" y1="57.6" x2="6.7" y2="42.4" />
+                <line x1="91.3" y1="65" x2="8.7" y2="35" />
+                <line x1="88.1" y1="72" x2="11.9" y2="28" />
+                <line x1="83.7" y1="78.3" x2="16.3" y2="21.7" />
+                <line x1="78.3" y1="83.7" x2="21.7" y2="16.3" />
+                <line x1="72" y1="88.1" x2="28" y2="11.9" />
+                <line x1="65" y1="91.3" x2="35" y2="8.7" />
+                <line x1="57.6" y1="93.3" x2="42.4" y2="6.7" />
+                <line x1="50" y1="94" x2="50" y2="6" />
+                <line x1="42.4" y1="93.3" x2="57.6" y2="6.7" />
+                <line x1="35" y1="91.3" x2="65" y2="8.7" />
+                <line x1="28" y1="88.1" x2="72" y2="11.9" />
+                <line x1="21.7" y1="83.7" x2="78.3" y2="16.3" />
+                <line x1="16.3" y1="78.3" x2="83.7" y2="21.7" />
+                <line x1="11.9" y1="72" x2="88.1" y2="28" />
+                <line x1="8.7" y1="65" x2="91.3" y2="35" />
+                <line x1="6.7" y1="57.6" x2="93.3" y2="42.4" />
               </g>
               <circle cx="50" cy="50" r="7" fill="#f4f1ea" stroke="#141414" strokeWidth="4" />
             </svg>
