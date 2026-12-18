@@ -22,7 +22,7 @@ const MARKS = ["§", "¶", "†", "‡", "·", "§"];
 
 const SectionLabel = ({ n, children }: { n: string; children: string }) => (
   <div className="flex items-baseline gap-4 border-b-2 border-[#141414] pb-2">
-    <span className="font-mono text-[11px] tracking-[0.2em] text-[#ff4d00]">{n}</span>
+    <span className="font-mono text-[11px] tracking-[0.2em] text-[#1A7D33]">{n}</span>
     <h2 className="font-mono text-[11px] uppercase tracking-[0.32em] text-[#141414]">{children}</h2>
   </div>
 );
@@ -48,9 +48,9 @@ const Division36 = () => {
       {/* Masthead */}
       <header className="border-b-2 border-[#141414] px-5 py-4 md:px-10">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.24em]">
-          <Link to="/portfolio" className="hover:text-[#ff4d00]">← Portfolio</Link>
+          <Link to="/portfolio" className="hover:text-[#1A7D33]">← Portfolio</Link>
           <span className="hidden text-[#141414]/60 sm:block">Lab sheet · Division-36 · 2026</span>
-          <Link to="/news" className="hover:text-[#ff4d00]">News ↗</Link>
+          <Link to="/news" className="hover:text-[#1A7D33]">News ↗</Link>
         </div>
       </header>
 
@@ -69,7 +69,7 @@ const Division36 = () => {
               </h1>
             </div>
             <svg viewBox="0 0 100 100" className="d36-spin mt-2 hidden h-24 w-24 shrink-0 sm:block" aria-hidden>
-              <g stroke="#ff4d00" strokeWidth="6" strokeLinecap="round">
+              <g stroke="#1A7D33" strokeWidth="6" strokeLinecap="round">
                 <line x1="50" y1="6" x2="50" y2="94" />
                 <line x1="6" y1="50" x2="94" y2="50" />
                 <line x1="19" y1="19" x2="81" y2="81" />
@@ -81,13 +81,13 @@ const Division36 = () => {
 
           <div className="mt-10 grid gap-8 md:grid-cols-[1.6fr_1fr]">
             <p className="max-w-2xl text-base leading-8 text-[#141414]/85 md:text-lg">
-              <span className="float-left mr-3 mt-1 font-sans text-6xl font-black leading-[0.75] text-[#ff4d00]">D</span>
+              <span className="float-left mr-3 mt-1 font-sans text-6xl font-black leading-[0.75] text-[#1A7D33]">D</span>
               ivision-36 is the lab Ziad Salah (Zierax) founded in 2026: independent research and
               engineering for mission-critical systems, security tooling and public benchmarks. It
               builds the parts that are hard to break, and publishes the evidence so nobody has to
               take its word for it.
             </p>
-            <div className="border-l-2 border-[#ff4d00] pl-5 font-mono text-[11px] uppercase leading-6 tracking-[0.18em] text-[#141414]/70">
+            <div className="border-l-2 border-[#1A7D33] pl-5 font-mono text-[11px] uppercase leading-6 tracking-[0.18em] text-[#141414]/70">
               <p>Est. 2026</p>
               <p>{division36Systems.length} public systems</p>
               <p>{supporters.length} supporters named</p>
@@ -108,7 +108,7 @@ const Division36 = () => {
             </a>
             <Link
               to="/portfolio"
-              className="inline-flex items-center gap-2 border-2 border-[#141414] bg-[#ff4d00] px-4 py-2 text-[#f4f1ea] transition-colors hover:bg-[#141414]"
+              className="inline-flex items-center gap-2 border-2 border-[#141414] bg-[#1A7D33] px-4 py-2 text-[#f4f1ea] transition-colors hover:bg-[#141414]"
             >
               Full dossier <ArrowUpRight size={12} />
             </Link>
@@ -127,7 +127,7 @@ const Division36 = () => {
                   "Evidence before myth",
                 ]).map((word, j) => (
                   <span key={`${i}-${j}`} className="flex items-center gap-8">
-                    {word} <span className="text-[#ff4d00]">✳</span>
+                    {word} <span className="text-[#1A7D33]">✳</span>
                   </span>
                 ))}
               </span>
@@ -147,12 +147,12 @@ const Division36 = () => {
               className="group border-b border-[#141414]/25 transition-colors hover:bg-[#141414] hover:text-[#f4f1ea]"
             >
               <div className="grid gap-3 px-2 py-6 md:grid-cols-[4rem_1.1fr_1.6fr] md:items-start md:gap-8">
-                <span className="font-mono text-[11px] tracking-[0.2em] text-[#ff4d00] group-hover:text-[#ff4d00]">
+                <span className="font-mono text-[11px] tracking-[0.2em] text-[#1A7D33] group-hover:text-[#1A7D33]">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div>
                   <h3 className="font-sans text-2xl font-black uppercase tracking-tight md:text-3xl">{system.name}</h3>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#ff4d00]">{system.metric}</p>
+                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#1A7D33]">{system.metric}</p>
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {system.tags.map((tag) => (
                       <span key={tag} className="border border-current px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] opacity-60">
@@ -168,7 +168,7 @@ const Division36 = () => {
                       href={system.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#ff4d00] hover:underline"
+                      className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#1A7D33] hover:underline"
                     >
                       Repository <ArrowUpRight size={11} />
                     </a>
@@ -184,18 +184,18 @@ const Division36 = () => {
       <section className="border-y-2 border-[#141414] bg-[#141414] text-[#f4f1ea]" aria-labelledby="supporters-heading">
         <div className="mx-auto max-w-6xl px-5 py-14 md:px-10">
           <div className="flex items-baseline gap-4 border-b-2 border-[#f4f1ea]/30 pb-2">
-            <span className="font-mono text-[11px] tracking-[0.2em] text-[#ff4d00]">02</span>
+            <span className="font-mono text-[11px] tracking-[0.2em] text-[#1A7D33]">02</span>
             <h2 id="supporters-heading" className="font-mono text-[11px] uppercase tracking-[0.32em]">Supported by</h2>
           </div>
           <ul className="mt-8 flex flex-wrap items-baseline gap-x-10 gap-y-6">
             {supporters.map((supporter, i) => (
               <li key={supporter.name} className="flex items-baseline gap-3">
-                <span className="font-mono text-[10px] text-[#ff4d00]" aria-hidden>{MARKS[i % MARKS.length]}</span>
+                <span className="font-mono text-[10px] text-[#1A7D33]" aria-hidden>{MARKS[i % MARKS.length]}</span>
                 <a
                   href={supporter.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-sans text-3xl font-black uppercase tracking-tight transition-colors hover:text-[#ff4d00] md:text-5xl"
+                  className="font-sans text-3xl font-black uppercase tracking-tight transition-colors hover:text-[#1A7D33] md:text-5xl"
                 >
                   {supporter.name}
                 </a>
@@ -215,9 +215,9 @@ const Division36 = () => {
         <div className="flex flex-col justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[#141414]/60 sm:flex-row">
           <p>Division-36 · lab sheet · printed in the browser</p>
           <div className="flex gap-6">
-            <a href="https://github.com/Division-36" target="_blank" rel="noopener noreferrer" className="hover:text-[#ff4d00]">GitHub ↗</a>
-            <Link to="/speaking" className="hover:text-[#ff4d00]">Press kit ↗</Link>
-            <Link to="/privacy" className="hover:text-[#ff4d00]">Privacy ↗</Link>
+            <a href="https://github.com/Division-36" target="_blank" rel="noopener noreferrer" className="hover:text-[#1A7D33]">GitHub ↗</a>
+            <Link to="/speaking" className="hover:text-[#1A7D33]">Press kit ↗</Link>
+            <Link to="/privacy" className="hover:text-[#1A7D33]">Privacy ↗</Link>
           </div>
         </div>
       </footer>
