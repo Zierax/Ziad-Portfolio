@@ -1,5 +1,5 @@
 {
-  "refreshedAt": "2026-12-21T14:43:27.080Z",
+  "refreshedAt": "2026-12-28T15:59:32.961Z",
   "source": "github-api",
   "schemaVersion": 2,
   "method": {
@@ -28,21 +28,21 @@
     "division36": {
       "login": "Division-36",
       "htmlUrl": "https://github.com/Division-36",
-      "publicRepos": 9,
+      "publicRepos": 10,
       "followers": 5,
       "description": "On-device malware detection for embedded Linux. 37KB · 34ns · 96.28% accuracy · No cloud · No GPU · Built for the EU CRA 2027 compliance window.",
       "founded": "2026-03-23T17:09:15Z"
     },
-    "starredTabCount": 150
+    "starredTabCount": 152
   },
   "totals": {
     "zieraxOwnedRepoStars": 546,
     "zieraxOwnedRepoForks": 97,
     "zieraxOwnedRepoCount": 96,
-    "division36OwnedRepoStars": 97,
+    "division36OwnedRepoStars": 98,
     "division36OwnedRepoForks": 16,
-    "division36OwnedRepoCount": 9,
-    "combinedOwnedRepoStars": 643,
+    "division36OwnedRepoCount": 10,
+    "combinedOwnedRepoStars": 644,
     "combinedOwnedRepoForks": 113
   },
   "tiers": {
@@ -78,26 +78,28 @@
       "Zierax/G-dorks",
       "Zierax/Basic-ML-prompt-injections",
       "Zierax/HackFunction",
+      "Division-36/homebrew-tap",
+      "Division-36/syrth-web",
       "Zierax/HXCC-scanner",
       "Zierax/AI-prompts-for-hunting",
       "Zierax/HackerHelper",
-      "Zierax/crtsh",
-      "Zierax/Reconizer",
-      "Zierax/CVE-2018-13379"
+      "Zierax/crtsh"
     ],
     "recent": [
+      "Zierax/fl-studio-mcp",
+      "Zierax/Grafana-Final-Scanner",
+      "Division-36/Z-Privesc",
       "Division-36/Z-Jail",
       "Zierax/G-dorks",
-      "Zierax/fl-studio-mcp",
-      "Zierax/Basic-ML-prompt-injections",
-      "Zierax/GoogleDorker",
-      "Division-36/Syrth"
+      "Zierax/Basic-ML-prompt-injections"
     ],
     "archive": [
+      "Zierax/Reconizer",
       "Zierax/BeatTheMalwareGame",
       "Zierax/iamziad",
       "Zierax/CIOSA",
       "Zierax/usenix26_artifact",
+      "Zierax/CVE-2018-13379",
       "Zierax/LLM-Arabic-Tax-fert-EXP",
       "Zierax/CVE-2023-50094_POC",
       "Zierax/Project_Eagle_Eye_ZIAD_VERSION"
@@ -289,10 +291,10 @@
       "pushedAt": "2026-09-25T17:59:18Z",
       "createdAt": "2026-04-09T14:44:17Z",
       "archived": false,
-      "score": 42,
+      "score": 38,
       "scoreReasons": [
         "stars×2=2",
-        "recency+8",
+        "recency+4",
         "domain+18",
         "readme+10",
         "benchmark-table+4"
@@ -630,11 +632,11 @@
       "pushedAt": "2026-09-24T19:06:00Z",
       "createdAt": "2026-04-14T21:57:16Z",
       "archived": false,
-      "score": 51,
+      "score": 47,
       "scoreReasons": [
         "stars×2=8",
         "forks×3=3",
-        "recency+8",
+        "recency+4",
         "domain+18",
         "readme+10",
         "benchmark-table+4"
@@ -688,11 +690,11 @@
       "pushedAt": "2024-04-15T09:01:57Z",
       "createdAt": "2024-04-15T08:32:53Z",
       "archived": false,
-      "score": 52,
+      "score": 45,
       "scoreReasons": [
         "stars×2=24",
         "forks×3=6",
-        "recency+15",
+        "recency+8",
         "domain+4",
         "readme+3"
       ],
@@ -730,7 +732,7 @@
       "stars": 0,
       "forks": 0,
       "updatedAt": "2026-12-21T13:53:56Z",
-      "pushedAt": "2026-12-21T13:53:52Z",
+      "pushedAt": "2026-12-27T14:10:39Z",
       "createdAt": "2026-12-21T13:53:41Z",
       "archived": false,
       "score": 15,
@@ -872,7 +874,7 @@
         "summary": "",
         "highlights": []
       },
-      "tier": "signal"
+      "tier": "archive"
     },
     {
       "key": "Zierax/CVE-2023-50094_POC",
@@ -941,15 +943,15 @@
         "creation",
         "creation-kit"
       ],
-      "stars": 10,
+      "stars": 11,
       "forks": 3,
-      "updatedAt": "2026-12-13T14:03:58Z",
+      "updatedAt": "2026-12-24T23:45:18Z",
       "pushedAt": "2026-12-10T13:39:28Z",
       "createdAt": "2026-08-15T21:04:36Z",
       "archived": false,
-      "score": 66,
+      "score": 68,
       "scoreReasons": [
-        "stars×2=20",
+        "stars×2=22",
         "forks×3=9",
         "recency+15",
         "domain+8",
@@ -1099,17 +1101,17 @@
       "apiDescription": "Grafana scanner with all public CVEs that I collected in one script to make grafana testing easier",
       "language": "Python",
       "topics": [],
-      "stars": 242,
+      "stars": 241,
       "forks": 45,
-      "updatedAt": "2026-11-10T20:49:36Z",
+      "updatedAt": "2026-12-23T13:48:42Z",
       "pushedAt": "2026-09-11T15:27:16Z",
       "createdAt": "2026-02-15T01:13:08Z",
       "archived": false,
-      "score": 703,
+      "score": 708,
       "scoreReasons": [
-        "stars×2=484",
+        "stars×2=482",
         "forks×3=135",
-        "recency+8",
+        "recency+15",
         "domain+30",
         "readme+6",
         "benchmark-table+4",
@@ -1316,12 +1318,12 @@
       "headSha": null,
       "headUrl": null,
       "apiDescription": "personal site",
-      "language": "HTML",
+      "language": "JavaScript",
       "topics": [],
       "stars": 0,
       "forks": 0,
-      "updatedAt": "2026-12-18T15:57:01Z",
-      "pushedAt": "2026-12-20T13:51:10Z",
+      "updatedAt": "2026-12-22T18:50:57Z",
+      "pushedAt": "2026-12-27T14:09:37Z",
       "createdAt": "2026-10-09T13:00:01Z",
       "archived": false,
       "score": 15,
@@ -1332,7 +1334,7 @@
       "highlights": "0 stars / 0 forks",
       "story": null,
       "tags": [
-        "HTML"
+        "JavaScript"
       ],
       "mentions": [],
       "readme": {
@@ -1609,7 +1611,7 @@
         "summary": "",
         "highlights": []
       },
-      "tier": "signal"
+      "tier": "archive"
     },
     {
       "key": "Zierax/Riptar",
@@ -1848,6 +1850,46 @@
       "tier": "spotlight"
     },
     {
+      "key": "Division-36/homebrew-tap",
+      "owner": "Division-36",
+      "name": "homebrew-tap",
+      "label": null,
+      "license": null,
+      "url": "https://github.com/Division-36/homebrew-tap",
+      "homepage": null,
+      "links": {},
+      "headSha": null,
+      "headUrl": null,
+      "apiDescription": "Homebrew tap for Z-Jail (zjail)",
+      "language": "Ruby",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-23T12:40:38Z",
+      "pushedAt": "2026-12-23T12:40:34Z",
+      "createdAt": "2026-12-23T12:40:26Z",
+      "archived": false,
+      "score": 27,
+      "scoreReasons": [
+        "recency+15",
+        "org+12"
+      ],
+      "summary": "Homebrew tap for Z-Jail (zjail)",
+      "highlights": "0 stars / 0 forks",
+      "story": null,
+      "tags": [
+        "Ruby"
+      ],
+      "mentions": [],
+      "readme": {
+        "present": false,
+        "url": "https://github.com/Division-36/homebrew-tap#readme",
+        "summary": "",
+        "highlights": []
+      },
+      "tier": "signal"
+    },
+    {
       "key": "Division-36/mcOS",
       "owner": "Division-36",
       "name": "mcOS",
@@ -2036,14 +2078,55 @@
       "tier": "spotlight"
     },
     {
+      "key": "Division-36/syrth-web",
+      "owner": "Division-36",
+      "name": "syrth-web",
+      "label": null,
+      "license": null,
+      "url": "https://github.com/Division-36/syrth-web",
+      "homepage": null,
+      "links": {},
+      "headSha": null,
+      "headUrl": null,
+      "apiDescription": "Hosted analysis service around SYRTH (open-source Python static analyser): queue, isolated scan, report, licence-gated open dataset.",
+      "language": "Python",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-23T22:01:10Z",
+      "pushedAt": "2026-12-25T12:14:29Z",
+      "createdAt": "2026-12-23T12:39:15Z",
+      "archived": false,
+      "score": 27,
+      "scoreReasons": [
+        "recency+15",
+        "org+12"
+      ],
+      "summary": "Hosted analysis service around SYRTH (open-source Python static analyser): queue, isolated scan, report, licence-gated open dataset.",
+      "highlights": "0 stars / 0 forks",
+      "story": null,
+      "tags": [
+        "Python"
+      ],
+      "mentions": [],
+      "readme": {
+        "present": false,
+        "url": "https://github.com/Division-36/syrth-web#readme",
+        "summary": "",
+        "highlights": []
+      },
+      "tier": "signal"
+    },
+    {
       "key": "Division-36/Z-Jail",
       "owner": "Division-36",
       "name": "Z-Jail",
       "label": null,
       "license": "MIT",
       "url": "https://github.com/Division-36/Z-Jail",
-      "homepage": null,
+      "homepage": "https://division-36.github.io/Z-Jail/",
       "links": {
+        "site": "https://division-36.github.io/Z-Jail/",
         "docs": [
           "https://github.com/Division-36/Z-Jail/blob/main/docs/SANDBOX.md",
           "https://github.com/Division-36/Z-Jail/blob/main/docs/THREAT_MODEL.md",
@@ -2051,9 +2134,9 @@
         ],
         "benchmark": "https://github.com/Division-36/Z-Jail/blob/main/docs/BENCHMARKS.md"
       },
-      "headSha": "e61f71d",
-      "headUrl": "https://github.com/Division-36/Z-Jail/commit/e61f71d297998e2b3c707fa934c13822d587c023",
-      "apiDescription": "A lightweight, multi-layer Linux sandbox combining namespaces, pivot_root, seccomp-bpf, capability dropping, and an evidence-based verdict engine (Truthimatics Public Version) for secure, auditable code execution.",
+      "headSha": "b4af43e",
+      "headUrl": "https://github.com/Division-36/Z-Jail/commit/b4af43eadf28a76d6d7240b9eeaf4ee8a3ca6950",
+      "apiDescription": "A lightweight, multi-layer Linux sandbox for untrusted native code: namespaces, pivot_root, NO_NEW_PRIVS, capability dropping, seccomp-BPF whitelist and a BLAKE2b-256 hashed audit trail. Zero external dependencies.",
       "language": "C",
       "topics": [
         "audit",
@@ -2065,8 +2148,8 @@
       ],
       "stars": 75,
       "forks": 12,
-      "updatedAt": "2026-12-19T13:36:30Z",
-      "pushedAt": "2026-12-21T14:40:02Z",
+      "updatedAt": "2026-12-21T22:21:35Z",
+      "pushedAt": "2026-12-28T12:37:08Z",
       "createdAt": "2026-06-02T21:38:08Z",
       "archived": false,
       "score": 329,
@@ -2156,7 +2239,7 @@
         "url": "https://github.com/Division-36/Z-Jail#readme",
         "summary": "text ┌──────────────────────────────────────────────────────┐ │ Z-Jail │ ├──────────────────────────────────────────────────────┤ │ rlimits (CPU, AS, NOFILE, NPROC caps) │ │ Namespaces (mount, pid, net, ipc, uts) │ │ pivotroot (chroot on steroids) │ │ NONEWPRIVS (no privilege esc",
         "highlights": [
-          "Binary size 114 KiB (musl dist) 20+ MiB 40+ MiB 70 KiB 1 MiB",
+          "Binary size 111 KiB (musl dist) 20+ MiB 40+ MiB 70 KiB 1 MiB",
           "write 1 stdout/stderr + report pipe",
           "openat 257 file access (not open)"
         ]
@@ -2191,17 +2274,17 @@
         "infosectools",
         "linux"
       ],
-      "stars": 9,
+      "stars": 10,
       "forks": 2,
-      "updatedAt": "2026-08-13T04:08:38Z",
+      "updatedAt": "2026-12-22T08:11:40Z",
       "pushedAt": "2026-12-16T18:55:35Z",
       "createdAt": "2026-06-07T02:35:40Z",
       "archived": false,
-      "score": 78,
+      "score": 91,
       "scoreReasons": [
-        "stars×2=18",
+        "stars×2=20",
         "forks×3=6",
-        "recency+4",
+        "recency+15",
         "org+12",
         "domain+24",
         "readme+10",
@@ -2234,7 +2317,6 @@
     "hidden": [
       "4osp3l/0xJS",
       "Division-36/.github",
-      "Division-36/Axiom-Hacker",
       "Division-36/AxiomWAF_PublicBenckmark",
       "Zierax/30K-nuclei-templates",
       "Zierax/AD-Tools-Resources",
